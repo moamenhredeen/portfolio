@@ -1,0 +1,10 @@
+name = "portfolio"
+compatibility_date = "2026-11-27"
+workers_dev = true
+
+# Deploy the built dist/ directly as a Workers Static Assets site.
+# No `main` script = no Worker code; Cloudflare just serves the files.
+# If you later add an API, add `main = "src/worker.ts"` and a worker
+# that falls back to env.ASSETS for non-API paths.
+[assets]
+directory = "./dist"
