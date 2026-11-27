@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+@(orgsite--head page)
+  <body>
+    <div class="infobar">
+      <div class="infobar-inner">
+        @(orgsite-partial "sidebar.html" page)
+      </div>
+    </div>
+    <main id="content" aria-label="Content">
+      <div class="container">
+        <article class="post">
+          @(orgsite-partial "post-header.html" page)
+          <div class="post-body">
+            @(orgsite-page-body page)
+          </div>
+        </article>
+      </div>
+    </main>
+    @(orgsite-partial "footer.html" page)
+  </body>
+</html>

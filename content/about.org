@@ -1,0 +1,66 @@
+#+title: Moamen Hredeen
+#+description: About Moamen Hredeen, a software developer focused on maintainable systems and software architecture.
+#+kicker: About me
+#+layout: page
+
+I'm a software developer based in Germany, interested in solving
+complex problems through clean code, thoughtful architecture, and
+systems that remain maintainable over time.
+
+* What I do
+
+My experience spans backend and full-stack development, embedded
+systems, desktop and mobile applications, and DevOps. I have worked on
+access-control and physical security systems, including modular
+architectures, workflow management, configuration services, system
+integrations, and build and release processes.
+
+I primarily work with Java and the Spring ecosystem, alongside
+TypeScript and JavaScript frameworks such as Angular, React, and
+Node.js. My broader experience includes .NET, JavaFX, containerized
+environments, REST APIs, OPC UA, and systems programming with Rust.
+
+* Background
+
+I earned a B.Eng. in Technical Computer Science from
+Albstadt-Sigmaringen University. My studies covered operating and
+distributed systems, software engineering, databases, cloud and mobile
+systems, web development, and artificial intelligence.
+
+For my thesis, I compared communication and deployment architectures
+for an embedded access-controller platform, including multithreading,
+RPC, IPC, MQTT, and the performance and resource costs of using
+containers.
+
+* Experience
+
+- *Java Developer* --- Primion Technology GmbH --- 2023–2025 ::
+  Designed modular access-control architectures and developed
+  workflow-management and configuration systems with Java, REST
+  services, and Angular.
+- *Full-stack Web Developer* --- Vinnova --- 2024 ::
+  Helped build a Node.js and React platform for detecting, mapping,
+  and documenting damage to transport infrastructure.
+- *Software Engineer* --- Primion Technology GmbH --- 2022–2023 ::
+  Worked on physical-security management software, mobile and desktop
+  applications, an OPC UA integration, and DevOps processes for Java
+  and .NET projects.
+- *Thesis & Internship* --- Primion Technology GmbH --- 2020–2021 ::
+  Researched embedded software architectures, built a Jira Cloud
+  migration tool, containerized test environments, and designed a Git
+  workflow around the team's release process.
+
+* Skills
+
+- Architecture :: Software architecture, system design, distributed systems
+- Backend :: Java, Spring, ASP.NET Core, Node.js, REST APIs
+- Frontend :: TypeScript, React, Angular, Svelte, HTMX
+- Systems :: Rust, embedded systems, OPC UA, Docker
+- Applications :: JavaFX, Ionic, Flutter, Avalonia UI
+- Languages :: Arabic (native), German (fluent), English (fluent)
+
+* Links
+
+- [[/cv.pdf][Download my CV]]
+- [[https://github.com/moamenhredeen][GitHub]]
+- [[https://linkedin.com/in/moamen-hraden][LinkedIn]]

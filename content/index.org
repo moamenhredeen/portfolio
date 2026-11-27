@@ -1,0 +1,8 @@
+#+title: Software, systems, and careful thinking.
+#+description: The personal portfolio and technical blog of software developer Moamen Hredeen.
+#+kicker: Portfolio · Blog · Technical notes
+#+layout: home
+
+I'm Moamen Hredeen, a software developer in Germany. This is my
+collection of technical essays, experiments, and working notes on
+software architecture, type systems, and the web.

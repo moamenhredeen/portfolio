@@ -1,0 +1,5 @@
+<section class="index-blog">
+  <ul>
+    @(mapconcat (lambda (post) (orgsite-tmpl-render-file "blog-entry.html" `((post . ,post)))) posts "\n")
+  </ul>
+</section>

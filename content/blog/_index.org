@@ -1,0 +1,6 @@
+#+title: Blog
+#+description: Technical essays, experiments, and working notes.
+#+layout: page
+
+Technical essays, experiments, and working notes on software
+architecture, type systems, and the web.

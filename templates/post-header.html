@@ -1,0 +1,7 @@
+<div class="post-header">
+  <h1>@(orgsite--escape (orgsite-page-title page))</h1>
+  @(when (and (orgsite-page-is-post-p page) (orgsite-page-date page))
+     (format "<div class=\"post-header-meta\"><time datetime=\"%s\">%s</time></div>"
+             (orgsite-page-date page)
+             (orgsite-format-date (orgsite-page-date page))))
+</div>

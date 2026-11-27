@@ -1,0 +1,61 @@
+#+title: Type Equality in TypeScript
+#+description: TypeScript's simple mutual assignability approach to type equality fails in several edge cases including union distribution and special types. The robust solution uses a function signature comparison trick.
+#+date: 2025-06-01
+#+author: Moamen Hredeen
+#+filetags: :TypeScript:TypeSystem:
+#+layout: post
+
+Comparing types in TypeScript isn't as straightforward as it might
+seem. While the language provides powerful type checking, determining
+if two types are exactly equal requires understanding some subtle edge
+cases and advanced techniques.
+
+* The naive approach
+
+The most obvious way to check type equality is using mutual
+assignability:
+
+#+begin_src typescript
+type IsEqual<T, U> = T extends U ? U extends T ? true : false : false
+#+end_src
+
+This works by checking if ~T~ can be assigned to ~U~ and vice versa.
+If both directions work, the types should be equal, right?
+Unfortunately, this approach has several critical flaws.
+
+* Problem: union type distribution
+
+Conditional types distribute over union types when the type parameter
+appears "naked" in the extends clause:
+
+#+begin_src typescript
+type Test1 = IsEqual<'a' | 'b', 'a' | 'b'>  // Expected: true, Got: boolean
+#+end_src
+
+Wrap type parameters in tuples to prevent distribution:
+
+#+begin_src typescript
+type IsEqual<T, U> = [T] extends [U] ? [U] extends [T] ? true : false : false
+#+end_src
+
+* The robust solution: function signature trick
+
+The most reliable approach uses a clever function signature comparison:
+
+#+begin_src typescript
+type IsEqual<T, U> =
+  (<G>() => G extends T ? 1 : 2) extends (<G>() => G extends U ? 1 : 2)
+    ? true
+    : false
+#+end_src
+
+The key insight is that two function signatures are only assignable if
+they produce the same results for all possible inputs. This only
+happens when ~T~ and ~U~ are exactly identical types.
+
+* Conclusion
+
+Type equality in TypeScript requires more than simple assignability
+checks. The function signature trick provides the most robust solution
+by leveraging TypeScript's structural type comparison in a way that
+truly tests type identity rather than just compatibility.

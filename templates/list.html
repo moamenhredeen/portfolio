@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+@(orgsite-head page)
+  <body>
+    <div class="infobar">
+      <div class="infobar-inner">
+        @(orgsite-partial "sidebar.html" page)
+      </div>
+    </div>
+    <main id="content" aria-label="Content">
+      <div class="container">
+        <article class="post">
+          @(orgsite-partial "post-header.html" page)
+          <div class="post-body">
+            @(orgsite-page-body page)
+            <section class="index-blog">
+              <ul>
+                @(mapconcat (lambda (post)
+                              (orgsite-tmpl-render-file "blog-entry.html"
+                                                        `((post . ,post))))
+                            (orgsite-sort-by-date
+                              (orgsite-reject-by-status
+                                (orgsite-filter-by-layout pages 'post)
+                                "draft"))
+                            "\n")
+              </ul>
+            </section>
+          </div>
+        </article>
+      </div>
+    </main>
+    @(orgsite-partial "footer.html" page)
+  </body>
+</html>

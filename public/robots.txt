@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://moamenhredeen.me/sitemap-index.xml

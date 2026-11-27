@@ -1,0 +1,10 @@
+<li>
+  <article>
+    @(when (orgsite-page-date post)
+       (format "<time class=\"index-blog-post-timestamp\" datetime=\"%s\">%s</time>"
+               (orgsite-page-date post)
+               (orgsite-format-date (orgsite-page-date post))))
+    <a class="index-blog-post-link" href="@(orgsite-page-url post)">@(orgsite-escape (orgsite-page-title post))@(let ((s (orgsite-page-status post))) (if (and s (not (equal s "Done"))) (format " <span class=\"post-status post-status-%s\">%s</span>" (downcase (replace-regexp-in-string " " "-" s)) (orgsite-escape s)) ""))</a>
+    <p class="index-blog-post-description">@(orgsite-escape (or (orgsite-page-description post) ""))</p>
+  </article>
+</li>

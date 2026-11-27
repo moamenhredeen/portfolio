@@ -1,0 +1,119 @@
+#+title: Java Date Time API
+#+description: A deep dive into date, time, time zones, and the Java types used to model them correctly
+#+author: Moamen Hredeen
+#+date: 2026-08-18
+#+filetags: :Java:Programming:Backend:DateTime:
+#+layout: post
+#+status: In Progress
+
+Time looks simple. A clock shows the time, a calendar shows the date, and a timestamp appears to pin down a moment. Then we try to represent those values in software and discover that they mean very different things.
+
+Is ~10:00~ a reading on a local clock, or a moment shared by everyone? Does ~+02:00~ tell us what the offset will be next winter? Can ~02:30~ occur twice on the same date—or not occur at all? Many date-and-time bugs start when code answers questions like these without making the assumptions explicit.
+
+So we will not begin with Java. We will begin with the Earth: its rotation, longitude, solar time, and the political rules that turned them into modern civil time. We will also look at calendars, UTC, offsets, time zones, and daylight-saving transitions.
+
+Only then will we open ~java.time~. Classes such as ~Instant~, ~LocalDateTime~, ~OffsetDateTime~, and ~ZonedDateTime~ are much easier to understand once we know which part of the real world each one models—and which part it leaves out.
+
+The aim is practical. By the end, choosing a Java type should follow from the meaning of the value: a birthday, a shop's opening time, a meeting in Berlin, an audit timestamp, or an amount of elapsed time.
+
+* Part I — How humans measure time
+
+** A day begins with the Earth
+
+A day starts with a rotation.
+
+At any moment, roughly half of the Earth faces the Sun and the other half faces away. The Earth turns eastward, carrying each location into daylight and then back into darkness. From where we stand, the motion looks reversed: the Sun rises in the east, crosses the sky, and sets in the west.
+
+The Earth turns around an imaginary line called its *axis*. That line meets the surface at the *North Pole* and *South Pole*. Halfway between them, the *equator* circles the planet and divides it into northern and southern hemispheres. Together, these reference points give us a way to describe an observer's position on Earth.
+
+Even the word /day/, however, hides a detail. Measured against distant stars, one complete rotation takes about 23 hours and 56 minutes. But the Earth is orbiting the Sun at the same time. By the end of that rotation, it has moved along its orbit and must turn a little farther before the Sun returns to the same place in the sky.
+
+That Sun-to-Sun cycle is a *solar day*. It averages about 24 hours, and it is the cycle behind civil time.
+
+The word /averages/ is important. The apparent Sun does not move across the sky at a perfectly uniform rate throughout the year, so two observed solar noons are not always exactly 24 hours apart. A useful clock cannot speed up and slow down with that variation. Instead, clocks follow *mean solar time*: a uniform version of the solar day.
+
+Now we have the first piece of the model. As Earth turns, noon reaches different places at different moments. To say which place reaches it first, we need to describe east–west position. We need longitude.
+
+** Latitude, longitude, and solar time
+
+We describe a position on Earth with two coordinates: *latitude* and *longitude*. They may appear together on a map, but they answer different questions.
+
+Latitude tells us how far north or south a place is. The equator is 0°, the North Pole is 90° north, and the South Pole is 90° south. Lines of equal latitude run parallel to the equator.
+
+Longitude describes the east–west position. Its lines, called *meridians*, run from one pole to the other. We measure them east or west from a chosen 0° meridian. Unlike the equator, that starting line is not determined by the shape of the Earth; people had to agree on where to put it. We will return to that choice when we reach Greenwich.
+
+Longitude is the coordinate that connects location to solar time. Earth completes approximately 360° of rotation in one 24-hour solar day:
+
+#+begin_export latex
+\begin{equation}
+\frac{360^\circ}{24\ \text{hours}} = 15^\circ\ \text{per hour}
+\end{equation}
+#+end_export
+
+So a difference of 15° longitude corresponds to about one hour of solar time. One degree corresponds to about four minutes.
+
+Imagine two observers separated by 15° of longitude. The observer farther east rotates into the Sun-facing position first. When the Sun reaches its highest point there, the western observer still has roughly another hour before local solar noon.
+
+In an idealized model, the relationship looks simple:
+
+| Longitude | Approximate solar-time difference |
+|-----------+-----------------------------------|
+| 30° west  | 2 hours earlier                   |
+| 15° west  | 1 hour earlier                    |
+| 0°        | reference time                    |
+| 15° east  | 1 hour later                      |
+| 30° east  | 2 hours later                     |
+
+This is *local mean solar time*. It tells us what a uniform clock based on the Sun would show at a particular longitude. It does not tell us the legal time printed on a train ticket or displayed by a phone. Civil clocks follow time zones, and their boundaries rarely form tidy 15° bands.
+
+** Latitude, seasons, and the length of a day
+
+** From Greenwich Mean Time to UTC
+
+** Offsets and local time
+
+** Civil time zones are political
+
+** Daylight-saving time
+
+** Calendars turn days into dates
+
+** Who maintains the world's time-zone rules?
+
+** War story: Libya's last-minute clock change
+
+* Part II — A vocabulary for time in software
+
+** Local values and points on the timeline
+
+** Offset versus time zone
+
+** Timeline time versus calendar time
+
+** Choosing the information a value must carry
+
+* Part III — The Java Time API
+
+** Design principles of java.time
+
+** LocalDate, LocalTime, and LocalDateTime
+
+** Instant and the Unix epoch
+
+** ZoneOffset, OffsetTime, and OffsetDateTime
+
+** ZoneId, ZoneRules, and ZonedDateTime
+
+** Duration, Period, and ChronoUnit
+
+** Parsing and formatting
+
+** Clock and testable time-dependent code
+
+** Calendar systems and chronology
+
+** Working with legacy date and time types
+
+** Persistence and serialization
+
+* Best practices
