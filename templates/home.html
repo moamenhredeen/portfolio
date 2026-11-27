@@ -19,12 +19,7 @@
                 @(mapconcat (lambda (post)
                               (orgsite-tmpl-render-file "blog-entry.html"
                                                         `((post . ,post))))
-                            (seq-take
-                              (orgsite-sort-by-date
-                                (orgsite-reject-by-status
-                                  (orgsite-filter-by-layout pages 'post)
-                                  "draft"))
-                              5)
+                            (orgsite-posts :limit 5)
                             "\n")
               </ul>
             </section>

@@ -18,10 +18,7 @@
                 @(mapconcat (lambda (post)
                               (orgsite-tmpl-render-file "blog-entry.html"
                                                         `((post . ,post))))
-                            (orgsite-sort-by-date
-                              (orgsite-reject-by-status
-                                (orgsite-filter-by-layout pages 'post)
-                                "draft"))
+                            (orgsite-posts :section (orgsite-page-section page))
                             "\n")
               </ul>
             </section>
