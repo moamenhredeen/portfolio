@@ -30,10 +30,12 @@ jobs:
       - name: Install Vercel CLI
         run: npm install --global vercel@latest
 
-      - name: Debug - verify token identity
+      - name: Debug - commit author + token identity
         run: |
-          echo "Token length: ${#VERCEL_TOKEN}"
-          vercel whoami --token="$VERCEL_TOKEN" || true
+          echo "HEAD author email: $(git log -1 --format='%ae')"
+          echo "HEAD author name:  $(git log -1 --format='%an')"
+          echo "HEAD committer:    $(git log -1 --format='%ce')"
+          vercel whoami --token="$VERCEL_TOKEN" --scope=moamen-hradens-projects || true
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
 
