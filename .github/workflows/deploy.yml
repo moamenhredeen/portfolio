@@ -8,9 +8,6 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    env:
-      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
     steps:
       - name: Checkout portfolio
         uses: actions/checkout@v4
@@ -27,25 +24,9 @@ jobs:
       - name: Build site
         run: emacs --batch -l build.el
 
-      - name: Install Vercel CLI
-        run: npm install --global vercel@latest
-
-      - name: Debug - commit author + token identity
-        run: |
-          echo "HEAD author email: $(git log -1 --format='%ae')"
-          echo "HEAD author name:  $(git log -1 --format='%an')"
-          echo "HEAD committer:    $(git log -1 --format='%ce')"
-          vercel whoami --token="$VERCEL_TOKEN" --scope=moamen-hradens-projects || true
-        env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-
-      - name: Pull Vercel environment
-        run: vercel pull --yes --environment=production --scope=moamen-hradens-projects --token=${{ secrets.VERCEL_TOKEN }}
-
-      - name: Deploy to Vercel
-        run: |
-          vercel deploy dist \
-            --prod \
-            --scope=moamen-hradens-projects \
-            --token=${{ secrets.VERCEL_TOKEN }} \
-            --yes
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=portfolio --branch=main
