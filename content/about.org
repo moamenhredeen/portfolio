@@ -61,6 +61,6 @@ containers.
 
 * Links
 
-- [[/cv.pdf][Download my CV]]
+- @@html:<a href="/cv.pdf">Download my CV</a>@@
 - [[https://github.com/moamenhredeen][GitHub]]
 - [[https://linkedin.com/in/moamen-hraden][LinkedIn]]
