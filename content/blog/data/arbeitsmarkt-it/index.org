@@ -1,0 +1,436 @@
+#+title: Der IT-Arbeitsmarkt in Deutschland — Eine datengetriebene Analyse
+#+description: Wie entwickelt sich der IT-Arbeitsmarkt in Deutschland? Offene Stellen, Vakanzquote, regionale Hotspots und aktuelle Skills-Landschaft auf Basis von BA- und Destatis-Daten.
+#+author: Moamen Hredeen
+#+date: 2026-11-30
+#+filetags: :data:arbeitsmarkt:it:python:pandas:
+#+layout: post
+
+#+PROPERTY: header-args:python :session arbeitsmarkt :exports none :eval never-export :results output
+#+PROPERTY: header-args:d2 :exports results :results file
+
+* Motivation
+
+Fachkräftemangel in der IT — Dauerthema in Presse und Politik. Aber wie
+sieht es wirklich aus, wenn man in die Rohdaten schaut? Dieser Post
+nutzt öffentliche Datenquellen der Bundesagentur für Arbeit (BA) und des
+Statistischen Bundesamtes (Destatis), um den deutschen IT-Arbeitsmarkt
+quantitativ zu analysieren.
+
+Leitfragen:
+
+- Wie entwickelt sich die Nachfrage nach IT-Fachkräften seit 2013?
+- Welche IT-Teilbereiche wachsen am stärksten?
+- Wo sind die regionalen Hotspots?
+- Wie real ist der "Fachkräftemangel" messbar (Vakanzquote)?
+- Welche Technologien dominieren aktuelle Stellenanzeigen?
+
+* Datenquellen
+
+- *BA Statistik-API* ([[https://statistik.arbeitsagentur.de/][statistik.arbeitsagentur.de]]) — Zeitreihen offene
+  Stellen und Arbeitslose nach KldB-2010-Berufsgruppe und Region.
+- *BA Jobsuche-API* ([[https://jobsuche.api.bund.dev/][jobsuche.api.bund.dev]]) — aktuelle Stellenanzeigen
+  für Keyword-Analyse. Kein Archiv — nur Momentaufnahme.
+- *Destatis GENESIS-Online* ([[https://www-genesis.destatis.de/][www-genesis.destatis.de]]) — Erwerbstätige
+  und Absolventenzahlen.
+
+KldB-2010-Berufsgruppen für IT:
+
+- =43= — Informatik-, Informations- und Kommunikationstechnologieberufe
+  - =431= — Informatik
+  - =434= — IT-Systemanalyse, -Anwendungsberatung und -Vertrieb
+
+* Setup                                                            :noexport:
+
+#+begin_src python
+import os
+import io
+import zipfile
+import pathlib
+import requests
+import pandas as pd
+import matplotlib.pyplot as plt
+from dotenv import load_dotenv
+
+load_dotenv()
+DESTATIS_USER = os.environ["DESTATIS_USER"]
+DESTATIS_PASS = os.environ["DESTATIS_PASS"]
+
+CACHE = pathlib.Path("cache")
+CACHE.mkdir(exist_ok=True)
+
+# Catppuccin-ish dark theme für die Charts
+plt.rcParams.update({
+    "figure.facecolor":  "#1e1e2e",
+    "axes.facecolor":    "#1e1e2e",
+    "axes.edgecolor":    "#cdd6f4",
+    "axes.labelcolor":   "#cdd6f4",
+    "xtick.color":       "#cdd6f4",
+    "ytick.color":       "#cdd6f4",
+    "text.color":        "#cdd6f4",
+    "grid.color":        "#45475a",
+    "axes.grid":         True,
+    "figure.figsize":    (10, 5),
+})
+print("ok")
+#+end_src
+
+* Datenquelle — Destatis GENESIS
+
+Destatis bietet eine echte REST-API mit kostenloser Registrierung
+([[https://www-genesis.destatis.de][www-genesis.destatis.de]]).  Benutzerkennung und Passwort landen als
+=DESTATIS_USER= und =DESTATIS_PASS= in einer lokalen =.env= (gitignored).
+
+Helfer-Funktion: Tabelle per Name holen, als CSV parsen, Parquet cachen.
+
+#+begin_src python
+DESTATIS_BASE = "https://www-genesis.destatis.de/genesisWS/rest/2020"
+DESTATIS_AUTH = {"username": DESTATIS_USER, "password": DESTATIS_PASS}
+
+def destatis_table(name: str, startyear: str = "2008",
+                   endyear: str | None = None) -> pd.DataFrame:
+    """Lade Destatis-Tabelle NAME (z.B. '13111-0001') als DataFrame.
+    Cached als Parquet unter cache/<name>.parquet.
+    Hinweis: Destatis erwartet Auth per HTTP-Header, nicht als Body-Param."""
+    cached = CACHE / f"{name}.parquet"
+    if cached.exists():
+        return pd.read_parquet(cached)
+    params = {
+        "name": name,
+        "area": "all",
+        "format": "ffcsv",
+        "startyear": startyear,
+        "compress": "false",
+        "language": "de",
+    }
+    if endyear:
+        params["endyear"] = endyear
+    r = requests.post(f"{DESTATIS_BASE}/data/tablefile",
+                      headers=DESTATIS_AUTH, data=params, timeout=90)
+    r.raise_for_status()
+    # Destatis liefert immer ein ZIP mit einer CSV darin, auch bei compress=false.
+    with zipfile.ZipFile(io.BytesIO(r.content)) as z:
+        csv_name = next(n for n in z.namelist() if n.endswith(".csv"))
+        with z.open(csv_name) as f:
+            df = pd.read_csv(f, sep=";", decimal=",",
+                             na_values=["-", ".", "..."])
+    df.to_parquet(cached)
+    return df
+
+# Smoke-Test: Katalog nach IT-relevanten Tabellen durchsuchen
+r = requests.post(f"{DESTATIS_BASE}/catalogue/tables",
+                  headers=DESTATIS_AUTH,
+                  data={"selection": "13111*", "pagelength": "20",
+                        "language": "de"},
+                  timeout=30)
+print(r.status_code, r.json()["Status"]["Content"])
+#+end_src
+
+#+RESULTS:
+: 200 erfolgreich
+
+* IT-Branche im Zeitverlauf — Sozialversicherungspflichtig Beschäftigte
+
+Tabelle =13111-0003= liefert sozialversicherungspflichtig Beschäftigte am
+Arbeitsort nach Wirtschaftszweigen (WZ2008).  Der Wirtschaftsabschnitt
+*"Information und Kommunikation"* (Abschnitt J) ist unser IT-Proxy.
+
+#+begin_src python :exports results :results value :colnames yes
+df = destatis_table("13111-0003", startyear="2008")
+
+# Filter: IT-Branche, Geschlecht insgesamt
+it = df[
+    (df["2_variable_attribute_label"] == "Information und Kommunikation")
+    & (df["3_variable_attribute_label"] == "Insgesamt")
+].copy()
+it["time"] = pd.to_datetime(it["time"])
+it = it.sort_values("time")
+it_q = it.set_index("time")["value"].resample("QE").last().dropna()
+
+return [["Kennzahl", "Wert"],
+        ["Erster Stichtag",   str(it_q.index.min().date())],
+        ["Letzter Stichtag",  str(it_q.index.max().date())],
+        ["Beschäftigte Start",   f"{int(it_q.iloc[0]):,}"],
+        ["Beschäftigte heute",   f"{int(it_q.iloc[-1]):,}"],
+        ["Wachstum (%)", f"{(it_q.iloc[-1] / it_q.iloc[0] - 1) * 100:.1f}"]]
+#+end_src
+
+#+RESULTS:
+| Kennzahl           | Wert       |
+|--------------------+------------|
+| Erster Stichtag    | 2008-03-31 |
+| Letzter Stichtag   | 2026-03-31 |
+| Beschäftigte Start | 825,751    |
+| Beschäftigte heute | 1,333,260  |
+| Wachstum (%)       | 61.5       |
+#+begin_src python :exports results :results file :file images/it-beschaeftigte.png
+pathlib.Path("images").mkdir(exist_ok=True)
+fig, ax = plt.subplots()
+ax.plot(it_q.index, it_q.values / 1e6, color="#a6e3a1", lw=2)
+ax.fill_between(it_q.index, 0, it_q.values / 1e6,
+                color="#a6e3a1", alpha=0.15)
+ax.set_title("Sozialversicherungspflichtig Beschäftigte — "
+             "IT-Branche (WZ J)", color="#cdd6f4")
+ax.set_ylabel("Mio. Beschäftigte")
+ax.set_ylim(bottom=0)
+fig.tight_layout()
+path = "images/it-beschaeftigte.png"
+fig.savefig(path, dpi=120, facecolor=fig.get_facecolor())
+print(path)
+#+end_src
+
+#+RESULTS:
+[[file:images/it-beschaeftigte.png]]
+
+* Branchenvergleich — IT vs Gesamtwirtschaft
+
+Dass die IT-Branche wächst ist bekannt.  Die interessante Frage: *wie
+schnell relativ zum Rest der Wirtschaft?*  Als Vergleichsbasis nehmen
+wir die Summe aller Wirtschaftsabschnitte (= gesamte
+sozialversicherungspflichtige Beschäftigung) und indexieren beide
+Reihen auf Q1 2008 = 100.
+
+#+begin_src python :exports results :results value :colnames yes
+tot = df[df["3_variable_attribute_label"] == "Insgesamt"] \
+        .groupby("time")["value"].sum().sort_index()
+tot.index = pd.to_datetime(tot.index)
+tot_q = tot.resample("QE").last().dropna()
+
+it_idx  = it_q  / it_q.iloc[0]  * 100
+tot_idx = tot_q / tot_q.iloc[0] * 100
+
+return [
+    ["Segment", "2008 Q1", "2026 Q1", "Wachstum"],
+    ["IT-Branche (WZ J)",
+     f"{int(it_q.iloc[0]):,}", f"{int(it_q.iloc[-1]):,}",
+     f"+{it_idx.iloc[-1] - 100:.1f} %"],
+    ["Gesamtwirtschaft",
+     f"{int(tot_q.iloc[0]):,}", f"{int(tot_q.iloc[-1]):,}",
+     f"+{tot_idx.iloc[-1] - 100:.1f} %"],
+    ["IT-Anteil (%)",
+     f"{it_q.iloc[0] / tot_q.iloc[0] * 100:.2f}",
+     f"{it_q.iloc[-1] / tot_q.iloc[-1] * 100:.2f}",
+     f"+{(it_q.iloc[-1] / tot_q.iloc[-1] - it_q.iloc[0] / tot_q.iloc[0]) * 100:.2f} pp"],
+]
+#+end_src
+
+#+RESULTS:
+
+#+begin_src python :exports results :results file :file images/it-vs-gesamt.png
+fig, ax = plt.subplots()
+ax.plot(it_idx.index,  it_idx.values,  color="#a6e3a1", lw=2,
+        label="IT-Branche (WZ J)")
+ax.plot(tot_idx.index, tot_idx.values, color="#89b4fa", lw=2,
+        label="Gesamtwirtschaft")
+ax.axhline(100, color="#45475a", lw=1, linestyle="--")
+ax.set_title("Beschäftigungswachstum indexiert (2008 Q1 = 100)",
+             color="#cdd6f4")
+ax.set_ylabel("Index (2008 Q1 = 100)")
+ax.legend(facecolor="#1e1e2e", edgecolor="#45475a", labelcolor="#cdd6f4")
+fig.tight_layout()
+path = "images/it-vs-gesamt.png"
+fig.savefig(path, dpi=120, facecolor=fig.get_facecolor())
+print(path)
+#+end_src
+
+#+RESULTS:
+[[file:images/it-vs-gesamt.png]]
+
+Die IT-Branche wuchs mehr als doppelt so schnell wie die
+Gesamtwirtschaft.  Gleichzeitig hat sich ihr Anteil an allen
+sozialversicherungspflichtig Beschäftigten merklich erhöht — IT ist
+nicht nur gewachsen, sondern hat *strukturell an Gewicht gewonnen*.
+
+* Nachwuchs — Studienanfänger in IT-Fächern
+
+Tabelle =21311-0012= listet Studienanfänger im ersten Hochschulsemester
+nach Studienfach.  Als "IT-Fächer" zählen wir sechs verwandte
+Studiengänge zusammen: Informatik, Wirtschafts-, Medien-, Medizin-,
+Bio- und Ingenieurinformatik.
+
+#+begin_src python :exports results :results value :colnames yes
+stud = destatis_table("21311-0012", startyear="2015")
+
+IT_FAECHER = [
+    "Informatik", "Wirtschaftsinformatik", "Medieninformatik",
+    "Medizinische Informatik", "Bioinformatik",
+    "Ingenieurinformatik/Technische Informatik",
+]
+
+mask = (
+    stud["4_variable_attribute_label"].isin(IT_FAECHER)
+    & (stud["2_variable_attribute_label"] == "Insgesamt")
+    & (stud["3_variable_attribute_label"] == "Insgesamt")
+)
+sel = stud[mask].copy()
+# Semester-Code '2015-10P6M' => Wintersemester 2015/16 -> Jahr 2015
+sel["year"] = sel["time"].str[:4].astype(int)
+
+by_fach = (
+    sel.groupby("4_variable_attribute_label")["value"]
+       .sum().sort_values(ascending=False)
+)
+total = int(by_fach.sum())
+
+rows = [["Studienfach", "Studienanfänger (Summe)", "Anteil"]]
+for name, v in by_fach.items():
+    rows.append([name, f"{int(v):,}", f"{v / total * 100:.1f} %"])
+rows.append(["Summe 2015-2025", f"{total:,}", "100.0 %"])
+return rows
+#+end_src
+
+#+RESULTS:
+| Studienfach                               | Studienanfänger (Summe) | Anteil  |
+|-------------------------------------------+-------------------------+---------|
+| Informatik                                | 209,724                 | 55.3 %  |
+| Wirtschaftsinformatik                     | 105,257                 | 27.8 %  |
+| Medieninformatik                          | 27,251                  | 7.2 %   |
+| Ingenieurinformatik/Technische Informatik | 26,173                  | 6.9 %   |
+| Medizinische Informatik                   | 6,414                   | 1.7 %   |
+| Bioinformatik                             | 4,298                   | 1.1 %   |
+| Summe 2015-2025                           | 379,117                 | 100.0 % |
+
+#+begin_src python :results silent
+fig, ax = plt.subplots()
+wide = (
+    sel.pivot_table(index="year",
+                    columns="4_variable_attribute_label",
+                    values="value", aggfunc="sum")
+       .reindex(columns=by_fach.index)
+)
+colors = ["#a6e3a1", "#89b4fa", "#f9e2af", "#f38ba8",
+         "#cba6f7", "#94e2d5"]
+ax.stackplot(wide.index, wide.values.T / 1000,
+             labels=wide.columns, colors=colors, alpha=0.85)
+ax.set_title("Studienanfänger in IT-Fächern (Wintersemester)",
+             color="#cdd6f4")
+ax.set_ylabel("Tausend")
+ax.set_xlabel("Jahr")
+ax.legend(loc="upper left", facecolor="#1e1e2e",
+          edgecolor="#45475a", labelcolor="#cdd6f4", fontsize=8)
+fig.tight_layout()
+fig.savefig("images/studienanfaenger-it.png", dpi=120,
+            facecolor=fig.get_facecolor())
+#+end_src
+
+[[file:images/studienanfaenger-it.png]]
+
+Das Pipeline-Volumen ist deutlich gewachsen, gleichzeitig dominiert die
+reine Informatik mit grossem Abstand.  Interessant: der
+IT-Branchenbedarf wuchs im gleichen Zeitraum stärker als der Nachwuchs —
+das Delta zwischen Nachfrage und Angebot öffnet sich.
+
+* Gehälter — Nominallohnindex IT vs Gesamt
+
+Destatis-Tabelle =62361-0002= liefert den Nominallohnindex nach
+Wirtschaftszweigen (Basisjahr 2020 = 100).  Für die IT-Branche filtern
+wir den Wirtschaftsabschnitt "Information und Kommunikation"; als
+Vergleichsbasis dient der Gesamt-Nominallohnindex aus =62361-0001=
+plus der Reallohnindex (inflationsbereinigt).
+
+#+begin_src python :exports results :results value :colnames yes
+wz   = destatis_table("62361-0002", startyear="2015")
+tot  = destatis_table("62361-0001", startyear="2015")
+
+def to_num(s):
+    return pd.to_numeric(s.astype(str).str.replace(",", "."),
+                         errors="coerce")
+
+wz["value_num"]  = to_num(wz["value"])
+tot["value_num"] = to_num(tot["value"])
+
+it_y = (
+    wz[wz["3_variable_attribute_label"] == "Information und Kommunikation"]
+      .groupby("time")["value_num"].mean()
+)
+nom_y = (
+    tot[tot["value_variable_label"] == "Nominallohnindex"]
+        .groupby("time")["value_num"].mean()
+)
+real_y = (
+    tot[tot["value_variable_label"] == "Reallohnindex"]
+        .groupby("time")["value_num"].mean()
+)
+
+rows = [["Jahr", "IT-Branche (nominal)",
+        "Gesamt (nominal)", "Gesamt (real)"]]
+for y in sorted(it_y.index):
+    rows.append([str(int(y)),
+                 f"{it_y[y]:.1f}",
+                 f"{nom_y[y]:.1f}" if y in nom_y else "—",
+                 f"{real_y[y]:.1f}" if y in real_y else "—"])
+rows.append(["Wachstum 2022→2026",
+             f"+{(it_y.iloc[-1] / it_y.iloc[0] - 1) * 100:.1f} %",
+             f"+{(nom_y.iloc[-1] / nom_y.iloc[0] - 1) * 100:.1f} %",
+             f"+{(real_y.iloc[-1] / real_y.iloc[0] - 1) * 100:.1f} %"])
+return rows
+#+end_src
+
+#+RESULTS:
+| Jahr               | IT-Branche (nominal) | Gesamt (nominal) | Gesamt (real) |
+|--------------------+----------------------+------------------+---------------|
+| 2022               | 83.8                 | 85.9             | 95.0          |
+| 2023               | 89.2                 | 91.1             | 95.1          |
+| 2024               | 95.4                 | 96.1             | 98.1          |
+| 2025               | 100.0                | 100.0            | 100.0         |
+| 2026               | 104.2                | 101.3            | 98.9          |
+| Wachstum 2022→2026 | +24.3 %              | +17.9 %          | +4.1 %        |
+
+#+begin_src python :results silent
+fig, ax = plt.subplots()
+ax.plot(it_y.index,   it_y.values,
+        color="#a6e3a1", lw=2, marker="o", label="IT-Branche (nominal)")
+ax.plot(nom_y.index,  nom_y.values,
+        color="#89b4fa", lw=2, marker="o", label="Gesamt (nominal)")
+ax.plot(real_y.index, real_y.values,
+        color="#f9e2af", lw=2, marker="o", label="Gesamt (real)")
+ax.axhline(100, color="#45475a", lw=1, linestyle="--")
+ax.set_title("Lohnindex IT vs Gesamtwirtschaft (Basis 2020 = 100)",
+             color="#cdd6f4")
+ax.set_ylabel("Index")
+ax.legend(facecolor="#1e1e2e", edgecolor="#45475a", labelcolor="#cdd6f4")
+fig.tight_layout()
+fig.savefig("images/loehne.png", dpi=120, facecolor=fig.get_facecolor())
+#+end_src
+
+[[file:images/loehne.png]]
+
+Die IT-Branche wuchs beim nominalen Lohnindex schneller als die
+Gesamtwirtschaft (+24.3 % vs +17.9 %).  Die *reale* Entwicklung
+dagegen ist dramatisch: über die gesamte Wirtschaft nur +4.1 % in vier
+Jahren — der Rest wurde von Inflation aufgefressen.  Die
+Destatis-Gesamtreallöhne sind kein branchenscharfer Spiegel der IT —
+aber sie zeigen, dass auch die nominal überdurchschnittlichen
+IT-Zuwächse real spürbar schrumpfen.
+
+* Regionale Hotspots
+
+Choropleth DE-Bundesländer: Vakanzquote IT, aktueller Stand.
+
+#+begin_src python
+# TODO: geopandas + Bundesland-GeoJSON, join mit BA-Regionaldaten.
+print("pending")
+#+end_src
+
+* Skills-Landschaft — Jobsuche-API-Snapshot
+
+Momentaufnahme: Welche Technologien tauchen in aktuellen IT-Anzeigen
+auf?
+
+#+begin_src python
+# TODO: Jobsuche API iterieren über KldB 43, Keywords extrahieren
+# (Rust, Go, Python, Kubernetes, AWS, ...), Häufigkeit zählen.
+print("pending")
+#+end_src
+
+* Fazit
+
+TODO.
+
+* Limitationen
+
+- BA erfasst nur *gemeldete* offene Stellen — reale Zahl liegt
+  schätzungsweise 2-3× höher.
+- KldB-2010-Klassifikation hinkt der Realität hinterher
+  (z.B. "DevOps", "Data Engineer" keine eigenen Codes).
+- Jobsuche-API ist Momentaufnahme — Trends nur durch kontinuierliches
+  Scraping ableitbar.

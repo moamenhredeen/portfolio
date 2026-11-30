@@ -20,7 +20,43 @@ Authorization is different from authentication. Authentication determines who
 the user is, while authorization determines what that user is allowed to do.
 
 #+caption: An authorization decision combines the subject, action, resource, and context to allow or deny access
-[[./intro.svg]]
+#+begin_src d2 :file intro.svg :cmdline --theme=200 --layout=elk :exports results :results file
+  direction: right
+
+  subject: "Subject\nAlice" {
+    style: {fill: "#89b4fa"; stroke: "#1971c2"}
+  }
+  action: "Action\nedit" {
+    style: {fill: "#89b4fa"; stroke: "#1971c2"}
+  }
+  resource: "Resource\nDocument 42" {
+    style: {fill: "#89b4fa"; stroke: "#1971c2"}
+  }
+
+  context: "Context\n- time\n- location\n- organization" {
+    style: {fill: "#f9e2af"; stroke: "#f08c00"}
+  }
+
+  decision: "Access\nDecision" {
+    shape: hexagon
+  }
+
+  allow: Allow {
+    style: {fill: "#b2f2bb"; stroke: "#2f9e44"}
+  }
+  deny: Deny {
+    style: {fill: "#ffc9c9"; stroke: "#e03131"}
+  }
+
+  subject -> action -> resource
+  resource -> decision
+  context -> decision
+  decision -> allow: {style.stroke: "#2f9e44"}
+  decision -> deny: {style.stroke: "#e03131"}
+#+end_src
+
+#+RESULTS:
+[[file:intro.svg]]
 
 There are multiple ways to represent and evaluate access. The most common ones
 are ACLs, RBAC, ReBAC and ABAC. Each one answers the same authorization question
@@ -68,7 +104,39 @@ become harder to manage when permissions need to follow organizational rules.
 ** RBAC
 
 #+caption: Roles connected to their assigned permissions in an RBAC model
-[[./rbac.svg]]
+#+begin_src d2 :file rbac.svg :cmdline --theme=200 --layout=elk :exports results :results file
+  direction: right
+
+  users: Users {
+    alice: Alice {shape: person}
+    bob: Bob {shape: person}
+  }
+
+  roles: Roles {
+    admin: Admin {style.fill: "#f9e2af"}
+    customer: Customer {style.fill: "#f9e2af"}
+  }
+
+  perms: Permissions {
+    p1: Permission 1
+    p2: Permission 2
+    p3: Permission 3
+    p4: Permission 4
+  }
+
+  users.alice -> roles.admin
+  users.bob -> roles.customer
+
+  roles.admin -> perms.p1
+  roles.admin -> perms.p2
+  roles.admin -> perms.p3
+  roles.admin -> perms.p4
+  roles.customer -> perms.p1
+  roles.customer -> perms.p2
+#+end_src
+
+#+RESULTS:
+[[file:rbac.svg]]
 
 RBAC (Role-Based Access Control) is one of the most common access control
 models. In RBAC, you create roles, assign users to those roles and associate the
@@ -185,12 +253,12 @@ authorization system harder to reason about.
 
 Table: The four authorization models side by side - what each decision rests on, where it fits, and its main difficulty.
 
-| Model | Decision is based on                           | Works well for                           | Main difficulty                                 |
-|-------+------------------------------------------------+------------------------------------------+-------------------------------------------------|
-| ACL   | Direct user or group permissions on a resource | File systems and resource sharing        | Large numbers of stored permissions             |
-| RBAC  | Permissions assigned through roles             | Organizational and system-level access   | Role explosion                                  |
+| Model | Decision is based on                           | Works well for                             | Main difficulty                                 |
+|-------+------------------------------------------------+--------------------------------------------+-------------------------------------------------|
+| ACL   | Direct user or group permissions on a resource | File systems and resource sharing          | Large numbers of stored permissions             |
+| RBAC  | Permissions assigned through roles             | Organizational and system-level access     | Role explosion                                  |
 | ReBAC | Relationships between entities                 | Ownership, sharing, groups and hierarchies | Evaluating and understanding relationship paths |
-| ABAC  | Attributes evaluated against policies          | Contextual and fine-grained rules        | Policy and attribute complexity                 |
+| ABAC  | Attributes evaluated against policies          | Contextual and fine-grained rules          | Policy and attribute complexity                 |
 
 There is no access control model that fits every system. ACLs are simple for
 direct sharing, RBAC is effective for stable organizational roles, ReBAC fits

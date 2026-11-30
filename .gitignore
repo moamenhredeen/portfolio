@@ -17,3 +17,11 @@ dist/
 
 # wranler files
 .wrangler
+
+# Python / uv
+.venv/
+__pycache__/
+*.pyc
+
+# secrets
+.env

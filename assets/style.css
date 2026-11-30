@@ -300,6 +300,13 @@ img {
     max-width: 100%;
 }
 
+figure img,
+p > img {
+    display: block;
+    margin: 1.5rem 0;
+    max-width: min(100%, 640px);
+}
+
 small {
     font-size: 0.79rem;
 }
