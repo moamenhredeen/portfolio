@@ -183,7 +183,7 @@ onMounted(load);
 .correspondence h2 {
   margin: 0 0 1.5rem;
   color: var(--ink);
-  font-family: "Latin Modern Caps";
+  font-family: "Iosevka";
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -229,7 +229,7 @@ onMounted(load);
 }
 
 .corr-author {
-  font-family: "Latin Modern Caps";
+  font-family: "Iosevka";
   font-style: normal;
   letter-spacing: 0.02em;
 }
@@ -282,7 +282,7 @@ onMounted(load);
   flex: 0 0 auto;
   padding-top: 0.15rem;
   color: var(--muted);
-  font-family: "Latin Modern Caps";
+  font-family: "Iosevka";
   font-size: 0.75rem;
   letter-spacing: 0.04em;
 }

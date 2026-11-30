@@ -145,7 +145,7 @@ svg {
   touch-action: none;
   cursor: ew-resize;
   user-select: none;
-  font-family: "JetBrains Mono", monospace;
+  font-family: "Iosevka", monospace;
   font-size: 11px;
 }
 
@@ -165,7 +165,7 @@ svg text { fill: var(--muted); }
   gap: 0.7rem;
   padding-top: 0.7rem;
   border-top: 1px solid var(--rule);
-  font-family: "JetBrains Mono", monospace;
+  font-family: "Iosevka", monospace;
 }
 
 .result output { font-size: 1rem; font-weight: 700; }

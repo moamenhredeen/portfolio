@@ -199,7 +199,7 @@ figcaption {
   display: block;
   width: 100%;
   height: auto;
-  font-family: "JetBrains Mono", monospace;
+  font-family: "Iosevka", monospace;
   font-size: 11px;
 }
 
@@ -253,7 +253,7 @@ button {
   border: 1px solid var(--ink);
   color: var(--paper-raised);
   background: var(--ink);
-  font: 700 0.72rem "JetBrains Mono", monospace;
+  font: 700 0.72rem "Iosevka", monospace;
   cursor: pointer;
 }
 
