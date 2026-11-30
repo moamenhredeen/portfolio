@@ -69,7 +69,11 @@ plt.rcParams.update({
     "text.color":        "#cdd6f4",
     "grid.color":        "#45475a",
     "axes.grid":         True,
-    "figure.figsize":    (10, 5),
+    "figure.figsize":    (18, 9),
+    "font.size":         14,
+    "axes.titlesize":    18,
+    "axes.labelsize":    14,
+    "legend.fontsize":   13,
 })
 print("ok")
 #+end_src
