@@ -1288,6 +1288,13 @@ h2.footnotes {
     --color-important: var(--prot-color-magenta-fg);
 }
 
+/* Always reserve the scrollbar's space, so the viewport (and the
+   sidebar's 1/5 share of it) has the same width on short and long
+   pages. */
+html {
+    scrollbar-gutter: stable;
+}
+
 .post *,
 .post *::before,
 .post *::after {
