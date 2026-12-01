@@ -3,37 +3,37 @@ import Layout from "@layouts/Layout.astro";
 
 const experience = [
     {
+        period: "2023–2025",
         role: "Java Developer",
         organization: "Primion Technology GmbH",
-        period: "2023–2025",
         summary:
             "Designed modular access-control architectures and developed workflow-management and configuration systems with Java, REST services, and Angular.",
     },
     {
+        period: "2024",
         role: "Full-stack Web Developer",
         organization: "Vinnova",
-        period: "2024",
         summary:
             "Helped build a Node.js and React platform for detecting, mapping, and documenting damage to transport infrastructure.",
     },
     {
+        period: "2022–2023",
         role: "Software Engineer",
         organization: "Primion Technology GmbH",
-        period: "2022–2023",
         summary:
             "Worked on physical-security management software, mobile and desktop applications, an OPC UA integration, and DevOps processes for Java and .NET projects.",
     },
     {
+        period: "2020–2021",
         role: "Thesis & Internship",
         organization: "Primion Technology GmbH",
-        period: "2020–2021",
         summary:
             "Researched embedded software architectures, built a Jira Cloud migration tool, containerized test environments, and designed a Git workflow around the team’s release process.",
     },
     {
+        period: "2020–2021",
         role: "University Tutor",
         organization: "Albstadt-Sigmaringen University",
-        period: "2020–2021",
         summary:
             "Supported and assessed students in a practical course on discrete-event systems.",
     },
@@ -41,11 +41,11 @@ const experience = [
 
 const education = [
     {
+        period: "2018–2021",
         role: "B.Eng. Technical Computer Science",
         organization: "Albstadt-Sigmaringen University",
-        period: "2018–2021",
         summary:
-            "Studied software engineering, operating and distributed systems, databases, cloud and mobile systems, web development, applied mathematics, and artificial intelligence.",
+            "Studied software engineering, operating and distributed systems, databases, cloud and mobile systems, web development, applied mathematics, and artificial intelligence. My thesis compared communication and deployment architectures for an embedded access-controller platform, including multithreading, RPC, IPC, MQTT, and the performance and resource costs of using containers.",
     },
 ];
 
@@ -61,13 +61,18 @@ const skills = [
 
 <Layout
     title="About"
-    heading="Moamen Hredeen"
+    heading="About me"
     description="About Moamen Hredeen, a software developer focused on maintainable systems and software architecture."
 >
     <p>
-        I’m a software developer based in Germany, interested in solving
-        complex problems through clean code, thoughtful architecture, and
-        systems that remain maintainable over time.
+        I’m Moamen Hredeen, a software developer based in Germany, interested
+        in solving complex problems through clean code, thoughtful
+        architecture, and systems that remain maintainable over time.
+    </p>
+    <p class="about-links">
+        <a href="/cv.pdf">CV (PDF)</a> ·
+        <a href="https://github.com/moamenhredeen">GitHub</a> ·
+        <a href="https://linkedin.com/in/moamen-hraden">LinkedIn</a>
     </p>
 
     <h2>What I do</h2>
@@ -85,60 +90,87 @@ const skills = [
         environments, REST APIs, OPC UA, and systems programming with Rust.
     </p>
 
-    <h2>Background</h2>
-    <p>
-        I earned a B.Eng. in Technical Computer Science from
-        Albstadt-Sigmaringen University. My studies covered operating and
-        distributed systems, software engineering, databases, cloud and
-        mobile systems, web development, and artificial intelligence.
-    </p>
-    <p>
-        For my thesis, I compared communication and deployment architectures
-        for an embedded access-controller platform, including multithreading,
-        RPC, IPC, MQTT, and the performance and resource costs of using
-        containers.
-    </p>
-
     <h2>Experience</h2>
-    <dl>
+    <dl class="cv">
         {experience.map((item) => (
-            <>
-                <dt>{item.role} — {item.organization} — <time>{item.period}</time></dt>
-                <dd>{item.summary}</dd>
-            </>
+            <div>
+                <dt>
+                    {item.organization}
+                    <span class="cv-period">{item.period}</span>
+                </dt>
+                <dd>
+                    <strong>{item.role}</strong>
+                    <p>{item.summary}</p>
+                </dd>
+            </div>
         ))}
     </dl>
 
     <h2>Education</h2>
-    <dl>
+    <dl class="cv">
         {education.map((item) => (
-            <>
-                <dt>{item.role} — {item.organization} — <time>{item.period}</time></dt>
-                <dd>{item.summary}</dd>
-            </>
+            <div>
+                <dt>
+                    {item.organization}
+                    <span class="cv-period">{item.period}</span>
+                </dt>
+                <dd>
+                    <strong>{item.role}</strong>
+                    <p>{item.summary}</p>
+                </dd>
+            </div>
         ))}
     </dl>
 
     <h2>Skills</h2>
-    <dl>
+    <dl class="cv">
         {skills.map(([area, list]) => (
-            <>
+            <div>
                 <dt>{area}</dt>
                 <dd>{list}</dd>
-            </>
+            </div>
         ))}
     </dl>
-
-    <h2>Links</h2>
-    <ul>
-        <li><a href="/cv.pdf">Download my CV</a></li>
-        <li><a href="https://github.com/moamenhredeen">GitHub</a></li>
-        <li><a href="https://linkedin.com/in/moamen-hraden">LinkedIn</a></li>
-    </ul>
 </Layout>
 
 <style>
-    dd {
-        margin: 0.25rem 0 1rem 1.44rem;
+    /* Two-column rows like the blog index: company (with its dates) or
+       skill area on the left, details on the right; stacked on narrow
+       screens. */
+    .cv {
+        margin: 0 0 1.44rem;
+    }
+
+    .cv > div + div {
+        margin-top: 1.44rem;
+    }
+
+    .cv dt {
+        font-weight: 400;
+        padding-right: 1rem;
+    }
+
+    .cv-period {
+        display: block;
+        color: var(--prot-color-base-dim-fg);
+        font-size: 0.889rem;
+    }
+
+    .cv dd {
+        margin: 0;
+    }
+
+    .cv dd p {
+        margin: 0.25rem 0 0;
+        color: var(--prot-color-base-dim-fg);
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+
+    @media screen and (min-width: 44.375em) {
+        .cv > div {
+            display: grid;
+            grid-template-columns: 14em 1fr;
+        }
     }
 </style>
