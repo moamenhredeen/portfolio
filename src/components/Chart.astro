@@ -1,0 +1,64 @@
+---
+/**
+ * A chart rendered to inline SVG at build time with Observable Plot, so
+ * the page ships no chart JavaScript. Pass Plot options (with marks) from
+ * MDX; this component adds the site defaults:
+ *
+ * - series colours from the theme (`--chart-1` ... `--chart-6` in
+ *   global.css), assigned in `legend` order, so light, dark and the theme
+ *   toggle all work;
+ * - axes and grid in the muted text colour, text in the page font;
+ * - an HTML legend, a numbered "Figure N." caption and, if `table` is
+ *   given, the data as a table behind a <details> toggle.
+ *
+ * Hover values come from a `title` channel on the marks (native tooltip).
+ */
+import * as Plot from "@observablehq/plot";
+import { parseHTML } from "linkedom";
+
+interface Props {
+    caption: string;
+    options: Plot.PlotOptions;
+    // Series names in colour order; omit for a single series.
+    legend?: string[];
+    table?: { columns: string[]; rows: (string | number)[][] };
+}
+
+const { caption, options, legend = [], table } = Astro.props;
+const colors = legend.map((_, i) => `var(--chart-${i + 1})`);
+
+const { document } = parseHTML("<!doctype html><html><body></body></html>");
+const svg = Plot.plot({
+    width: 960,
+    height: 480,
+    marginRight: legend.length ? 140 : 20,
+    ...options,
+    color: { domain: legend, range: colors, ...options.color },
+    document,
+} as Plot.PlotOptions & { document: Document }).outerHTML;
+---
+
+<figure class="figure chart">
+    {legend.length > 1 && (
+        <ul class="chart-legend">
+            {legend.map((name, i) => (
+                <li><span class="chart-swatch" style={`background: var(--chart-${i + 1})`} />{name}</li>
+            ))}
+        </ul>
+    )}
+    <Fragment set:html={svg} />
+    <figcaption>{caption}</figcaption>
+    {table && (
+        <details class="chart-table">
+            <summary>Daten als Tabelle</summary>
+            <table>
+                <thead>
+                    <tr>{table.columns.map((column) => <th>{column}</th>)}</tr>
+                </thead>
+                <tbody>
+                    {table.rows.map((row) => <tr>{row.map((cell) => <td>{cell}</td>)}</tr>)}
+                </tbody>
+            </table>
+        </details>
+    )}
+</figure>

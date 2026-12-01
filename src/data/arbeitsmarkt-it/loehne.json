@@ -1,0 +1,106 @@
+{
+  "source": "Statistisches Bundesamt (Destatis), GENESIS-Online, Tabellen 62361-0001 und 62361-0002",
+  "base": "2025=100",
+  "series": [
+    {
+      "year": 2022,
+      "series": "it_services",
+      "value": 83.5
+    },
+    {
+      "year": 2022,
+      "series": "info_comm",
+      "value": 83.8
+    },
+    {
+      "year": 2022,
+      "series": "nominal",
+      "value": 85.9
+    },
+    {
+      "year": 2022,
+      "series": "real",
+      "value": 95.0
+    },
+    {
+      "year": 2023,
+      "series": "it_services",
+      "value": 89.2
+    },
+    {
+      "year": 2023,
+      "series": "info_comm",
+      "value": 89.2
+    },
+    {
+      "year": 2023,
+      "series": "nominal",
+      "value": 91.1
+    },
+    {
+      "year": 2023,
+      "series": "real",
+      "value": 95.1
+    },
+    {
+      "year": 2024,
+      "series": "it_services",
+      "value": 95.5
+    },
+    {
+      "year": 2024,
+      "series": "info_comm",
+      "value": 95.4
+    },
+    {
+      "year": 2024,
+      "series": "nominal",
+      "value": 96.1
+    },
+    {
+      "year": 2024,
+      "series": "real",
+      "value": 98.1
+    },
+    {
+      "year": 2025,
+      "series": "it_services",
+      "value": 100.0
+    },
+    {
+      "year": 2025,
+      "series": "info_comm",
+      "value": 100.0
+    },
+    {
+      "year": 2025,
+      "series": "nominal",
+      "value": 100.0
+    },
+    {
+      "year": 2025,
+      "series": "real",
+      "value": 100.0
+    }
+  ],
+  "summary": {
+    "firstYear": 2022,
+    "lastYear": 2025,
+    "growthPct": {
+      "it_services": 19.8,
+      "info_comm": 19.3,
+      "nominal": 16.4,
+      "real": 5.3
+    },
+    "partialYear": {
+      "year": 2026,
+      "months": 9,
+      "growthPct": {
+        "it_services": 4.6,
+        "info_comm": 5.0,
+        "nominal": 4.1,
+        "real": 1.4
+      }
+    }
+  }
+}

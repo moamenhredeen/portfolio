@@ -11,6 +11,8 @@ interface Props {
     datePublished?: string;
     author?: string;
     status?: string;
+    // Page language, e.g. "de" for a German post.
+    lang?: string;
 }
 
 const {
@@ -20,6 +22,7 @@ const {
     datePublished,
     author = 'Moamen Hredeen',
     status,
+    lang = 'en',
 } = Astro.props;
 const documentTitle = title ? `${title} — Moamen Hredeen` : 'Moamen Hredeen';
 const pathname = Astro.url.pathname;
@@ -51,7 +54,7 @@ const jsonLd = isArticle
         description,
         url: canonicalURL,
         mainEntityOfPage: canonicalURL,
-        inLanguage: 'en',
+        inLanguage: lang,
         ...(datePublished ? { datePublished, dateModified: datePublished } : {}),
         author: { '@type': 'Person', name: author, url: siteUrl },
         publisher: person,
@@ -62,13 +65,13 @@ const jsonLd = isArticle
         name: 'Moamen Hredeen',
         description,
         url: siteUrl,
-        inLanguage: 'en',
+        inLanguage: lang,
         author: person,
     };
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width" />
@@ -101,7 +104,7 @@ const jsonLd = isArticle
         <meta property="og:description" content={description} />
         <meta property="og:url" content={canonicalURL} />
         <meta property="og:site_name" content="Moamen Hredeen" />
-        <meta property="og:locale" content="en_US" />
+        <meta property="og:locale" content={lang === 'de' ? 'de_DE' : 'en_US'} />
 
         <!-- Twitter -->
         <meta name="twitter:card" content="summary" />

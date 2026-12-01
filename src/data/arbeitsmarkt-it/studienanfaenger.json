@@ -1,0 +1,358 @@
+{
+  "source": "Statistisches Bundesamt (Destatis), GENESIS-Online, Tabelle 21311-0012",
+  "subjects": [
+    "Informatik",
+    "Wirtschaftsinformatik",
+    "Medieninformatik",
+    "Ingenieurinformatik/Technische Informatik",
+    "Medizinische Informatik",
+    "Bioinformatik"
+  ],
+  "series": [
+    {
+      "year": 2015,
+      "subject": "Informatik",
+      "value": 15858
+    },
+    {
+      "year": 2015,
+      "subject": "Wirtschaftsinformatik",
+      "value": 9198
+    },
+    {
+      "year": 2015,
+      "subject": "Medieninformatik",
+      "value": 3028
+    },
+    {
+      "year": 2015,
+      "subject": "Ingenieurinformatik/Technische Informatik",
+      "value": 2045
+    },
+    {
+      "year": 2015,
+      "subject": "Medizinische Informatik",
+      "value": 505
+    },
+    {
+      "year": 2015,
+      "subject": "Bioinformatik",
+      "value": 392
+    },
+    {
+      "year": 2016,
+      "subject": "Informatik",
+      "value": 17175
+    },
+    {
+      "year": 2016,
+      "subject": "Wirtschaftsinformatik",
+      "value": 9126
+    },
+    {
+      "year": 2016,
+      "subject": "Medieninformatik",
+      "value": 2911
+    },
+    {
+      "year": 2016,
+      "subject": "Ingenieurinformatik/Technische Informatik",
+      "value": 2390
+    },
+    {
+      "year": 2016,
+      "subject": "Medizinische Informatik",
+      "value": 551
+    },
+    {
+      "year": 2016,
+      "subject": "Bioinformatik",
+      "value": 380
+    },
+    {
+      "year": 2017,
+      "subject": "Informatik",
+      "value": 17483
+    },
+    {
+      "year": 2017,
+      "subject": "Wirtschaftsinformatik",
+      "value": 9332
+    },
+    {
+      "year": 2017,
+      "subject": "Medieninformatik",
+      "value": 2864
+    },
+    {
+      "year": 2017,
+      "subject": "Ingenieurinformatik/Technische Informatik",
+      "value": 2359
+    },
+    {
+      "year": 2017,
+      "subject": "Medizinische Informatik",
+      "value": 520
+    },
+    {
+      "year": 2017,
+      "subject": "Bioinformatik",
+      "value": 470
+    },
+    {
+      "year": 2018,
+      "subject": "Informatik",
+      "value": 18140
+    },
+    {
+      "year": 2018,
+      "subject": "Wirtschaftsinformatik",
+      "value": 9891
+    },
+    {
+      "year": 2018,
+      "subject": "Medieninformatik",
+      "value": 2710
+    },
+    {
+      "year": 2018,
+      "subject": "Ingenieurinformatik/Technische Informatik",
+      "value": 2370
+    },
+    {
+      "year": 2018,
+      "subject": "Medizinische Informatik",
+      "value": 563
+    },
+    {
+      "year": 2018,
+      "subject": "Bioinformatik",
+      "value": 415
+    },
+    {
+      "year": 2019,
+      "subject": "Informatik",
+      "value": 18586
+    },
+    {
+      "year": 2019,
+      "subject": "Wirtschaftsinformatik",
+      "value": 9505
+    },
+    {
+      "year": 2019,
+      "subject": "Medieninformatik",
+      "value": 2549
+    },
+    {
+      "year": 2019,
+      "subject": "Ingenieurinformatik/Technische Informatik",
+      "value": 2442
+    },
+    {
+      "year": 2019,
+      "subject": "Medizinische Informatik",
+      "value": 629
+    },
+    {
+      "year": 2019,
+      "subject": "Bioinformatik",
+      "value": 384
+    },
+    {
+      "year": 2020,
+      "subject": "Informatik",
+      "value": 18272
+    },
+    {
+      "year": 2020,
+      "subject": "Wirtschaftsinformatik",
+      "value": 9369
+    },
+    {
+      "year": 2020,
+      "subject": "Medieninformatik",
+      "value": 2385
+    },
+    {
+      "year": 2020,
+      "subject": "Ingenieurinformatik/Technische Informatik",
+      "value": 2246
+    },
+    {
+      "year": 2020,
+      "subject": "Medizinische Informatik",
+      "value": 769
+    },
+    {
+      "year": 2020,
+      "subject": "Bioinformatik",
+      "value": 354
+    },
+    {
+      "year": 2021,
+      "subject": "Informatik",
+      "value": 18994
+    },
+    {
+      "year": 2021,
+      "subject": "Wirtschaftsinformatik",
+      "value": 9006
+    },
+    {
+      "year": 2021,
+      "subject": "Medieninformatik",
+      "value": 2323
+    },
+    {
+      "year": 2021,
+      "subject": "Ingenieurinformatik/Technische Informatik",
+      "value": 2342
+    },
+    {
+      "year": 2021,
+      "subject": "Medizinische Informatik",
+      "value": 533
+    },
+    {
+      "year": 2021,
+      "subject": "Bioinformatik",
+      "value": 361
+    },
+    {
+      "year": 2022,
+      "subject": "Informatik",
+      "value": 20271
+    },
+    {
+      "year": 2022,
+      "subject": "Wirtschaftsinformatik",
+      "value": 9138
+    },
+    {
+      "year": 2022,
+      "subject": "Medieninformatik",
+      "value": 2275
+    },
+    {
+      "year": 2022,
+      "subject": "Ingenieurinformatik/Technische Informatik",
+      "value": 2479
+    },
+    {
+      "year": 2022,
+      "subject": "Medizinische Informatik",
+      "value": 641
+    },
+    {
+      "year": 2022,
+      "subject": "Bioinformatik",
+      "value": 374
+    },
+    {
+      "year": 2023,
+      "subject": "Informatik",
+      "value": 21434
+    },
+    {
+      "year": 2023,
+      "subject": "Wirtschaftsinformatik",
+      "value": 10111
+    },
+    {
+      "year": 2023,
+      "subject": "Medieninformatik",
+      "value": 2057
+    },
+    {
+      "year": 2023,
+      "subject": "Ingenieurinformatik/Technische Informatik",
+      "value": 2553
+    },
+    {
+      "year": 2023,
+      "subject": "Medizinische Informatik",
+      "value": 566
+    },
+    {
+      "year": 2023,
+      "subject": "Bioinformatik",
+      "value": 420
+    },
+    {
+      "year": 2024,
+      "subject": "Informatik",
+      "value": 22083
+    },
+    {
+      "year": 2024,
+      "subject": "Wirtschaftsinformatik",
+      "value": 10344
+    },
+    {
+      "year": 2024,
+      "subject": "Medieninformatik",
+      "value": 2094
+    },
+    {
+      "year": 2024,
+      "subject": "Ingenieurinformatik/Technische Informatik",
+      "value": 2517
+    },
+    {
+      "year": 2024,
+      "subject": "Medizinische Informatik",
+      "value": 537
+    },
+    {
+      "year": 2024,
+      "subject": "Bioinformatik",
+      "value": 409
+    },
+    {
+      "year": 2025,
+      "subject": "Informatik",
+      "value": 21428
+    },
+    {
+      "year": 2025,
+      "subject": "Wirtschaftsinformatik",
+      "value": 10237
+    },
+    {
+      "year": 2025,
+      "subject": "Medieninformatik",
+      "value": 2055
+    },
+    {
+      "year": 2025,
+      "subject": "Ingenieurinformatik/Technische Informatik",
+      "value": 2430
+    },
+    {
+      "year": 2025,
+      "subject": "Medizinische Informatik",
+      "value": 600
+    },
+    {
+      "year": 2025,
+      "subject": "Bioinformatik",
+      "value": 339
+    }
+  ],
+  "summary": {
+    "firstYear": 2015,
+    "lastYear": 2025,
+    "totalFirst": 31026,
+    "totalLast": 37089,
+    "totalGrowthPct": 19.5,
+    "bySubject": {
+      "Informatik": 209724,
+      "Wirtschaftsinformatik": 105257,
+      "Medieninformatik": 27251,
+      "Ingenieurinformatik/Technische Informatik": 26173,
+      "Medizinische Informatik": 6414,
+      "Bioinformatik": 4298
+    }
+  }
+}

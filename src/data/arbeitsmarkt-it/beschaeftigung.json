@@ -1,0 +1,893 @@
+{
+  "source": "Statistisches Bundesamt (Destatis), GENESIS-Online, Tabelle 13111-0003",
+  "series": [
+    {
+      "date": "2008-03-31",
+      "series": "it",
+      "value": 825751,
+      "index": 100.0
+    },
+    {
+      "date": "2008-03-31",
+      "series": "total",
+      "value": 27463269,
+      "index": 100.0
+    },
+    {
+      "date": "2008-06-30",
+      "series": "it",
+      "value": 831335,
+      "index": 100.7
+    },
+    {
+      "date": "2008-06-30",
+      "series": "total",
+      "value": 27695398,
+      "index": 100.8
+    },
+    {
+      "date": "2008-09-30",
+      "series": "it",
+      "value": 842009,
+      "index": 102.0
+    },
+    {
+      "date": "2008-09-30",
+      "series": "total",
+      "value": 28226287,
+      "index": 102.8
+    },
+    {
+      "date": "2008-12-31",
+      "series": "it",
+      "value": 825547,
+      "index": 100.0
+    },
+    {
+      "date": "2008-12-31",
+      "series": "total",
+      "value": 27899513,
+      "index": 101.6
+    },
+    {
+      "date": "2009-03-31",
+      "series": "it",
+      "value": 825867,
+      "index": 100.0
+    },
+    {
+      "date": "2009-03-31",
+      "series": "total",
+      "value": 27580163,
+      "index": 100.4
+    },
+    {
+      "date": "2009-06-30",
+      "series": "it",
+      "value": 818663,
+      "index": 99.1
+    },
+    {
+      "date": "2009-06-30",
+      "series": "total",
+      "value": 27603281,
+      "index": 100.5
+    },
+    {
+      "date": "2009-09-30",
+      "series": "it",
+      "value": 821998,
+      "index": 99.5
+    },
+    {
+      "date": "2009-09-30",
+      "series": "total",
+      "value": 28024951,
+      "index": 102.0
+    },
+    {
+      "date": "2009-12-31",
+      "series": "it",
+      "value": 816485,
+      "index": 98.9
+    },
+    {
+      "date": "2009-12-31",
+      "series": "total",
+      "value": 27769343,
+      "index": 101.1
+    },
+    {
+      "date": "2010-03-31",
+      "series": "it",
+      "value": 820816,
+      "index": 99.4
+    },
+    {
+      "date": "2010-03-31",
+      "series": "total",
+      "value": 27658116,
+      "index": 100.7
+    },
+    {
+      "date": "2010-06-30",
+      "series": "it",
+      "value": 815808,
+      "index": 98.8
+    },
+    {
+      "date": "2010-06-30",
+      "series": "total",
+      "value": 27966601,
+      "index": 101.8
+    },
+    {
+      "date": "2010-09-30",
+      "series": "it",
+      "value": 821121,
+      "index": 99.4
+    },
+    {
+      "date": "2010-09-30",
+      "series": "total",
+      "value": 28505122,
+      "index": 103.8
+    },
+    {
+      "date": "2010-12-31",
+      "series": "it",
+      "value": 824189,
+      "index": 99.8
+    },
+    {
+      "date": "2010-12-31",
+      "series": "total",
+      "value": 28291928,
+      "index": 103.0
+    },
+    {
+      "date": "2011-03-31",
+      "series": "it",
+      "value": 835696,
+      "index": 101.2
+    },
+    {
+      "date": "2011-03-31",
+      "series": "total",
+      "value": 28331314,
+      "index": 103.2
+    },
+    {
+      "date": "2011-06-30",
+      "series": "it",
+      "value": 840835,
+      "index": 101.8
+    },
+    {
+      "date": "2011-06-30",
+      "series": "total",
+      "value": 28643583,
+      "index": 104.3
+    },
+    {
+      "date": "2011-09-30",
+      "series": "it",
+      "value": 853453,
+      "index": 103.4
+    },
+    {
+      "date": "2011-09-30",
+      "series": "total",
+      "value": 29216870,
+      "index": 106.4
+    },
+    {
+      "date": "2011-12-31",
+      "series": "it",
+      "value": 855371,
+      "index": 103.6
+    },
+    {
+      "date": "2011-12-31",
+      "series": "total",
+      "value": 29046131,
+      "index": 105.8
+    },
+    {
+      "date": "2012-03-31",
+      "series": "it",
+      "value": 869336,
+      "index": 105.3
+    },
+    {
+      "date": "2012-03-31",
+      "series": "total",
+      "value": 29082009,
+      "index": 105.9
+    },
+    {
+      "date": "2012-06-30",
+      "series": "it",
+      "value": 875534,
+      "index": 106.0
+    },
+    {
+      "date": "2012-06-30",
+      "series": "total",
+      "value": 29280034,
+      "index": 106.6
+    },
+    {
+      "date": "2012-09-30",
+      "series": "it",
+      "value": 893928,
+      "index": 108.3
+    },
+    {
+      "date": "2012-09-30",
+      "series": "total",
+      "value": 29753856,
+      "index": 108.3
+    },
+    {
+      "date": "2012-12-31",
+      "series": "it",
+      "value": 896810,
+      "index": 108.6
+    },
+    {
+      "date": "2012-12-31",
+      "series": "total",
+      "value": 29527929,
+      "index": 107.5
+    },
+    {
+      "date": "2013-03-31",
+      "series": "it",
+      "value": 899758,
+      "index": 109.0
+    },
+    {
+      "date": "2013-03-31",
+      "series": "total",
+      "value": 29422803,
+      "index": 107.1
+    },
+    {
+      "date": "2013-06-30",
+      "series": "it",
+      "value": 900465,
+      "index": 109.0
+    },
+    {
+      "date": "2013-06-30",
+      "series": "total",
+      "value": 29615680,
+      "index": 107.8
+    },
+    {
+      "date": "2013-09-30",
+      "series": "it",
+      "value": 910700,
+      "index": 110.3
+    },
+    {
+      "date": "2013-09-30",
+      "series": "total",
+      "value": 30164885,
+      "index": 109.8
+    },
+    {
+      "date": "2013-12-31",
+      "series": "it",
+      "value": 909507,
+      "index": 110.1
+    },
+    {
+      "date": "2013-12-31",
+      "series": "total",
+      "value": 29884370,
+      "index": 108.8
+    },
+    {
+      "date": "2014-03-31",
+      "series": "it",
+      "value": 920878,
+      "index": 111.5
+    },
+    {
+      "date": "2014-03-31",
+      "series": "total",
+      "value": 29932409,
+      "index": 109.0
+    },
+    {
+      "date": "2014-06-30",
+      "series": "it",
+      "value": 925753,
+      "index": 112.1
+    },
+    {
+      "date": "2014-06-30",
+      "series": "total",
+      "value": 30174505,
+      "index": 109.9
+    },
+    {
+      "date": "2014-09-30",
+      "series": "it",
+      "value": 931341,
+      "index": 112.8
+    },
+    {
+      "date": "2014-09-30",
+      "series": "total",
+      "value": 30662502,
+      "index": 111.6
+    },
+    {
+      "date": "2014-12-31",
+      "series": "it",
+      "value": 931284,
+      "index": 112.8
+    },
+    {
+      "date": "2014-12-31",
+      "series": "total",
+      "value": 30397759,
+      "index": 110.7
+    },
+    {
+      "date": "2015-03-31",
+      "series": "it",
+      "value": 937952,
+      "index": 113.6
+    },
+    {
+      "date": "2015-03-31",
+      "series": "total",
+      "value": 30528297,
+      "index": 111.2
+    },
+    {
+      "date": "2015-06-30",
+      "series": "it",
+      "value": 943417,
+      "index": 114.2
+    },
+    {
+      "date": "2015-06-30",
+      "series": "total",
+      "value": 30771297,
+      "index": 112.0
+    },
+    {
+      "date": "2015-09-30",
+      "series": "it",
+      "value": 960203,
+      "index": 116.3
+    },
+    {
+      "date": "2015-09-30",
+      "series": "total",
+      "value": 31333146,
+      "index": 114.1
+    },
+    {
+      "date": "2015-12-31",
+      "series": "it",
+      "value": 957993,
+      "index": 116.0
+    },
+    {
+      "date": "2015-12-31",
+      "series": "total",
+      "value": 31149605,
+      "index": 113.4
+    },
+    {
+      "date": "2016-03-31",
+      "series": "it",
+      "value": 967766,
+      "index": 117.2
+    },
+    {
+      "date": "2016-03-31",
+      "series": "total",
+      "value": 31209241,
+      "index": 113.6
+    },
+    {
+      "date": "2016-06-30",
+      "series": "it",
+      "value": 975272,
+      "index": 118.1
+    },
+    {
+      "date": "2016-06-30",
+      "series": "total",
+      "value": 31443318,
+      "index": 114.5
+    },
+    {
+      "date": "2016-09-30",
+      "series": "it",
+      "value": 994431,
+      "index": 120.4
+    },
+    {
+      "date": "2016-09-30",
+      "series": "total",
+      "value": 32007270,
+      "index": 116.5
+    },
+    {
+      "date": "2016-12-31",
+      "series": "it",
+      "value": 997637,
+      "index": 120.8
+    },
+    {
+      "date": "2016-12-31",
+      "series": "total",
+      "value": 31847718,
+      "index": 116.0
+    },
+    {
+      "date": "2017-03-31",
+      "series": "it",
+      "value": 1015022,
+      "index": 122.9
+    },
+    {
+      "date": "2017-03-31",
+      "series": "total",
+      "value": 31930223,
+      "index": 116.3
+    },
+    {
+      "date": "2017-06-30",
+      "series": "it",
+      "value": 1027486,
+      "index": 124.4
+    },
+    {
+      "date": "2017-06-30",
+      "series": "total",
+      "value": 32164973,
+      "index": 117.1
+    },
+    {
+      "date": "2017-09-30",
+      "series": "it",
+      "value": 1044312,
+      "index": 126.5
+    },
+    {
+      "date": "2017-09-30",
+      "series": "total",
+      "value": 32731752,
+      "index": 119.2
+    },
+    {
+      "date": "2017-12-31",
+      "series": "it",
+      "value": 1048405,
+      "index": 127.0
+    },
+    {
+      "date": "2017-12-31",
+      "series": "total",
+      "value": 32608868,
+      "index": 118.7
+    },
+    {
+      "date": "2018-03-31",
+      "series": "it",
+      "value": 1062409,
+      "index": 128.7
+    },
+    {
+      "date": "2018-03-31",
+      "series": "total",
+      "value": 32660492,
+      "index": 118.9
+    },
+    {
+      "date": "2018-06-30",
+      "series": "it",
+      "value": 1076339,
+      "index": 130.3
+    },
+    {
+      "date": "2018-06-30",
+      "series": "total",
+      "value": 32870228,
+      "index": 119.7
+    },
+    {
+      "date": "2018-09-30",
+      "series": "it",
+      "value": 1098489,
+      "index": 133.0
+    },
+    {
+      "date": "2018-09-30",
+      "series": "total",
+      "value": 33422016,
+      "index": 121.7
+    },
+    {
+      "date": "2018-12-31",
+      "series": "it",
+      "value": 1106601,
+      "index": 134.0
+    },
+    {
+      "date": "2018-12-31",
+      "series": "total",
+      "value": 33286212,
+      "index": 121.2
+    },
+    {
+      "date": "2019-03-31",
+      "series": "it",
+      "value": 1120793,
+      "index": 135.7
+    },
+    {
+      "date": "2019-03-31",
+      "series": "total",
+      "value": 33286173,
+      "index": 121.2
+    },
+    {
+      "date": "2019-06-30",
+      "series": "it",
+      "value": 1135328,
+      "index": 137.5
+    },
+    {
+      "date": "2019-06-30",
+      "series": "total",
+      "value": 33407262,
+      "index": 121.6
+    },
+    {
+      "date": "2019-09-30",
+      "series": "it",
+      "value": 1158456,
+      "index": 140.3
+    },
+    {
+      "date": "2019-09-30",
+      "series": "total",
+      "value": 33938159,
+      "index": 123.6
+    },
+    {
+      "date": "2019-12-31",
+      "series": "it",
+      "value": 1162375,
+      "index": 140.8
+    },
+    {
+      "date": "2019-12-31",
+      "series": "total",
+      "value": 33740124,
+      "index": 122.9
+    },
+    {
+      "date": "2020-03-31",
+      "series": "it",
+      "value": 1171648,
+      "index": 141.9
+    },
+    {
+      "date": "2020-03-31",
+      "series": "total",
+      "value": 33648183,
+      "index": 122.5
+    },
+    {
+      "date": "2020-06-30",
+      "series": "it",
+      "value": 1167291,
+      "index": 141.4
+    },
+    {
+      "date": "2020-06-30",
+      "series": "total",
+      "value": 33322952,
+      "index": 121.3
+    },
+    {
+      "date": "2020-09-30",
+      "series": "it",
+      "value": 1185649,
+      "index": 143.6
+    },
+    {
+      "date": "2020-09-30",
+      "series": "total",
+      "value": 33791865,
+      "index": 123.0
+    },
+    {
+      "date": "2020-12-31",
+      "series": "it",
+      "value": 1186037,
+      "index": 143.6
+    },
+    {
+      "date": "2020-12-31",
+      "series": "total",
+      "value": 33700284,
+      "index": 122.7
+    },
+    {
+      "date": "2021-03-31",
+      "series": "it",
+      "value": 1203048,
+      "index": 145.7
+    },
+    {
+      "date": "2021-03-31",
+      "series": "total",
+      "value": 33636048,
+      "index": 122.5
+    },
+    {
+      "date": "2021-06-30",
+      "series": "it",
+      "value": 1216324,
+      "index": 147.3
+    },
+    {
+      "date": "2021-06-30",
+      "series": "total",
+      "value": 33802173,
+      "index": 123.1
+    },
+    {
+      "date": "2021-09-30",
+      "series": "it",
+      "value": 1241842,
+      "index": 150.4
+    },
+    {
+      "date": "2021-09-30",
+      "series": "total",
+      "value": 34322787,
+      "index": 125.0
+    },
+    {
+      "date": "2021-12-31",
+      "series": "it",
+      "value": 1249377,
+      "index": 151.3
+    },
+    {
+      "date": "2021-12-31",
+      "series": "total",
+      "value": 34284367,
+      "index": 124.8
+    },
+    {
+      "date": "2022-03-31",
+      "series": "it",
+      "value": 1270419,
+      "index": 153.9
+    },
+    {
+      "date": "2022-03-31",
+      "series": "total",
+      "value": 34333843,
+      "index": 125.0
+    },
+    {
+      "date": "2022-06-30",
+      "series": "it",
+      "value": 1290809,
+      "index": 156.3
+    },
+    {
+      "date": "2022-06-30",
+      "series": "total",
+      "value": 34445087,
+      "index": 125.4
+    },
+    {
+      "date": "2022-09-30",
+      "series": "it",
+      "value": 1319790,
+      "index": 159.8
+    },
+    {
+      "date": "2022-09-30",
+      "series": "total",
+      "value": 34898881,
+      "index": 127.1
+    },
+    {
+      "date": "2022-12-31",
+      "series": "it",
+      "value": 1323226,
+      "index": 160.2
+    },
+    {
+      "date": "2022-12-31",
+      "series": "total",
+      "value": 34705174,
+      "index": 126.4
+    },
+    {
+      "date": "2023-03-31",
+      "series": "it",
+      "value": 1334133,
+      "index": 161.6
+    },
+    {
+      "date": "2023-03-31",
+      "series": "total",
+      "value": 34678916,
+      "index": 126.3
+    },
+    {
+      "date": "2023-06-30",
+      "series": "it",
+      "value": 1339349,
+      "index": 162.2
+    },
+    {
+      "date": "2023-06-30",
+      "series": "total",
+      "value": 34709056,
+      "index": 126.4
+    },
+    {
+      "date": "2023-09-30",
+      "series": "it",
+      "value": 1350318,
+      "index": 163.5
+    },
+    {
+      "date": "2023-09-30",
+      "series": "total",
+      "value": 35088917,
+      "index": 127.8
+    },
+    {
+      "date": "2023-12-31",
+      "series": "it",
+      "value": 1347774,
+      "index": 163.2
+    },
+    {
+      "date": "2023-12-31",
+      "series": "total",
+      "value": 34915438,
+      "index": 127.1
+    },
+    {
+      "date": "2024-03-31",
+      "series": "it",
+      "value": 1345628,
+      "index": 163.0
+    },
+    {
+      "date": "2024-03-31",
+      "series": "total",
+      "value": 34809583,
+      "index": 126.7
+    },
+    {
+      "date": "2024-06-30",
+      "series": "it",
+      "value": 1348116,
+      "index": 163.3
+    },
+    {
+      "date": "2024-06-30",
+      "series": "total",
+      "value": 34837102,
+      "index": 126.8
+    },
+    {
+      "date": "2024-09-30",
+      "series": "it",
+      "value": 1358926,
+      "index": 164.6
+    },
+    {
+      "date": "2024-09-30",
+      "series": "total",
+      "value": 35220294,
+      "index": 128.2
+    },
+    {
+      "date": "2024-12-31",
+      "series": "it",
+      "value": 1351137,
+      "index": 163.6
+    },
+    {
+      "date": "2024-12-31",
+      "series": "total",
+      "value": 35018375,
+      "index": 127.5
+    },
+    {
+      "date": "2025-03-31",
+      "series": "it",
+      "value": 1352336,
+      "index": 163.8
+    },
+    {
+      "date": "2025-03-31",
+      "series": "total",
+      "value": 34887706,
+      "index": 127.0
+    },
+    {
+      "date": "2025-06-30",
+      "series": "it",
+      "value": 1343530,
+      "index": 162.7
+    },
+    {
+      "date": "2025-06-30",
+      "series": "total",
+      "value": 34885488,
+      "index": 127.0
+    },
+    {
+      "date": "2025-09-30",
+      "series": "it",
+      "value": 1348018,
+      "index": 163.2
+    },
+    {
+      "date": "2025-09-30",
+      "series": "total",
+      "value": 35215934,
+      "index": 128.2
+    },
+    {
+      "date": "2025-12-31",
+      "series": "it",
+      "value": 1336425,
+      "index": 161.8
+    },
+    {
+      "date": "2025-12-31",
+      "series": "total",
+      "value": 34985555,
+      "index": 127.4
+    },
+    {
+      "date": "2026-03-31",
+      "series": "it",
+      "value": 1333260,
+      "index": 161.5
+    },
+    {
+      "date": "2026-03-31",
+      "series": "total",
+      "value": 34825934,
+      "index": 126.8
+    }
+  ],
+  "summary": {
+    "start": "2008-03-31",
+    "end": "2026-03-31",
+    "itStart": 825751,
+    "itEnd": 1333260,
+    "totalStart": 27463269,
+    "totalEnd": 34825934,
+    "itGrowthPct": 61.5,
+    "totalGrowthPct": 26.8,
+    "itShareStart": 3.01,
+    "itShareEnd": 3.83
+  }
+}

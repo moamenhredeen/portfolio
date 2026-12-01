@@ -1,0 +1,71 @@
+---
+layout: '@layouts/PostLayout.astro'
+title: Der IT-Arbeitsmarkt in Deutschland
+description: Wie entwickelt sich der IT-Arbeitsmarkt in Deutschland? Beschäftigung, Nachwuchs und Löhne auf Basis von Destatis-Daten.
+author: Moamen Hredeen
+date: "2026-11-30"
+status: In Progress
+lang: de
+tags:
+  - Data
+  - Arbeitsmarkt
+  - IT
+---
+
+import * as Plot from "@observablehq/plot"
+import Chart from "@components/Chart.astro"
+import beschaeftigung from "../../../data/arbeitsmarkt-it/beschaeftigung.json"
+
+export const de = (n, digits = 0) => n.toLocaleString("de-DE", { minimumFractionDigits: digits, maximumFractionDigits: digits })
+export const quarter = (date) => `${date.getFullYear()} Q${Math.floor(date.getMonth() / 3) + 1}`
+
+export const names = { it: "IT-Branche", total: "Gesamtwirtschaft" }
+export const employment = beschaeftigung.series.map((d) => ({ ...d, date: new Date(d.date), name: names[d.series] }))
+export const summary = beschaeftigung.summary
+
+Fachkräftemangel in der IT ist ein Dauerthema in Presse und Politik. Aber wie sieht es aus, wenn man in die Rohdaten schaut? Dieser Post nutzt öffentliche Daten des Statistischen Bundesamtes (Destatis), um den deutschen IT-Arbeitsmarkt quantitativ zu betrachten.
+
+Leitfragen:
+
+- Wie entwickelt sich die Beschäftigung in der IT seit 2008, absolut und im Vergleich zur Gesamtwirtschaft?
+- Wächst der Nachwuchs mit?
+- Wie entwickeln sich die Löhne, nominal und real?
+
+# Beschäftigung: IT gegen Gesamtwirtschaft
+
+Als IT-Branche zählt hier der Wirtschaftsabschnitt *Information und Kommunikation* (WZ 2008, Abschnitt J) der Beschäftigtenstatistik. Die Zahlen sind sozialversicherungspflichtig Beschäftigte am Arbeitsort, jeweils zum Quartalsende.
+
+Zwischen {quarter(new Date(summary.start))} und {quarter(new Date(summary.end))} stieg die Beschäftigung in der IT-Branche von {de(summary.itStart)} auf {de(summary.itEnd)}, ein Plus von {de(summary.itGrowthPct, 1)} %. Die Gesamtwirtschaft wuchs im selben Zeitraum um {de(summary.totalGrowthPct, 1)} %. Damit stieg der Anteil der IT an allen Beschäftigten von {de(summary.itShareStart, 2)} % auf {de(summary.itShareEnd, 2)} %.
+
+<Chart
+  caption={`Beschäftigung indexiert (${quarter(new Date(summary.start))} = 100). Quelle: ${beschaeftigung.source}.`}
+  legend={[names.it, names.total]}
+  options={{
+    x: { label: null },
+    y: { label: "Index", grid: true },
+    marks: [
+      Plot.ruleY([100], { stroke: "currentColor", strokeDasharray: "3,3", strokeOpacity: 0.6 }),
+      Plot.lineY(employment, { x: "date", y: "index", stroke: "name", strokeWidth: 2 }),
+      Plot.text(employment, Plot.selectLast({ x: "date", y: "index", z: "name", text: "name", dx: 8, textAnchor: "start", fill: "var(--prot-color-base-fg)" })),
+      Plot.dot(employment, {
+        x: "date",
+        y: "index",
+        r: 6,
+        fill: "transparent",
+        title: (d) => `${d.name}, ${quarter(d.date)}\nIndex ${de(d.index, 1)}\n${de(d.value)} Beschäftigte`,
+      }),
+    ],
+  }}
+  table={{
+    columns: ["Stichtag", "IT-Branche", "Gesamtwirtschaft"],
+    rows: employment
+      .filter((d) => d.series === "it" && d.date.getMonth() === 2)
+      .map((d) => [
+        quarter(d.date),
+        de(d.value),
+        de(employment.find((t) => t.series === "total" && +t.date === +d.date).value),
+      ]),
+  }}
+/>
+
+Die IT-Branche wuchs mehr als doppelt so schnell wie die Gesamtwirtschaft und hat damit strukturell an Gewicht gewonnen.

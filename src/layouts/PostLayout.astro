@@ -10,6 +10,7 @@ type Props = MarkdownLayoutProps<{
     author?: string;
     date?: string | Date;
     status?: string;
+    lang?: string;
 }>;
 
 const { frontmatter } = Astro.props;
@@ -24,6 +25,7 @@ const dateTime = frontmatter.date
     datePublished={dateTime}
     author={frontmatter.author ?? "Moamen Hredeen"}
     status={frontmatter.status}
+    lang={frontmatter.lang}
 >
     <slot />
     <Comments client:visible slug={Astro.url.pathname} />

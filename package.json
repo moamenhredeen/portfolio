@@ -10,7 +10,8 @@
     "deploy": "astro build && npx wrangler deploy",
     "comments:pending": "npx wrangler d1 execute portfolio-comments --remote --command \"SELECT id, slug, author, body, created_at FROM comments WHERE approved = 0 ORDER BY created_at\"",
     "comments:approve": "npx wrangler d1 execute portfolio-comments --remote --command",
-    "comments:list": "npx wrangler d1 execute portfolio-comments --remote --command \"SELECT id, slug, author, approved, created_at FROM comments ORDER BY created_at DESC LIMIT 50\""
+    "comments:list": "npx wrangler d1 execute portfolio-comments --remote --command \"SELECT id, slug, author, approved, created_at FROM comments ORDER BY created_at DESC LIMIT 50\"",
+    "sync:arbeitsmarkt": "node -e \"require('fs').cpSync('../arbeitsmarkt-it/out','src/data/arbeitsmarkt-it',{recursive:true})\""
   },
   "dependencies": {
     "@astrojs/mdx": "^7.0.5",
@@ -18,9 +19,11 @@
     "@astrojs/sitemap": "^3.7.3",
     "@astrojs/vue": "^7.0.2",
     "@d2lang/d2": "0.1.34",
+    "@observablehq/plot": "0.6.19",
     "@tailwindcss/vite": "^4.1.10",
     "astro": "^7.2.2",
     "katex": "^0.18.4",
+    "linkedom": "0.18.15",
     "rehype-citation": "^2.3.2",
     "rehype-katex": "^7.0.1",
     "remark-github-alerts": "^0.1.1",

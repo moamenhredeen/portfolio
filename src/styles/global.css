@@ -1524,3 +1524,79 @@ figure.demo figcaption::before {
     height: auto;
     margin-bottom: 0.5rem;
 }
+
+/* Charts (src/components/Chart.astro).  Categorical series colours in
+   fixed order, validated for colour-vision deficiency and contrast with
+   the dataviz palette checker: light against #ffffff, dark against
+   #000000.  Light slot 4 (gold) is below 3:1, hence the table view. */
+:root {
+    --chart-1: #1481b8;
+    --chart-2: #dd713c;
+    --chart-3: #9966cc;
+    --chart-4: #c38e22;
+    --chart-5: #00a4b3;
+    --chart-6: #5a7a2e;
+}
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --chart-1: #4f8fe0;
+        --chart-2: #e0703a;
+        --chart-3: #9a7be8;
+        --chart-4: #c08a1e;
+        --chart-5: #1ea3b0;
+        --chart-6: #7a9e2a;
+    }
+}
+:root[data-theme="dark"] {
+    --chart-1: #4f8fe0;
+    --chart-2: #e0703a;
+    --chart-3: #9a7be8;
+    --chart-4: #c08a1e;
+    --chart-5: #1ea3b0;
+    --chart-6: #7a9e2a;
+}
+
+/* Fill the text column; the 960px drawing scales with it, so text and
+   lines keep their proportions. */
+figure.chart svg {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    overflow: visible;
+    color: var(--prot-color-base-dim-fg);
+    font-family: var(--font-family);
+    font-size: 12px;
+}
+.chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    margin: 0 0 0.5rem;
+    padding: 0;
+    list-style: none;
+    font-size: 0.889rem;
+}
+.chart-legend li {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0;
+}
+.chart-swatch {
+    width: 0.9rem;
+    height: 0.25rem;
+    border-radius: 2px;
+}
+.chart-table {
+    margin-top: 0.5rem;
+    font-size: 0.889rem;
+}
+.chart-table summary {
+    color: var(--prot-color-base-link-fg);
+    cursor: pointer;
+}
+.chart-table table {
+    margin: 0.5rem 0 0;
+    font-variant-numeric: tabular-nums;
+}
