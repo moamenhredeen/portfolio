@@ -1,0 +1,17 @@
+---
+// An interactive demo in a post: a tinted band like a code block, with
+// a numbered "Demo N." caption below it. Shared control styles live in
+// global.css under `.demo-body`.
+interface Props {
+    caption?: string;
+}
+
+const { caption } = Astro.props;
+---
+
+<figure class="demo">
+    <div class="demo-body">
+        <slot />
+    </div>
+    {caption && <figcaption>{caption}</figcaption>}
+</figure>

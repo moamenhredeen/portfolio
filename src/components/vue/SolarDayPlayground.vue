@@ -82,9 +82,7 @@ onBeforeUnmount(stop);
 </script>
 
 <template>
-  <figure class="solar-day">
-    <figcaption>One rotation, then the extra turn toward the Sun</figcaption>
-
+  <div class="solar-day">
     <svg
       class="diagram"
       viewBox="0 0 620 285"
@@ -158,10 +156,10 @@ onBeforeUnmount(stop);
     </svg>
 
     <div class="controls">
-      <button type="button" @click="running ? stop() : play()">
+      <button type="button" class="primary" @click="running ? stop() : play()">
         {{ running ? "Pause" : progress >= 1 ? "Again" : "Play" }}
       </button>
-      <button type="button" class="quiet" @click="reset">Reset</button>
+      <button type="button" @click="reset">Reset</button>
       <label>
         <span class="sr-only">Move through the animation</span>
         <input
@@ -174,32 +172,14 @@ onBeforeUnmount(stop);
         />
       </label>
     </div>
-  </figure>
+  </div>
 </template>
 
 <style scoped>
-.solar-day {
-  width: 100%;
-  margin: 0;
-  padding: 1rem;
-  border: 1px solid var(--rule-dark);
-  color: var(--ink);
-  background: var(--paper-raised);
-}
-
-figcaption {
-  padding-bottom: 0.65rem;
-  border-bottom: 1px solid var(--rule);
-  font-size: 0.9rem;
-  font-style: italic;
-  text-align: center;
-}
-
 .diagram {
   display: block;
   width: 100%;
   height: auto;
-  font-family: "Iosevka", monospace;
   font-size: 11px;
 }
 
@@ -208,24 +188,24 @@ figcaption {
 .rotation-ring,
 .surface .grid {
   fill: none;
-  stroke: var(--rule-dark);
+  stroke: var(--prot-color-base-dim-fg);
   stroke-width: 1.5;
 }
 
 .orbit,
 .rotation-ring { stroke-dasharray: 4 5; }
 .sun-line { stroke: color-mix(in srgb, var(--accent) 50%, transparent); stroke-dasharray: 3 5; }
-.earth { stroke: var(--ink); stroke-width: 1.5; }
+.earth { stroke: var(--prot-color-base-fg); stroke-width: 1.5; }
 .surface .grid {
-  stroke: color-mix(in srgb, var(--ink) 38%, transparent);
+  stroke: color-mix(in srgb, var(--prot-color-base-fg) 38%, transparent);
   stroke-width: 1;
 }
 .surface .land {
   fill: color-mix(in srgb, var(--accent) 32%, transparent);
-  stroke: color-mix(in srgb, var(--accent) 60%, var(--ink));
+  stroke: color-mix(in srgb, var(--accent) 60%, var(--prot-color-base-fg));
 }
-.observer { fill: var(--accent); stroke: var(--paper-raised); stroke-width: 2; }
-.pole { fill: var(--ink); }
+.observer { fill: var(--accent); stroke: var(--prot-color-base-bg); stroke-width: 2; }
+.pole { fill: var(--prot-color-base-fg); }
 
 .extra-arc {
   fill: none;
@@ -235,31 +215,20 @@ figcaption {
   stroke-dasharray: 1;
 }
 
-svg text { fill: var(--muted); }
-.legend-rotation { stroke: var(--rule-dark); stroke-width: 2; stroke-dasharray: 4 4; }
+svg text { fill: var(--prot-color-base-dim-fg); }
+.legend-rotation { stroke: var(--prot-color-base-dim-fg); stroke-width: 2; stroke-dasharray: 4 4; }
 .legend-extra { stroke: var(--accent); stroke-width: 6; stroke-linecap: round; }
 
 .controls {
   display: grid;
   grid-template-columns: auto auto minmax(8rem, 1fr);
   align-items: center;
-  gap: 0.55rem;
-  padding-top: 0.7rem;
-  border-top: 1px solid var(--rule);
+  gap: 0.5rem;
+  margin-top: 0.75rem;
 }
 
-button {
-  padding: 0.45rem 0.7rem;
-  border: 1px solid var(--ink);
-  color: var(--paper-raised);
-  background: var(--ink);
-  font: 700 0.72rem "Iosevka", monospace;
-  cursor: pointer;
-}
-
-button.quiet { color: var(--ink); background: transparent; }
-.controls label { margin-left: 0.4rem; }
-input[type="range"] { width: 100%; accent-color: var(--accent); }
+.controls label { margin-left: 0.5rem; }
+input[type="range"] { width: 100%; }
 
 .sr-only {
   position: absolute;

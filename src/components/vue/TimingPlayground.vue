@@ -101,24 +101,19 @@ onBeforeUnmount(reset)
 </script>
 
 <template>
-  <section class="playground" aria-labelledby="timing-playground-title">
-    <header class="playground__header">
-      <div>
-        <p class="eyebrow">Interactive event stream</p>
-        <h2 id="timing-playground-title">One burst, three behaviours</h2>
-      </div>
-      <p class="instructions">Run a burst of 12 events, 100 ms apart. Each moving dot is a function call.</p>
-    </header>
+  <div class="timing">
+    <p class="demo-hint">Run a burst of 12 events, 100 ms apart. Each moving dot is a function call.</p>
 
     <div class="controls">
-      <button type="button" :disabled="running" @click="runBurst">
+      <button type="button" class="primary" :disabled="running" @click="runBurst">
         {{ running ? 'Burst running…' : 'Run event burst' }}
       </button>
-      <button type="button" class="button--quiet" @click="emitEvent()">Emit one</button>
-      <button type="button" class="button--quiet" @click="reset">Reset</button>
+      <button type="button" @click="emitEvent()">Emit one</button>
+      <button type="button" @click="reset">Reset</button>
       <label>
-        Interval <output>{{ intervalLabel }}</output>
+        Interval
         <input v-model.number="wait" type="range" min="200" max="1000" step="100">
+        <output>{{ intervalLabel }}</output>
       </label>
     </div>
 
@@ -145,63 +140,53 @@ onBeforeUnmount(reset)
         <output class="count">{{ counts[lane.id] }}</output>
       </div>
     </div>
-
-    <p class="takeaway">
-      Throttle emits <em>during</em> sustained activity. Debounce waits for quiet.
-    </p>
-  </section>
+  </div>
 </template>
 
 <style scoped>
-.playground {
-  width: 100%;
-  padding: 1.25rem;
-  border: 1px solid var(--rule-dark);
-  color: var(--ink);
-  background: var(--paper-raised);
-  font-family: inherit;
-}
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0.75rem 0 1rem; }
+label { display: flex; align-items: center; gap: 0.5rem; margin-left: auto; color: var(--prot-color-base-dim-fg); }
+label output { min-width: 4.5em; color: var(--prot-color-base-fg); text-align: right; font-variant-numeric: tabular-nums; }
+input { width: 8rem; }
 
-.playground__header {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--rule);
-}
-
-.playground h2 { margin: 0; font-size: 1.25rem; }
-.eyebrow { margin: 0 0 .2rem; color: var(--accent); font: 700 .65rem/1.2 "Iosevka", monospace; letter-spacing: .1em; text-transform: uppercase; }
-.instructions { margin: 0; color: var(--muted); font-size: .82rem; line-height: 1.45; }
-
-.controls { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; padding: 1rem 0; }
-button { padding: .48rem .7rem; border: 1px solid var(--ink); color: var(--paper-raised); background: var(--ink); font: 700 .72rem "Iosevka", monospace; cursor: pointer; }
-button:disabled { cursor: wait; opacity: .55; }
-.button--quiet { color: var(--ink); background: transparent; }
-label { display: grid; grid-template-columns: auto auto; gap: 0 .5rem; margin-left: auto; color: var(--muted); font-size: .72rem; }
-label output { color: var(--ink); text-align: right; }
-input { grid-column: 1 / -1; width: 10rem; accent-color: var(--accent); }
-
-.legend { display: flex; justify-content: space-between; margin: 0 2.3rem .35rem 8.5rem; color: var(--muted); font: .6rem "Iosevka", monospace; }
+.legend { display: flex; justify-content: space-between; margin: 0 2.5rem 0.25rem 9rem; color: var(--prot-color-base-dim-fg); font-size: 0.85em; }
 .lanes { border-block: 1px solid var(--rule); }
-.lane { display: grid; grid-template-columns: 8rem 1fr 1.8rem; gap: .5rem; align-items: center; min-height: 4.25rem; }
+.lane { display: grid; grid-template-columns: 8.5rem 1fr 2rem; gap: 0.5rem; align-items: center; min-height: 3.5rem; }
 .lane + .lane { border-top: 1px solid var(--rule); }
-.lane__label { display: flex; flex-direction: column; }
-.lane__label strong { font-size: .82rem; }
-.lane__label span { color: var(--muted); font-size: .65rem; line-height: 1.25; }
-.track { position: relative; height: 2.15rem; overflow: hidden; border-left: 1px solid var(--rule-dark); background: repeating-linear-gradient(90deg, transparent 0, transparent calc(25% - 1px), var(--rule) 25%); }
-.mark { position: absolute; top: .3rem; right: -.9rem; display: grid; place-items: center; width: 1.55rem; height: 1.55rem; border-radius: 50%; color: white; background: var(--muted); font: 700 .56rem "Iosevka", monospace; animation: travel 3.5s linear forwards; }
-.mark--throttle { background: #2f5d80; }
-.mark--debounce { background: var(--accent); }
-.count { font: 700 .75rem "Iosevka", monospace; text-align: right; }
-.takeaway { margin: 1rem 0 0; font-size: .82rem; text-align: center; }
+.lane__label { display: flex; flex-direction: column; line-height: 1.3; }
+.lane__label span { color: var(--prot-color-base-dim-fg); font-size: 0.85em; }
+.track {
+  position: relative;
+  height: 2.15rem;
+  overflow: hidden;
+  border-left: 1px solid var(--prot-color-base-dim-fg);
+  background: repeating-linear-gradient(90deg, transparent 0, transparent calc(25% - 1px), var(--rule) 25%), var(--prot-color-base-bg);
+}
+.mark {
+  position: absolute;
+  top: 0.3rem;
+  right: -0.9rem;
+  display: grid;
+  place-items: center;
+  width: 1.55rem;
+  height: 1.55rem;
+  border-radius: 50%;
+  color: var(--prot-color-base-bg);
+  background: var(--prot-color-base-dim-fg);
+  font-size: 0.7em;
+  font-style: normal;
+  font-weight: 700;
+  animation: travel 3.5s linear forwards;
+}
+.mark--throttle { background: var(--prot-color-base-link-fg); }
+.mark--debounce { background: var(--prot-color-magenta-fg); }
+.count { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
 
-@keyframes travel { to { transform: translateX(calc(-100% - 30rem)); opacity: .15; } }
+@keyframes travel { to { transform: translateX(calc(-100% - 30rem)); opacity: 0.15; } }
 
 @media (max-width: 600px) {
-  .playground__header { grid-template-columns: 1fr; }
-  label { width: 100%; margin: .4rem 0 0; }
-  input { width: 100%; }
+  label { width: 100%; margin: 0.25rem 0 0; }
+  input { flex: 1; }
   .legend { margin-left: 6.5rem; }
   .lane { grid-template-columns: 6rem 1fr 1.5rem; }
 }

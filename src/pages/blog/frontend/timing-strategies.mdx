@@ -16,7 +16,7 @@ import FramePlayground from '../../../components/vue/FramePlayground.vue'
 import BatchPlayground from '../../../components/vue/BatchPlayground.vue'
 import IdlePlayground from '../../../components/vue/IdlePlayground.vue'
 import RequestRace from '../../../components/vue/RequestRace.vue'
-import Wrapper from '../../../components/Wrapper.astro'
+import Demo from '../../../components/Demo.astro'
 
 I was once asked to implement a throttle function. I wrote a debounce function instead.
 
@@ -34,9 +34,9 @@ event stream → timing strategy → expensive work
 
 They do not make the work itself faster. They decide **which calls are allowed to happen, and when**.
 
-<Wrapper>
+<Demo caption="One burst, three behaviours: throttle calls during the burst, debounce waits for quiet.">
   <TimingPlayground client:visible />
-</Wrapper>
+</Demo>
 
 Try the burst with different intervals. The unfiltered lane calls the function twelve times. Throttle keeps reporting progress while the burst is active. Debounce produces one call only after the burst has ended. That is the central distinction.
 
@@ -144,9 +144,9 @@ Calls that arrive before the next frame are coalesced, and the latest value is r
 
 Use it for visual state. Do not use it as a general rate limiter for API requests—the frame rate is much too frequent, and painting is unrelated to network policy.
 
-<Wrapper>
+<Demo caption="requestAnimationFrame: pointer events arrive faster than the screen can paint.">
   <FramePlayground client:visible />
-</Wrapper>
+</Demo>
 
 # Batch work instead of delaying it
 
@@ -173,9 +173,9 @@ function batch<T>(consume: (items: T[]) => void, wait: number) {
 
 Logging, telemetry, and bulk writes often benefit from batching. Debounce and throttle discard calls according to a policy; batching preserves their data and changes the unit of work.
 
-<Wrapper>
+<Demo caption="Batching keeps every item and reduces the overhead.">
   <BatchPlayground client:visible />
-</Wrapper>
+</Demo>
 
 # Defer work until the browser is idle
 
@@ -194,9 +194,9 @@ requestIdleCallback(
 
 Idle time is not guaranteed, so important work needs a timeout or another fallback. Browser support and execution conditions also differ from the universally available timer APIs.
 
-<Wrapper>
+<Demo caption="Idle scheduling does optional work when the browser has room.">
   <IdlePlayground client:visible />
-</Wrapper>
+</Demo>
 
 # Async work needs cancellation too
 
@@ -221,9 +221,9 @@ async function search(query: string) {
 
 Timing and cancellation solve different problems. The timing strategy controls when work starts; cancellation controls whether obsolete work may finish.
 
-<Wrapper>
+<Demo caption="Three requests that finish out of order; aborting keeps the latest one.">
   <RequestRace client:visible />
-</Wrapper>
+</Demo>
 
 # Choosing a strategy
 

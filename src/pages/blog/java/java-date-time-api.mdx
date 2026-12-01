@@ -13,7 +13,7 @@ tags:
 
 import SolarDayPlayground from '../../../components/vue/SolarDayPlayground.vue'
 import LongitudeTimePlayground from '../../../components/vue/LongitudeTimePlayground.vue'
-import Wrapper from '../../../components/Wrapper.astro'
+import Demo from '../../../components/Demo.astro'
 
 Time looks simple. A clock shows the time, a calendar shows the date, and a timestamp appears to pin down a moment. Then we try to represent those values in software and discover that they mean very different things.
 
@@ -41,9 +41,9 @@ That Sun-to-Sun cycle is a **solar day**. It averages about 24 hours, and it is 
 
 The word *averages* is important. The apparent Sun does not move across the sky at a perfectly uniform rate throughout the year, so two observed solar noons are not always exactly 24 hours apart. A useful clock cannot speed up and slow down with that variation. Instead, clocks follow **mean solar time**: a uniform version of the solar day.
 
-<Wrapper>
+<Demo caption="One rotation, then the extra turn toward the Sun.">
   <SolarDayPlayground client:visible />
-</Wrapper>
+</Demo>
 
 Now we have the first piece of the model. As Earth turns, noon reaches different places at different moments. To say which place reaches it first, we need to describe east–west position. We need longitude.
 
@@ -77,9 +77,9 @@ In an idealized model, the relationship looks simple:
 
 This is **local mean solar time**. It tells us what a uniform clock based on the Sun would show at a particular longitude. It does not tell us the legal time printed on a train ticket or displayed by a phone. Civil clocks follow time zones, and their boundaries rarely form tidy 15° bands.
 
-<Wrapper>
+<Demo caption="Drag the red meridian around the Earth to see the solar-time difference.">
   <LongitudeTimePlayground client:visible />
-</Wrapper>
+</Demo>
 
 ## Latitude, seasons, and the length of a day
 

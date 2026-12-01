@@ -35,13 +35,55 @@ onBeforeUnmount(reset)
 </script>
 
 <template>
-  <section class="demo" aria-labelledby="batch-title">
-    <header><div><small>Batching</small><h3 id="batch-title">Preserve every item, reduce the overhead</h3></div><div><button @click="add">Add item</button><button @click="burst">Add 10 quickly</button><button @click="reset">Reset</button></div></header>
-    <div class="queue"><b>Waiting</b><span v-if="!queue.length">Queue is empty</span><i v-for="item in queue" :key="item">{{ item }}</i></div>
-    <div class="results"><p v-if="!batches.length">Completed batches will appear here.</p><div v-for="batch in batches.slice(0, 3)" :key="batch.id"><b>Batch {{ batch.id }}</b><span>{{ batch.items.join(' · ') }}</span></div></div>
-  </section>
+  <div class="batch">
+    <div class="controls">
+      <button type="button" class="primary" @click="add">Add item</button>
+      <button type="button" @click="burst">Add 10 quickly</button>
+      <button type="button" @click="reset">Reset</button>
+    </div>
+    <div class="queue">
+      <span class="queue__label">Waiting</span>
+      <span v-if="!queue.length" class="empty">Queue is empty</span>
+      <i v-for="item in queue" :key="item">{{ item }}</i>
+    </div>
+    <div class="results">
+      <p v-if="!batches.length" class="empty">Completed batches will appear here.</p>
+      <div v-for="batch in batches.slice(0, 3)" :key="batch.id" class="batch-row">
+        <span>Batch {{ batch.id }}</span>
+        <span>{{ batch.items.join(' · ') }}</span>
+      </div>
+    </div>
+  </div>
 </template>
 
 <style scoped>
-.demo{width:100%;padding:1.1rem;border:1px solid var(--rule-dark);background:var(--paper-raised)}header{display:flex;justify-content:space-between;gap:1rem;margin-bottom:.9rem}h3{margin:.1rem 0;font-size:1rem}small{color:var(--accent);font:700 .62rem "Iosevka",monospace;text-transform:uppercase}header div:last-child{display:flex;flex-wrap:wrap;justify-content:end;gap:.35rem}button{border:1px solid var(--ink);padding:.35rem .55rem;background:transparent;font:700 .62rem "Iosevka",monospace;cursor:pointer}.queue{display:flex;align-items:center;gap:.35rem;min-height:3.2rem;padding:.65rem;border:1px dashed var(--rule-dark)}.queue b{margin-right:.4rem;font-size:.72rem}.queue span,.results p{margin:0;color:var(--muted);font-size:.72rem}.queue i{display:grid;width:1.65rem;height:1.65rem;place-items:center;border-radius:50%;color:white;background:var(--accent);font:normal 600 .6rem "Iosevka",monospace;animation:arrive .2s ease-out}.results{display:grid;gap:.4rem;margin-top:.7rem}.results div{display:grid;grid-template-columns:5rem 1fr;padding:.45rem .6rem;background:var(--code-bg);font-size:.7rem}.results span{font-family:"Iosevka",monospace}@keyframes arrive{from{transform:scale(.3);opacity:0}}@media(max-width:600px){header{display:block}header div:last-child{justify-content:start;margin-top:.6rem}.queue{flex-wrap:wrap}}
+.controls { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+.queue {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 3rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px dashed var(--prot-color-base-dim-fg);
+  background: var(--prot-color-base-bg);
+}
+.queue__label { margin-right: 0.5rem; font-weight: 700; }
+.queue i {
+  display: grid;
+  width: 1.65rem;
+  height: 1.65rem;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--prot-color-base-bg);
+  background: var(--prot-color-base-link-fg);
+  font-size: 0.8em;
+  font-style: normal;
+  animation: arrive 0.2s ease-out;
+}
+.empty { margin: 0; color: var(--prot-color-base-dim-fg); }
+.results { display: grid; gap: 0.35rem; margin-top: 0.75rem; }
+.batch-row { display: grid; grid-template-columns: 6rem 1fr; }
+.batch-row span:first-child { color: var(--prot-color-base-dim-fg); }
+@keyframes arrive { from { transform: scale(0.3); opacity: 0; } }
 </style>

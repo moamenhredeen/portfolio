@@ -43,13 +43,26 @@ onBeforeUnmount(reset)
 </script>
 
 <template>
-  <section class="demo" aria-labelledby="idle-title">
-    <header><div><small>Idle scheduling</small><h3 id="idle-title">Do optional work when the browser has room</h3></div><button @click="schedule">Queue 20 tasks</button><button @click="reset">Reset</button></header>
+  <div class="idle">
+    <div class="controls">
+      <button type="button" class="primary" @click="schedule">Queue 20 tasks</button>
+      <button type="button" @click="reset">Reset</button>
+    </div>
     <div class="meter"><span :style="{ width: `${processed / Math.max(1, processed + queued) * 100}%` }" /></div>
-    <div class="stats"><b>{{ processed }} processed</b><b>{{ queued }} waiting</b><span>{{ status }}</span></div>
-  </section>
+    <div class="stats">
+      <span><strong>{{ processed }}</strong> processed</span>
+      <span><strong>{{ queued }}</strong> waiting</span>
+      <span class="status">{{ status }}</span>
+    </div>
+  </div>
 </template>
 
 <style scoped>
-.demo{width:100%;padding:1.1rem;border:1px solid var(--rule-dark);background:var(--paper-raised)}header{display:flex;align-items:start;gap:.4rem;margin-bottom:1rem}header div{margin-right:auto}h3{margin:.1rem 0;font-size:1rem}small{color:var(--accent);font:700 .62rem "Iosevka",monospace;text-transform:uppercase}button{border:1px solid var(--ink);padding:.35rem .55rem;background:transparent;font:700 .62rem "Iosevka",monospace;cursor:pointer}.meter{height:1rem;border:1px solid var(--rule-dark);background:var(--code-bg)}.meter span{display:block;height:100%;background:var(--accent);transition:width .2s}.stats{display:flex;gap:1rem;margin-top:.55rem;font-size:.68rem}.stats b{font-family:"Iosevka",monospace}.stats span{margin-left:auto;color:var(--muted)}@media(max-width:600px){header{flex-wrap:wrap}header div{width:100%}.stats{flex-wrap:wrap}.stats span{width:100%;margin:0}}
+.controls { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+.meter { height: 0.75rem; border: 1px solid var(--prot-color-base-dim-fg); background: var(--prot-color-base-bg); }
+.meter span { display: block; height: 100%; background: var(--prot-color-base-link-fg); transition: width 0.2s; }
+.stats { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-top: 0.5rem; }
+.stats strong { font-variant-numeric: tabular-nums; }
+.status { margin-left: auto; color: var(--prot-color-base-dim-fg); }
+@media (max-width: 600px) { .status { width: 100%; margin: 0; } }
 </style>

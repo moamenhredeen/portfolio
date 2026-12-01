@@ -61,9 +61,7 @@ function stopDragging() {
 </script>
 
 <template>
-  <figure class="longitude-time">
-    <figcaption>Drag the red meridian around the Earth</figcaption>
-
+  <div class="longitude-time">
     <svg
       viewBox="0 0 620 245"
       role="img"
@@ -117,26 +115,11 @@ function stopDragging() {
       <span class="sr-only">Longitude</span>
       <input v-model.number="longitude" type="range" min="-180" max="180" step="5" />
     </label>
-  </figure>
+  </div>
 </template>
 
 <style scoped>
-.longitude-time {
-  width: 100%;
-  margin: 0;
-  padding: 1rem;
-  border: 1px solid var(--rule-dark);
-  color: var(--ink);
-  background: var(--paper-raised);
-}
-
-figcaption {
-  padding-bottom: 0.65rem;
-  border-bottom: 1px solid var(--rule);
-  font-size: 0.9rem;
-  font-style: italic;
-  text-align: center;
-}
+.longitude-time { --meridian: var(--prot-color-red-fg); }
 
 svg {
   display: block;
@@ -145,16 +128,15 @@ svg {
   touch-action: none;
   cursor: ew-resize;
   user-select: none;
-  font-family: "Iosevka", monospace;
   font-size: 11px;
 }
 
-.earth { stroke: var(--ink); stroke-width: 1.5; }
-.grid :is(path, line) { fill: none; stroke: color-mix(in srgb, var(--paper-raised) 62%, var(--ink)); stroke-width: 1; }
-.selected-meridian { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; }
+.earth { stroke: var(--prot-color-base-fg); stroke-width: 1.5; }
+.grid :is(path, line) { fill: none; stroke: color-mix(in srgb, var(--prot-color-base-bg) 62%, var(--prot-color-base-fg)); stroke-width: 1; }
+.selected-meridian { fill: none; stroke: var(--meridian); stroke-width: 4; stroke-linecap: round; }
 .selected-meridian.behind { stroke-dasharray: 5 5; opacity: 0.65; }
-.marker { fill: var(--accent); stroke: var(--paper-raised); stroke-width: 2; }
-svg text { fill: var(--muted); }
+.marker { fill: var(--meridian); stroke: var(--prot-color-base-bg); stroke-width: 2; }
+svg text { fill: var(--prot-color-base-dim-fg); }
 .direction { font-size: 12px; }
 .pole-label, .equator-label { font-size: 10px; }
 
@@ -163,16 +145,14 @@ svg text { fill: var(--muted); }
   align-items: baseline;
   justify-content: center;
   gap: 0.7rem;
-  padding-top: 0.7rem;
-  border-top: 1px solid var(--rule);
-  font-family: "Iosevka", monospace;
+  margin-top: 0.75rem;
 }
 
-.result output { font-size: 1rem; font-weight: 700; }
-.result span { color: var(--accent); }
-.result small { color: var(--muted); font-size: 0.65rem; }
-.slider { display: block; max-width: 24rem; margin: 0.65rem auto 0; }
-input[type="range"] { width: 100%; accent-color: var(--accent); }
+.result output { font-size: 1.15em; font-weight: 700; font-variant-numeric: tabular-nums; }
+.result span { color: var(--meridian); }
+.result small { color: var(--prot-color-base-dim-fg); font-size: 0.85em; }
+.slider { display: block; max-width: 24rem; margin: 0.5rem auto 0; }
+input[type="range"] { width: 100%; }
 
 .sr-only {
   position: absolute;

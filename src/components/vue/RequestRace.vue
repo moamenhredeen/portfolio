@@ -55,16 +55,18 @@ onBeforeUnmount(() => controller?.abort())
 </script>
 
 <template>
-  <section class="demo" aria-labelledby="race-title">
-    <header><div><small>Async cancellation</small><h3 id="race-title">Three requests, deliberately out of order</h3></div><button @click="runRace">Run request race</button></header>
-    <label><input v-model="cancelPrevious" type="checkbox"> Abort the previous request</label>
+  <div class="race">
+    <div class="controls">
+      <button type="button" class="primary" @click="runRace">Run request race</button>
+      <label><input v-model="cancelPrevious" type="checkbox"> Abort the previous request</label>
+    </div>
     <div class="requests">
-      <p v-if="!requests.length">The first request will be slowest; the last will be fastest.</p>
+      <p v-if="!requests.length" class="empty">The first request is the slowest; the last is the fastest.</p>
       <div v-for="request in requests" :key="request.id" class="request" :class="request.state">
         <div class="request__meta">
           <code>{{ request.query }}</code>
           <span>{{ request.delay }} ms</span>
-          <b>{{ request.state }}</b>
+          <span class="state">{{ request.state }}</span>
         </div>
         <div
           class="progress"
@@ -79,9 +81,27 @@ onBeforeUnmount(() => controller?.abort())
       </div>
     </div>
     <p class="result">Rendered result: <strong>{{ result }}</strong></p>
-  </section>
+  </div>
 </template>
 
 <style scoped>
-.demo{width:100%;padding:1.1rem;border:1px solid var(--rule-dark);background:var(--paper-raised)}header{display:flex;align-items:start;justify-content:space-between;gap:1rem}h3{margin:.1rem 0;font-size:1rem}small{color:var(--accent);font:700 .62rem "Iosevka",monospace;text-transform:uppercase}button{border:1px solid var(--ink);padding:.4rem .6rem;background:var(--ink);color:white;font:700 .62rem "Iosevka",monospace;cursor:pointer}label{display:block;margin:.7rem 0;font-size:.72rem}.requests{display:grid;gap:.45rem;min-height:6rem}.requests>p{color:var(--muted);font-size:.75rem}.request{padding:.45rem .6rem;border-left:3px solid var(--color-warning);background:var(--code-bg);font-size:.68rem}.request__meta{display:grid;grid-template-columns:1fr 1fr 1fr;margin-bottom:.4rem}.request__meta b{text-align:right}.progress{height:.38rem;overflow:hidden;background:var(--code-rule)}.progress span{display:block;height:100%;background:var(--color-warning);transition:width 50ms linear}.requests .resolved{border-color:var(--color-tip)}.resolved .progress span{background:var(--color-tip)}.requests .aborted{border-color:var(--rule);color:var(--muted)}.aborted .request__meta{text-decoration:line-through}.aborted .progress span{background:var(--rule);opacity:.7}.result{margin:.7rem 0 0;padding-top:.6rem;border-top:1px solid var(--rule);font-size:.78rem}@media(max-width:520px){header{display:block}button{margin-top:.5rem;width:100%}}
+.race { --pending: var(--prot-color-yellow-fg); --resolved: var(--prot-color-green-fg); }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; margin-bottom: 0.75rem; }
+.controls label { display: flex; align-items: center; gap: 0.4rem; }
+.requests { display: grid; gap: 0.4rem; min-height: 6rem; align-content: start; }
+.empty { margin: 0; color: var(--prot-color-base-dim-fg); }
+.request { padding: 0.4rem 0.6rem; border-left: 3px solid var(--pending); background: var(--prot-color-base-bg); }
+.request__meta { display: grid; grid-template-columns: 1fr 1fr 1fr; margin-bottom: 0.35rem; }
+.request__meta code { color: inherit; }
+.state { text-align: right; color: var(--pending); }
+.progress { height: 0.35rem; overflow: hidden; background: var(--rule); }
+.progress span { display: block; height: 100%; background: var(--pending); transition: width 50ms linear; }
+.resolved { border-color: var(--resolved); }
+.resolved .state { color: var(--resolved); }
+.resolved .progress span { background: var(--resolved); }
+.aborted { border-color: var(--rule); color: var(--prot-color-base-dim-fg); }
+.aborted .request__meta { text-decoration: line-through; }
+.aborted .state { color: inherit; }
+.aborted .progress span { background: var(--prot-color-base-dim-fg); opacity: 0.5; }
+.result { margin: 0.75rem 0 0; }
 </style>
