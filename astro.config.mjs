@@ -11,6 +11,7 @@ import tailwindcss from '@tailwindcss/vite';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import remarkDemoteHeadings from './src/plugins/remark-demote-headings.mjs';
+import remarkD2 from './src/plugins/remark-d2.mjs';
 import rehypeFigures from './src/plugins/rehype-figures.mjs';
 import rehypeLeadIn from './src/plugins/rehype-lead-in.mjs';
 import rehypeTableCaptions from './src/plugins/rehype-table-captions.mjs';
@@ -33,6 +34,7 @@ export default defineConfig({
         transformers: [transformerListingCaption()],
       },
       remarkPlugins: [
+          remarkD2,
           remarkGithubAlerts,
           remarkDemoteHeadings,
           remarkMath,

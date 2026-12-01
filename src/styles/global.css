@@ -1469,3 +1469,15 @@ a[data-footnote-ref]::after { content: ']'; }
         break-after: avoid;
     }
 }
+
+/* D2 diagrams rendered by src/plugins/remark-d2.mjs. */
+.d2-diagram {
+    margin: 1.44rem 0;
+    overflow-x: auto;
+}
+.d2-diagram > svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 0.5rem;
+}

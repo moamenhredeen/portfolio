@@ -25,7 +25,24 @@ the time, location or organization.
 Authorization is different from authentication. Authentication determines who
 the user is, while authorization determines what that user is allowed to do.
 
-![An authorization decision combines the subject, action, resource, and context to allow or deny access](_attachments/authorization-intro.excalidraw.svg)
+```d2 caption="An authorization decision combines the subject, action, resource, and context to allow or deny access"
+direction: right
+
+subject: "Subject\nAlice"
+action: "Action\nedit"
+resource: "Resource\nDocument 42"
+context: "Context\n- time\n- location\n- organization"
+
+decision: "Access\nDecision" {shape: hexagon}
+allow: Allow {shape: oval}
+deny: Deny {shape: oval; style.stroke-dash: 3}
+
+subject -> action -> resource
+resource -> decision
+context -> decision
+decision -> allow
+decision -> deny: {style.stroke-dash: 3}
+```
 
 
 There are multiple ways to represent and evaluate access. The most common ones
@@ -73,7 +90,36 @@ become harder to manage when permissions need to follow organizational rules.
 
 ## RBAC
 
-![Roles connected to their assigned permissions in an RBAC model](_attachments/rbac.excalidraw.svg)
+```d2 caption="Roles connected to their assigned permissions in an RBAC model"
+direction: right
+
+users: Users {
+  alice: Alice {shape: person}
+  bob: Bob {shape: person}
+}
+
+roles: Roles {
+  admin: Admin
+  customer: Customer
+}
+
+perms: Permissions {
+  p1: Permission 1
+  p2: Permission 2
+  p3: Permission 3
+  p4: Permission 4
+}
+
+users.alice -> roles.admin
+users.bob -> roles.customer
+
+roles.admin -> perms.p1
+roles.admin -> perms.p2
+roles.admin -> perms.p3
+roles.admin -> perms.p4
+roles.customer -> perms.p1
+roles.customer -> perms.p2
+```
 
 RBAC (Role-Based Access Control) is one of the most common access control
 models. In RBAC, you create roles, assign users to those roles and associate the
