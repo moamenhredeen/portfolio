@@ -62,48 +62,48 @@
     border-color: var(--prot-color-base-link-hover-bg);
 }
 
-/* The light theme is based on 'ef-arbutus' from the 'ef-themes'
-   package for Emacs (comments name the ef palette entry).  The dark
-   theme is based on 'modus-vivendi' from the 'modus-themes' package. */
+/* The light theme follows the palette of craftinginterpreters.com
+   (comments name where the site uses each colour).  The dark theme is
+   based on 'modus-vivendi' from the 'modus-themes' package for Emacs. */
 :root {
-    --prot-color-black-fg:           #393330; /* fg-main */
-    --prot-color-grey-dark-fg:       #6e678f; /* fg-dim */
-    --prot-color-red-fg:             #b0000f;
-    --prot-color-green-fg:           #007000;
-    --prot-color-yellow-fg:          #906200;
-    --prot-color-blue-fg:            #375cc6;
-    --prot-color-magenta-fg:         #a23ea4;
-    --prot-color-cyan-fg:            #3f69af;
-    --prot-color-grey-light-fg:      #f0d8cf; /* bg-dim */
-    --prot-color-white-fg:           #ffead8; /* bg-main */
-    --prot-color-red-bg:             #f9c2bf; /* bg-*-subtle */
-    --prot-color-green-bg:           #c4eda0;
-    --prot-color-yellow-bg:          #efe76f;
-    --prot-color-blue-bg:            #cfdff0;
-    --prot-color-magenta-bg:         #f0d0f0;
-    --prot-color-cyan-bg:            #bfe8eb;
-    --prot-color-infobar-bg:         #e7d2cb; /* bg-alt */
-    --prot-color-infobar-fg:         #8a5f4a; /* fg-alt */
-    --prot-color-infobar-link-fg:    #393330; /* fg-main */
-    --prot-color-heading-2:          #007000; /* rainbow-0: green */
-    --prot-color-heading-3:          #8f2f30; /* rainbow-1: red-faint */
-    --prot-color-heading-4:          #00704f; /* rainbow-2: green-cooler */
-    --prot-color-heading-5:          #906200; /* rainbow-3: yellow */
-    --prot-color-heading-6:          #557000; /* rainbow-4: green-warmer */
+    --prot-color-black-fg:           #222222; /* body text */
+    --prot-color-grey-dark-fg:       #717170; /* inline code */
+    --prot-color-red-fg:             #b8441f; /* darkened .n orange */
+    --prot-color-green-fg:           #5a7a2e;
+    --prot-color-yellow-fg:          #825e17; /* sign-up text */
+    --prot-color-blue-fg:            #1481b8; /* links */
+    --prot-color-magenta-fg:         #9966cc; /* .a annotations */
+    --prot-color-cyan-fg:            #1b6e98; /* .i identifiers */
+    --prot-color-grey-light-fg:      #faf8f5; /* code blocks */
+    --prot-color-white-fg:           #ffffff;
+    --prot-color-red-bg:             #fbeee8;
+    --prot-color-green-bg:           #f6f8f2; /* design notes */
+    --prot-color-yellow-bg:          #fcf6e8; /* sign-up box */
+    --prot-color-blue-bg:            #eef4f7; /* challenges */
+    --prot-color-magenta-bg:         #f3eef8;
+    --prot-color-cyan-bg:            #e4eef1; /* challenge code */
+    --prot-color-infobar-bg:         #29313d; /* nav */
+    --prot-color-infobar-fg:         #7aa0b8; /* nav headings */
+    --prot-color-infobar-link-fg:    #dee9ed; /* nav hover */
+    --prot-color-heading-2:          #222222;
+    --prot-color-heading-3:          #444444; /* chapter heading links */
+    --prot-color-heading-4:          #595959;
+    --prot-color-heading-5:          #595959;
+    --prot-color-heading-6:          #595959;
     --prot-color-base-bg:            var(--prot-color-white-fg);
     --prot-color-base-dim-bg:        var(--prot-color-grey-light-fg);
     --prot-color-base-fg:            var(--prot-color-black-fg);
     --prot-color-base-dim-fg:        var(--prot-color-grey-dark-fg);
-    --prot-color-base-link-fg:       #00704f; /* fg-link: green-cooler */
-    --prot-color-base-link-alt-fg:   #6448ca; /* fg-link-visited: magenta-cooler */
-    --prot-color-base-link-hover-bg: #afdeaf; /* bg-hover */
-    --prot-color-base-link-hover-fg: var(--prot-color-black-fg);
+    --prot-color-base-link-fg:       #1481b8; /* links */
+    --prot-color-base-link-alt-fg:   #1b6e98;
+    --prot-color-base-link-hover-bg: #1481b8;
+    --prot-color-base-link-hover-fg: #ffffff;
     --prot-color-inline-code-bg:     var(--prot-color-base-bg);
-    --prot-color-inline-code-fg:     #bf2c90; /* fg-prose-code: magenta-warmer */
-    --prot-color-code-keyword-fg:    #8f2f30; /* keyword: red-faint */
-    --prot-color-code-string-fg:     #557000; /* string: green-warmer */
+    --prot-color-inline-code-fg:     #717170; /* inline code */
+    --prot-color-code-keyword-fg:    #0099e6; /* .k keywords */
+    --prot-color-code-string-fg:     #c38e22; /* .s strings */
     --prot-color-code-block-bg:      var(--prot-color-base-dim-bg);
-    --prot-color-code-block-fg:      var(--prot-color-base-fg);
+    --prot-color-code-block-fg:      #595959; /* code blocks */
 }
 
 /* Dark palette.  It applies on the OS `prefers-color-scheme` unless
@@ -1318,14 +1318,6 @@ h2.footnotes {
    default, the `--shiki-dark` colours in dark mode. */
 pre.astro-code {
     background: var(--prot-color-code-block-bg) !important;
-}
-
-/* Gruvbox's yellow and grey tokens fall below AA on the grey block. */
-.astro-code span[style*="#B57614"] {
-    color: #8f5f00 !important;
-}
-.astro-code span[style*="#928374"] {
-    color: #665c54 !important;
 }
 
 @media (prefers-color-scheme: dark) {

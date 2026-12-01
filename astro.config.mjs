@@ -18,6 +18,7 @@ import rehypeTableCaptions from './src/plugins/rehype-table-captions.mjs';
 import rehypeCitation from 'rehype-citation';
 import rehypeLinkifyBib from './src/plugins/rehype-linkify-bib.mjs';
 import transformerListingCaption from './src/plugins/shiki-listing-caption.mjs';
+import craftingLight from './src/plugins/shiki-crafting-light.mjs';
 
 // https://astro.build/config
 export default defineConfig({
@@ -28,7 +29,7 @@ export default defineConfig({
         // colour in a `--shiki-dark` custom property. The dark palette is
         // activated by CSS in `global.css` (screen-only, so print stays light).
         themes: {
-          light: 'gruvbox-light-hard',
+          light: craftingLight,
           dark: 'gruvbox-dark-hard',
         },
         transformers: [transformerListingCaption()],

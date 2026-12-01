@@ -13,7 +13,7 @@
  * caption it is a plain <div class="d2-diagram">.
  *
  * Diagrams are laid out with ELK, set in Iosevka (subset TTFs in
- * ./d2-fonts), and coloured from the site palettes: ef-arbutus in light
+ * ./d2-fonts), and coloured from the site palettes: craftinginterpreters.com in light
  * mode, modus-vivendi in dark mode. Prefer leaving colours to the theme;
  * a hard-coded `style.fill` will not follow the dark mode switch.
  */
@@ -23,12 +23,12 @@ import { D2 } from "@d2lang/d2";
 // D2 theme colour slots: N* neutrals (N1 text, N7 background), B* the
 // base hue (B1 strokes, B4-B6 fills), AA*/AB* accents.
 const lightPalette = {
-    N1: "#393330", N2: "#6e678f", N3: "#8a5f4a", N4: "#c0b4a6",
-    N5: "#c7b2ab", N6: "#e7d2cb", N7: "#ffead8",
-    B1: "#00704f", B2: "#00704f", B3: "#c0b4a6", B4: "#e7d2cb",
-    B5: "#f0d8cf", B6: "#f3daca",
-    AA2: "#a23ea4", AA4: "#f0d0f0", AA5: "#ffdec1",
-    AB4: "#cfdff0", AB5: "#bfe8eb",
+    N1: "#222222", N2: "#595959", N3: "#717170", N4: "#dad8d6",
+    N5: "#dee9ed", N6: "#f5f3f0", N7: "#ffffff",
+    B1: "#1481b8", B2: "#1481b8", B3: "#7aa0b8", B4: "#dee9ed",
+    B5: "#eef4f7", B6: "#faf8f5",
+    AA2: "#9966cc", AA4: "#fcf6e8", AA5: "#f6f8f2",
+    AB4: "#e4eef1", AB5: "#eef4f7",
 };
 
 const darkPalette = {
