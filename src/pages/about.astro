@@ -1,52 +1,74 @@
 ---
 import Layout from "@layouts/Layout.astro";
 
+// Grouped by organization, newest first, so an employer appears once with
+// its roles listed below it.
 const experience = [
     {
-        period: "2023–2025",
-        role: "Java Developer",
         organization: "Primion Technology GmbH",
-        summary:
-            "Designed modular access-control architectures and developed workflow-management and configuration systems with Java, REST services, and Angular.",
+        roles: [
+            {
+                period: "2023–2025",
+                role: "Java Developer",
+                summary:
+                    "Designed modular access-control architectures and developed workflow-management and configuration systems with Java, REST services, and Angular.",
+            },
+            {
+                period: "2022–2023",
+                role: "Software Engineer",
+                summary:
+                    "Worked on physical-security management software, mobile and desktop applications, an OPC UA integration, and DevOps processes for Java and .NET projects.",
+            },
+            {
+                period: "2020–2021",
+                role: "Thesis & Internship",
+                summary:
+                    "Researched embedded software architectures, built a Jira Cloud migration tool, containerized test environments, and designed a Git workflow around the team’s release process.",
+            },
+        ],
     },
     {
-        period: "2024",
-        role: "Full-stack Web Developer",
         organization: "Vinnova",
-        summary:
-            "Helped build a Node.js and React platform for detecting, mapping, and documenting damage to transport infrastructure.",
+        roles: [
+            {
+                period: "2024",
+                role: "Full-stack Web Developer",
+                summary:
+                    "Helped build a Node.js and React platform for detecting, mapping, and documenting damage to transport infrastructure.",
+            },
+        ],
     },
     {
-        period: "2022–2023",
-        role: "Software Engineer",
-        organization: "Primion Technology GmbH",
-        summary:
-            "Worked on physical-security management software, mobile and desktop applications, an OPC UA integration, and DevOps processes for Java and .NET projects.",
-    },
-    {
-        period: "2020–2021",
-        role: "Thesis & Internship",
-        organization: "Primion Technology GmbH",
-        summary:
-            "Researched embedded software architectures, built a Jira Cloud migration tool, containerized test environments, and designed a Git workflow around the team’s release process.",
-    },
-    {
-        period: "2020–2021",
-        role: "University Tutor",
         organization: "Albstadt-Sigmaringen University",
-        summary:
-            "Supported and assessed students in a practical course on discrete-event systems.",
+        roles: [
+            {
+                period: "2020–2021",
+                role: "University Tutor",
+                summary:
+                    "Supported and assessed students in a practical course on discrete-event systems.",
+            },
+        ],
     },
 ];
 
 const education = [
     {
-        period: "2018–2021",
-        role: "B.Eng. Technical Computer Science",
         organization: "Albstadt-Sigmaringen University",
-        summary:
-            "Studied software engineering, operating and distributed systems, databases, cloud and mobile systems, web development, applied mathematics, and artificial intelligence. My thesis compared communication and deployment architectures for an embedded access-controller platform, including multithreading, RPC, IPC, MQTT, and the performance and resource costs of using containers.",
+        roles: [
+            {
+                period: "2018–2021",
+                role: "B.Eng. Technical Computer Science",
+                summary:
+                    "Studied software engineering, operating and distributed systems, databases, cloud and mobile systems, web development, applied mathematics, and artificial intelligence. My thesis compared communication and deployment architectures for an embedded access-controller platform, including multithreading, RPC, IPC, MQTT, and the performance and resource costs of using containers.",
+            },
+        ],
     },
+];
+
+// Experience and education share one layout, numbered like the book's parts.
+const timelines = [
+    { num: "II.", title: "Experience", groups: experience },
+    { num: "III.", title: "Education", groups: education },
 ];
 
 const skills = [
@@ -64,16 +86,17 @@ const skills = [
     heading="About me"
     description="About Moamen Hredeen, a software developer focused on maintainable systems and software architecture."
 >
-    <p>
+    <p class="lead">
         I’m Moamen Hredeen, a software developer based in Germany, interested
         in solving complex problems through clean code, thoughtful
         architecture, and systems that remain maintainable over time.
     </p>
-    <p class="about-links">
-        <a href="/cv.pdf">CV (PDF)</a>&ensp;·&ensp;<a href="https://github.com/moamenhredeen">GitHub</a>&ensp;·&ensp;<a href="https://linkedin.com/in/moamen-hraden">LinkedIn</a>
+    <p>
+        My <a href="/cv.pdf">CV is available as a PDF</a>, and you can find
+        me on <a href="https://github.com/moamenhredeen">GitHub</a> and <a href="https://linkedin.com/in/moamen-hraden">LinkedIn</a>.
     </p>
 
-    <h2>What I do</h2>
+    <h2><span class="num">I.</span>What I do</h2>
     <p>
         My experience spans backend and full-stack development, embedded
         systems, desktop and mobile applications, and DevOps. I have worked
@@ -88,40 +111,30 @@ const skills = [
         environments, REST APIs, OPC UA, and systems programming with Rust.
     </p>
 
-    <h2>Experience</h2>
-    <dl class="cv">
-        {experience.map((item) => (
-            <div>
-                <dt>
-                    {item.organization}
-                    <span class="cv-period">{item.period}</span>
-                </dt>
-                <dd>
-                    <strong>{item.role}</strong>
-                    <p>{item.summary}</p>
-                </dd>
-            </div>
-        ))}
-    </dl>
+    {timelines.map(({ num, title, groups }) => (
+        <>
+            <h2><span class="num">{num}</span>{title}</h2>
+            {groups.map(({ organization, roles }) => (
+                <section class="cv-group">
+                    <h3>{organization}</h3>
+                    <ul class="cv-roles">
+                        {roles.map(({ period, role, summary }) => (
+                            <li>
+                                <div class="cv-head">
+                                    <strong>{role}</strong>
+                                    <span class="cv-period">{period}</span>
+                                </div>
+                                <p>{summary}</p>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+            ))}
+        </>
+    ))}
 
-    <h2>Education</h2>
-    <dl class="cv">
-        {education.map((item) => (
-            <div>
-                <dt>
-                    {item.organization}
-                    <span class="cv-period">{item.period}</span>
-                </dt>
-                <dd>
-                    <strong>{item.role}</strong>
-                    <p>{item.summary}</p>
-                </dd>
-            </div>
-        ))}
-    </dl>
-
-    <h2>Skills</h2>
-    <dl class="cv">
+    <h2><span class="num">IV.</span>Skills</h2>
+    <dl class="skills">
         {skills.map(([area, list]) => (
             <div>
                 <dt>{area}</dt>
@@ -132,50 +145,98 @@ const skills = [
 </Layout>
 
 <style>
-    /* Two-column rows like the blog index: company (with its dates) or
-       skill area on the left, details on the right; stacked on narrow
-       screens. */
-    .cv {
-        margin: 12px 0 24px;
+    /* The opening statement, set like the intro quote on the book's home
+       page (without the quotation marks). */
+    .lead {
+        margin: 24px 0 12px;
+        color: var(--quote);
+        font: italic 24px/36px var(--font-serif);
     }
 
-    .cv > div + div {
+    /* Section numbers in their own column, like the parts on the book's
+       table of contents. */
+    h2 .num {
+        display: inline-block;
+        width: 36px;
+        color: var(--accent-soft);
+    }
+
+    /* An employer, then its roles: role in Source Sans with the period on
+       the right, summary in the body face, as in the post list.  Indented
+       to the section numbers' column. */
+    .cv-group h3 {
+        margin: 24px 0 6px;
+        padding-left: 36px;
+        color: var(--fg-dim);
+        font: 600 13px/24px var(--font-sans);
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+
+    .cv-roles {
+        margin: 0;
+        padding: 0 0 0 36px;
+        list-style: none;
+    }
+    .cv-roles li + li {
         margin-top: 18px;
     }
 
-    .cv dt {
-        padding-right: 12px;
-        font: 600 16px/24px var(--font-sans);
+    .cv-head {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: baseline;
+        column-gap: 12px;
+    }
+    .cv-head strong {
+        font: 600 17px/24px var(--font-sans);
     }
 
     .cv-period {
-        display: block;
         color: var(--accent-soft);
         font: 400 14px/24px var(--font-sans);
+        font-variant-numeric: tabular-nums;
     }
 
-    .cv dd {
-        margin: 0;
-    }
-
-    .cv dd strong {
-        font-style: italic;
-        font-weight: 400;
-    }
-
-    .cv dd p {
+    .cv-roles p {
         margin: 0;
         color: var(--fg-dim);
     }
 
-    .about-links {
-        font-family: var(--font-sans);
+    /* Skills as one of the book's tables: hairline rows, two columns. */
+    .skills {
+        margin: 12px 0 24px;
+        padding-left: 36px;
+    }
+    .skills > div {
+        padding: 3px 0 2px;
+        border-bottom: solid 1px var(--rule);
+    }
+    .skills dt {
+        font: 600 15px/24px var(--font-sans);
+    }
+    .skills dd {
+        margin: 0;
     }
 
     @media screen and (min-width: 630px) {
-        .cv > div {
+        .skills > div {
             display: grid;
-            grid-template-columns: 180px 1fr;
+            grid-template-columns: 132px 1fr;
+            column-gap: 12px;
+        }
+    }
+
+    @media screen and (max-width: 580px) {
+        .lead {
+            font-size: 20px;
+            line-height: 33px;
+        }
+        .cv-group h3,
+        .cv-roles,
+        .skills {
+            padding-left: 0;
         }
     }
 </style>
