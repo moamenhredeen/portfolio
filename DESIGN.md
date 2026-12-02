@@ -13,8 +13,12 @@ structure in `src/layouts/Layout.astro` and `src/layouts/PostLayout.astro`.
 | Navigation, labels, meta | Source Sans 3 | Uppercase + 1px letter-spacing for small labels |
 | Code | Source Code Pro | 13px / 20px in blocks |
 
-All fonts are self-hosted via Fontsource (`@fontsource/*` packages); no
-requests to Google Fonts. D2 diagrams embed their own Iosevka subset
+All fonts are self-hosted through Astro's Fonts API (`fonts` in
+`astro.config.mjs`, `<Font>` in `Layout.astro`), using the Latin files from
+the Fontsource packages; no requests to Google Fonts. `font-display:
+fallback` plus preloading means cached fonts are used from the first frame
+(no flash of a fallback font), and the generated fallbacks are
+metric-adjusted. D2 diagrams embed their own Iosevka subset
 (`src/plugins/d2-fonts`).
 
 ## Colour

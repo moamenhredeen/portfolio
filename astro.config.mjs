@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig, fontProviders } from 'astro/config';
 
 import remarkGithubAlerts from 'remark-github-alerts'
 import vue from '@astrojs/vue';
@@ -22,9 +22,68 @@ import rehypeLinkifyBib from './src/plugins/rehype-linkify-bib.mjs';
 import transformerListingCaption from './src/plugins/shiki-listing-caption.mjs';
 import craftingLight from './src/plugins/shiki-crafting-light.mjs';
 
+/**
+ * Latin font files from the installed Fontsource packages.
+ * @param {string} pkg
+ * @param {string} file
+ */
+const fontsource = (pkg, file) => `./node_modules/${pkg}/files/${file}.woff2`;
+
 // https://astro.build/config
 export default defineConfig({
+  // Self-hosted fonts (see <Font> in Layout.astro). `fallback` hides text
+  // for up to 100ms while a font loads, which covers fonts from the cache,
+  // instead of painting a fallback first and swapping. The generated
+  // fallbacks are metric-adjusted, so a late font does not shift the text.
+  fonts: [
+      {
+          provider: fontProviders.local(),
+          name: 'Crimson Text',
+          cssVariable: '--font-serif',
+          fallbacks: ['Georgia', 'serif'],
+          display: 'fallback',
+          options: {
+              variants: [
+                  { weight: 400, style: 'normal', src: [fontsource('@fontsource/crimson-text', 'crimson-text-latin-400-normal')] },
+                  { weight: 400, style: 'italic', src: [fontsource('@fontsource/crimson-text', 'crimson-text-latin-400-italic')] },
+                  { weight: 600, style: 'normal', src: [fontsource('@fontsource/crimson-text', 'crimson-text-latin-600-normal')] },
+                  { weight: 600, style: 'italic', src: [fontsource('@fontsource/crimson-text', 'crimson-text-latin-600-italic')] },
+                  { weight: 700, style: 'normal', src: [fontsource('@fontsource/crimson-text', 'crimson-text-latin-700-normal')] },
+              ],
+          },
+      },
+      {
+          provider: fontProviders.local(),
+          name: 'Source Sans 3',
+          cssVariable: '--font-sans',
+          fallbacks: ['Segoe UI', 'Arial', 'sans-serif'],
+          display: 'fallback',
+          options: {
+              variants: [
+                  { weight: '200 900', style: 'normal', src: [fontsource('@fontsource-variable/source-sans-3', 'source-sans-3-latin-wght-normal')] },
+              ],
+          },
+      },
+      {
+          provider: fontProviders.local(),
+          name: 'Source Code Pro',
+          cssVariable: '--font-mono',
+          fallbacks: ['Consolas', 'Menlo', 'monospace'],
+          display: 'fallback',
+          options: {
+              variants: [
+                  { weight: '200 900', style: 'normal', src: [fontsource('@fontsource-variable/source-code-pro', 'source-code-pro-latin-wght-normal')] },
+              ],
+          },
+      },
+  ],
   site: 'https://moamenhredeen.me',
+  // Fetch a page when a link is hovered or focused, so it is usually
+  // ready by the time it is clicked.
+  prefetch: {
+      prefetchAll: true,
+      defaultStrategy: 'hover',
+  },
   markdown: {
       shikiConfig: {
         // Dual themes: each token carries a light colour inline and its dark

@@ -4,11 +4,9 @@
    asides are left out, so the column's right margin only hosts wide
    charts.  The dark theme is our own, derived from the sidebar slate. */
 
+/* --font-serif, --font-sans and --font-mono come from the Fonts API
+   (astro.config.mjs, <Font> in Layout.astro). */
 :root {
-    --font-serif: "Crimson Text", Georgia, serif;
-    --font-sans: "Source Sans 3 Variable", "Source Sans Pro", sans-serif;
-    --font-mono: "Source Code Pro Variable", Menlo, Consolas, Monaco, monospace;
-
     --bg:             #ffffff;
     --fg:             #222222; /* body text */
     --fg-dim:         #444444; /* boxes, descriptions */
@@ -271,6 +269,46 @@ time {
     background: var(--fg);
     color: var(--bg);
     font: 600 14px/24px var(--font-sans);
+}
+
+/* ------------------------------------------------------------------
+   Page transitions (cross-document view transitions; browsers without
+   support just load the page).  The sidebar and top bar are captured on
+   their own, so they stay put; the rest fades out, then the new page
+   fades in, so old and new text never overlap.
+   ------------------------------------------------------------------ */
+
+@view-transition {
+    navigation: auto;
+}
+
+nav.wide { view-transition-name: sidebar; }
+nav.narrow { view-transition-name: topbar; }
+
+/* Shown in the moment between the old page fading out and the new one
+   fading in. */
+::view-transition {
+    background: var(--bg);
+}
+::view-transition-old(root) {
+    animation: 90ms ease-out both page-out;
+}
+::view-transition-new(root) {
+    animation: 160ms ease-out 70ms both page-in;
+}
+@keyframes page-out {
+    to { opacity: 0; }
+}
+@keyframes page-in {
+    from { opacity: 0; transform: translateY(6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation: none !important;
+    }
 }
 
 /* ------------------------------------------------------------------
