@@ -14,28 +14,29 @@
     "sync:arbeitsmarkt": "node -e \"require('fs').cpSync('../arbeitsmarkt-it/out','src/data/arbeitsmarkt-it',{recursive:true})\""
   },
   "dependencies": {
-    "@astrojs/markdown-remark": "^7.2.2",
-    "@astrojs/mdx": "^7.0.5",
-    "@astrojs/rss": "^4.0.19",
-    "@astrojs/sitemap": "^3.7.3",
-    "@astrojs/vue": "^7.0.2",
-    "@d2lang/d2": "0.1.34",
+    "@astrojs/markdown-remark": "^7.3.10",
+    "@astrojs/mdx": "^8.1.6",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.7",
+    "@astrojs/vue": "^7.1.6",
+    "@d2lang/d2": "0.3.0",
     "@fontsource-variable/source-code-pro": "^5.3.1",
     "@fontsource-variable/source-sans-3": "^5.3.1",
     "@fontsource/crimson-text": "^5.3.0",
     "@observablehq/plot": "0.6.19",
-    "@tailwindcss/vite": "^4.1.10",
-    "astro": "^7.2.2",
-    "katex": "^0.18.4",
+    "astro": "^7.4.14",
+    "katex": "^0.19.1",
     "linkedom": "0.18.15",
     "rehype-citation": "^2.3.2",
     "rehype-katex": "^7.0.1",
     "remark-github-alerts": "^0.1.1",
     "remark-math": "^6.0.0",
-    "tailwindcss": "^4.1.10",
-    "vue": "^3.5.41"
+    "vue": "^3.5.46"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20260818.1"
+    "@cloudflare/workers-types": "^5.20261201.1"
+  },
+  "overrides": {
+    "katex": "$katex"
   }
 }

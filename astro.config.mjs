@@ -7,9 +7,8 @@ import vue from '@astrojs/vue';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 
-import tailwindcss from '@tailwindcss/vite';
 import remarkMath from 'remark-math';
-import { rehypeHeadingIds } from '@astrojs/markdown-remark';
+import { rehypeHeadingIds, unified } from '@astrojs/markdown-remark';
 import rehypeHeadingLinks from './src/plugins/rehype-heading-links.mjs';
 import rehypeKatex from 'rehype-katex';
 import remarkDemoteHeadings from './src/plugins/remark-demote-headings.mjs';
@@ -95,40 +94,40 @@ export default defineConfig({
         },
         transformers: [transformerListingCaption()],
       },
-      remarkPlugins: [
-          remarkD2,
-          remarkGithubAlerts,
-          remarkDemoteHeadings,
-          remarkMath,
-      ],
-      rehypePlugins: [
-          rehypeLeadIn,
-          rehypeFigures,
-          rehypeTableCaptions,
-          rehypeKatex,
-          [rehypeCitation, {
-              // Shared BibTeX database; only cited keys are rendered.
-              bibliography: 'references.bib',
-              // Numeric, LaTeX-like citations ([1], [2]) listed in citation order.
-              csl: 'vancouver',
-              // Hyperlink each [n] marker to its bibliography entry.
-              linkCitations: true,
-          }],
-          rehypeLinkifyBib,
-          // Astro assigns heading ids after these plugins; run its id
-          // step first so the headings can link to themselves.
-          rehypeHeadingIds,
-          rehypeHeadingLinks,
-      ],
-      remarkRehype: {
-          footnoteLabel: 'Notes',
-          footnoteBackLabel: 'Back to reference {1}',
-      }
+      // The remark/rehype pipeline. Astro's default processor (satteri)
+      // does not run these plugins, so unified is selected explicitly.
+      processor: unified({
+          remarkPlugins: [
+              remarkD2,
+              remarkGithubAlerts,
+              remarkDemoteHeadings,
+              remarkMath,
+          ],
+          rehypePlugins: [
+              rehypeLeadIn,
+              rehypeFigures,
+              rehypeTableCaptions,
+              rehypeKatex,
+              [rehypeCitation, {
+                  // Shared BibTeX database; only cited keys are rendered.
+                  bibliography: 'references.bib',
+                  // Numeric, LaTeX-like citations ([1], [2]) listed in citation order.
+                  csl: 'vancouver',
+                  // Hyperlink each [n] marker to its bibliography entry.
+                  linkCitations: true,
+              }],
+              rehypeLinkifyBib,
+              // Astro assigns heading ids after these plugins; run its id
+              // step first so the headings can link to themselves.
+              rehypeHeadingIds,
+              rehypeHeadingLinks,
+          ],
+          remarkRehype: {
+              footnoteLabel: 'Notes',
+              footnoteBackLabel: 'Back to reference {1}',
+          },
+      }),
     },
 
   integrations: [vue(), mdx(), sitemap()],
-
-  vite: {
-    plugins: [tailwindcss()],
-  },
 });

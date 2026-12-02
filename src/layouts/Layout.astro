@@ -97,6 +97,10 @@ const jsonLd = isArticle
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <!-- Opt in to page transitions inline, so the opt-in is present when
+             the page is first shown even if the stylesheet is not yet
+             applied (otherwise Chrome sometimes skips the transition). -->
+        <style is:inline>@view-transition { navigation: auto; }</style>
         <script is:inline>
             // Apply a saved theme choice before first paint to avoid a flash.
             // With no saved choice the page follows prefers-color-scheme.
