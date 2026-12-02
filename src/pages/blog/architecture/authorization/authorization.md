@@ -91,19 +91,26 @@ become harder to manage when permissions need to follow organizational rules.
 ## RBAC
 
 ```d2 caption="Roles connected to their assigned permissions in an RBAC model"
-direction: right
+grid-columns: 3
+horizontal-gap: 120
 
 users: Users {
+  grid-columns: 1
+  vertical-gap: 40
   alice: Alice {shape: person}
   bob: Bob {shape: person}
 }
 
 roles: Roles {
+  grid-columns: 1
+  vertical-gap: 40
   admin: Admin
   customer: Customer
 }
 
 perms: Permissions {
+  grid-columns: 1
+  vertical-gap: 40
   p1: Permission 1
   p2: Permission 2
   p3: Permission 3
