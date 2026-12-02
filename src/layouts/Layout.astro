@@ -1,6 +1,18 @@
 ---
+import '@fontsource/crimson-text/400.css'
+import '@fontsource/crimson-text/400-italic.css'
+import '@fontsource/crimson-text/600.css'
+import '@fontsource/crimson-text/600-italic.css'
+import '@fontsource/crimson-text/700.css'
+import '@fontsource-variable/source-sans-3'
+import '@fontsource-variable/source-code-pro'
 import '../styles/global.css'
 import 'katex/dist/katex.min.css'
+
+interface NavLink {
+    href: string;
+    title: string;
+}
 
 interface Props {
     title?: string;
@@ -11,8 +23,15 @@ interface Props {
     datePublished?: string;
     author?: string;
     status?: string;
+    tags?: string[];
     // Page language, e.g. "de" for a German post.
     lang?: string;
+    // Post pages only: chapter number, top-level sections for the
+    // sidebar, and the neighbouring posts in publication order.
+    chapter?: number;
+    toc?: { slug: string; text: string }[];
+    prev?: NavLink;
+    next?: NavLink;
 }
 
 const {
@@ -22,7 +41,12 @@ const {
     datePublished,
     author = 'Moamen Hredeen',
     status,
+    tags = [],
     lang = 'en',
+    chapter,
+    toc = [],
+    prev,
+    next,
 } = Astro.props;
 const documentTitle = title ? `${title} — Moamen Hredeen` : 'Moamen Hredeen';
 const pathname = Astro.url.pathname;
@@ -30,6 +54,10 @@ const isHome = pathname === '/';
 const isBlog = pathname === '/blog' || pathname.startsWith('/blog/');
 const isAbout = pathname === '/about' || pathname.startsWith('/about/');
 const statusClass = status && `post-status post-status-${status.toLowerCase().replace(/ /g, '-')}`;
+const showStatus = status && status !== 'Done';
+const displayDate = datePublished && new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' })
+    .format(new Date(datePublished));
+const year = new Date().getFullYear();
 
 // Absolute URL for canonical + Open Graph. Astro.site is set in the config;
 // fall back to the request origin during dev.
@@ -74,7 +102,7 @@ const jsonLd = isArticle
 <html lang={lang}>
     <head>
         <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
         <script is:inline>
             // Apply a saved theme choice before first paint to avoid a flash.
             // With no saved choice the page follows prefers-color-scheme.
@@ -88,7 +116,6 @@ const jsonLd = isArticle
         <meta name="description" content={description} />
         <link rel="canonical" href={canonicalURL} />
         <link rel="icon" href="/favicon.ico" />
-        <link rel="preload" href="/fonts/Iosevka/Iosevka-Regular.woff2" as="font" type="font/woff2" crossorigin />
         <link
             rel="alternate"
             type="application/rss+xml"
@@ -124,56 +151,91 @@ const jsonLd = isArticle
             />
         )}
     </head>
-    <body>
-        <div class="infobar">
-            <div class="infobar-inner">
-                <a class="skip-link screen-reader-text" href="#content">Skip to content</a>
-                <div class="infobar-header">
-                    <a href="/">Moamen Hredeen</a>
-                    <br />
-                    <small>Personal portfolio and technical blog of Moamen Hredeen.</small>
-                </div>
-                <div class="infobar-menu">
-                    <nav id="infobar-main-menu" class="infobar-navigation" aria-label="Main menu">
-                        <ul>
-                            <li><a href="/" aria-current={isHome ? "page" : undefined}>Home</a></li>
-                            <li><a href="/about" aria-current={isAbout ? "page" : undefined}>About</a></li>
-                            <li><a href="/blog" aria-current={isBlog ? "page" : undefined}>Blog</a></li>
-                            <li><button class="theme-toggle" type="button">Toggle theme</button></li>
-                        </ul>
-                    </nav>
+    <body id="top">
+        <a class="skip-link screen-reader-text" href="#content">Skip to content</a>
+
+        <!-- Wide screens: a fixed sidebar, like the book's table of contents. -->
+        <nav class="wide" aria-label="Main menu">
+            <a class="logotype" href="/">
+                Moamen Hredeen
+                <small>Notes on building software</small>
+            </a>
+            <div class="contents">
+                {chapter && (
+                    <>
+                        <h3><a href="#top">{heading}<small>{chapter}</small></a></h3>
+                        {toc.length > 0 && (
+                            <ul>
+                                {toc.map((section, i) => (
+                                    <li><a href={`#${section.slug}`}><small>{chapter}.{i + 1}</small> {section.text}</a></li>
+                                ))}
+                            </ul>
+                        )}
+                        <div class="prev-next">
+                            {prev && <a href={prev.href} title={prev.title} class="left">&larr;&nbsp;Previous</a>}
+                            <a href="/blog" title="All posts">&uarr;&nbsp;Blog</a>
+                            {next && <a href={next.href} title={next.title} class="right">Next&nbsp;&rarr;</a>}
+                        </div>
+                    </>
+                )}
+                <ul class="site">
+                    <li><a href="/" aria-current={isHome ? "page" : undefined}>Home</a></li>
+                    <li><a href="/about" aria-current={isAbout ? "page" : undefined}>About</a></li>
+                    <li><a href="/blog" aria-current={isBlog ? "page" : undefined}>Blog</a></li>
+                    <li><a href="/rss.xml">RSS</a></li>
+                </ul>
+                <div class="prev-next">
+                    <button class="theme-toggle" type="button">Toggle theme</button>
                 </div>
             </div>
-        </div>
-        <main id="content" aria-label="Content">
-            <div class="container">
-                <article class="post">
-                    <div class="post-header">
-                        <h1>{heading}</h1>
-                        {(datePublished || (status && status !== 'Done')) && (
-                            <div class="post-header-meta">
-                                {datePublished && <time datetime={datePublished}>{datePublished}</time>}
-                                {status && status !== 'Done' && <span class={statusClass}>{status}</span>}
-                            </div>
-                        )}
-                    </div>
+        </nav>
+
+        <!-- Narrow screens: a bar with the neighbouring posts on either side. -->
+        <nav class="narrow" aria-label="Main menu">
+            <a class="logotype" href="/">Moamen Hredeen</a>
+            {prev && <a href={prev.href} title={prev.title} class="prev">&larr;</a>}
+            {next && <a href={next.href} title={next.title} class="next">&rarr;</a>}
+            <ul class="site">
+                <li><a href="/" aria-current={isHome ? "page" : undefined}>Home</a></li>
+                <li><a href="/about" aria-current={isAbout ? "page" : undefined}>About</a></li>
+                <li><a href="/blog" aria-current={isBlog ? "page" : undefined}>Blog</a></li>
+                <li><button class="theme-toggle" type="button">Theme</button></li>
+            </ul>
+        </nav>
+
+        <div class="page">
+            <main id="content" aria-label="Content">
+                <article
+                    class:list={[{ chapter }]}
+                    style={chapter ? `--chapter: '${chapter}'` : undefined}
+                >
+                    {chapter && <div class="number" aria-hidden="true">{chapter}</div>}
+                    <h1>{heading}</h1>
+                    {(displayDate || showStatus) && (
+                        <p class="post-meta">
+                            {displayDate && <time datetime={datePublished}>{displayDate}</time>}
+                            {tags.length > 0 && <span class="post-tags">{tags.join(' · ')}</span>}
+                            {showStatus && <span class={statusClass}>{status}</span>}
+                        </p>
+                    )}
                     <div class="post-body">
                         <slot />
                     </div>
+                    <footer>
+                        {next && (
+                            <a href={next.href} class="next">Next post: &ldquo;{next.title}&rdquo; &rarr;</a>
+                        )}
+                        Written by Moamen Hredeen&ensp;&mdash;&ensp;&copy;&nbsp;{year}
+                    </footer>
                 </article>
-            </div>
-        </main>
-        <footer class="footer">
-            <div class="footer-block">
-                <p>Copyright &copy; {new Date().getFullYear()} Moamen Hredeen.</p>
-            </div>
-        </footer>
+            </main>
+        </div>
     </body>
 </html>
 
 <script>
-    document.querySelector<HTMLButtonElement>(".theme-toggle")
-        ?.addEventListener("click", () => {
+    document.querySelectorAll<HTMLButtonElement>(".theme-toggle").forEach((button) =>
+        button.addEventListener("click", () => {
             const root = document.documentElement;
             const current = root.getAttribute("data-theme")
                 ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
@@ -182,7 +244,7 @@ const jsonLd = isArticle
             try {
                 localStorage.setItem("theme", next);
             } catch (e) {}
-        });
+        }));
 
     // Click an image in the post body to view it full-size.
     const overlay = document.createElement("div");

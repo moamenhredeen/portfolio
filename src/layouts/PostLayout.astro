@@ -1,7 +1,7 @@
 ---
 import type { MarkdownLayoutProps } from "astro";
 import Layout from "./Layout.astro";
-import Comments from "@components/vue/Comments.vue";
+import { getNumberedPosts } from "../lib/posts";
 
 type Props = MarkdownLayoutProps<{
     title: string;
@@ -13,10 +13,25 @@ type Props = MarkdownLayoutProps<{
     lang?: string;
 }>;
 
-const { frontmatter } = Astro.props;
+const { frontmatter, headings } = Astro.props;
 const dateTime = frontmatter.date
     ? new Date(frontmatter.date).toISOString().slice(0, 10)
     : undefined;
+
+// Chapter number and neighbours, matched by URL (with or without the
+// trailing slash).
+const strip = (path: string) => path.replace(/\/$/, "");
+const posts = await getNumberedPosts();
+const index = posts.findIndex((post) => strip(post.href) === strip(Astro.url.pathname));
+const current = posts[index];
+const link = (post?: (typeof posts)[number]) =>
+    post && { href: post.href, title: post.entry.data.title };
+
+// Sidebar contents: the top-level sections, numbered like the headings
+// (the footnote list's "Notes" heading is not a section).
+const toc = headings
+    .filter((heading) => heading.depth === 2 && heading.slug !== "footnote-label")
+    .map(({ slug, text }) => ({ slug, text }));
 ---
 
 <Layout
@@ -26,7 +41,14 @@ const dateTime = frontmatter.date
     author={frontmatter.author ?? "Moamen Hredeen"}
     status={frontmatter.status}
     lang={frontmatter.lang}
+    tags={frontmatter.tags}
+    chapter={current?.number}
+    toc={toc}
+    prev={link(posts[index - 1])}
+    next={current && link(posts[index + 1])}
 >
     <slot />
-    <Comments client:visible slug={Astro.url.pathname} />
+    {/* Comments are disabled for now. To re-enable, import
+        @components/vue/Comments.vue and render:
+        <Comments client:visible slug={Astro.url.pathname} /> */}
 </Layout>

@@ -9,6 +9,8 @@ import sitemap from '@astrojs/sitemap';
 
 import tailwindcss from '@tailwindcss/vite';
 import remarkMath from 'remark-math';
+import { rehypeHeadingIds } from '@astrojs/markdown-remark';
+import rehypeHeadingLinks from './src/plugins/rehype-heading-links.mjs';
 import rehypeKatex from 'rehype-katex';
 import remarkDemoteHeadings from './src/plugins/remark-demote-headings.mjs';
 import remarkD2 from './src/plugins/remark-d2.mjs';
@@ -54,6 +56,10 @@ export default defineConfig({
               linkCitations: true,
           }],
           rehypeLinkifyBib,
+          // Astro assigns heading ids after these plugins; run its id
+          // step first so the headings can link to themselves.
+          rehypeHeadingIds,
+          rehypeHeadingLinks,
       ],
       remarkRehype: {
           footnoteLabel: 'Notes',

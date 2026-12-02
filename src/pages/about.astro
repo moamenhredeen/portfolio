@@ -70,9 +70,7 @@ const skills = [
         architecture, and systems that remain maintainable over time.
     </p>
     <p class="about-links">
-        <a href="/cv.pdf">CV (PDF)</a> ·
-        <a href="https://github.com/moamenhredeen">GitHub</a> ·
-        <a href="https://linkedin.com/in/moamen-hraden">LinkedIn</a>
+        <a href="/cv.pdf">CV (PDF)</a>&ensp;·&ensp;<a href="https://github.com/moamenhredeen">GitHub</a>&ensp;·&ensp;<a href="https://linkedin.com/in/moamen-hraden">LinkedIn</a>
     </p>
 
     <h2>What I do</h2>
@@ -138,39 +136,46 @@ const skills = [
        skill area on the left, details on the right; stacked on narrow
        screens. */
     .cv {
-        margin: 0 0 1.44rem;
+        margin: 12px 0 24px;
     }
 
     .cv > div + div {
-        margin-top: 1.44rem;
+        margin-top: 18px;
     }
 
     .cv dt {
-        font-weight: 400;
-        padding-right: 1rem;
+        padding-right: 12px;
+        font: 600 16px/24px var(--font-sans);
     }
 
     .cv-period {
         display: block;
-        color: var(--prot-color-base-dim-fg);
-        font-size: 0.889rem;
+        color: var(--accent-soft);
+        font: 400 14px/24px var(--font-sans);
     }
 
     .cv dd {
         margin: 0;
     }
 
-    .cv dd p {
-        margin: 0.25rem 0 0;
-        color: var(--prot-color-base-dim-fg);
-        font-size: 0.95rem;
-        line-height: 1.5;
+    .cv dd strong {
+        font-style: italic;
+        font-weight: 400;
     }
 
-    @media screen and (min-width: 44.375em) {
+    .cv dd p {
+        margin: 0;
+        color: var(--fg-dim);
+    }
+
+    .about-links {
+        font-family: var(--font-sans);
+    }
+
+    @media screen and (min-width: 630px) {
         .cv > div {
             display: grid;
-            grid-template-columns: 14em 1fr;
+            grid-template-columns: 180px 1fr;
         }
     }
 </style>

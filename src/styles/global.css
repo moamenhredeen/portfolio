@@ -1,388 +1,204 @@
-/* Theme adapted from protesilaos.com (same stylesheet as the
-   feat/orgsite branch).  Colours follow the Ef and Modus themes. */
-
-/* Iosevka 34.9.2, subset to Latin, Greek, punctuation, arrows, math
-   and box drawing from the SGr-Iosevka TTC package. */
-@font-face {
-    font-family: "Iosevka";
-    src: url("/fonts/Iosevka/Iosevka-Regular.woff2") format("woff2");
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-}
-@font-face {
-    font-family: "Iosevka";
-    src: url("/fonts/Iosevka/Iosevka-Italic.woff2") format("woff2");
-    font-weight: 400;
-    font-style: italic;
-    font-display: swap;
-}
-@font-face {
-    font-family: "Iosevka";
-    src: url("/fonts/Iosevka/Iosevka-Bold.woff2") format("woff2");
-    font-weight: 700;
-    font-style: normal;
-    font-display: swap;
-}
-@font-face {
-    font-family: "Iosevka";
-    src: url("/fonts/Iosevka/Iosevka-BoldItalic.woff2") format("woff2");
-    font-weight: 700;
-    font-style: italic;
-    font-display: swap;
-}
+/* Modelled on craftinginterpreters.com (style.css): Crimson for reading,
+   Source Sans for navigation and labels, Source Code Pro for code, a dark
+   slate sidebar and a 576px text column on a 24px baseline.  The book's
+   asides are left out, so the column's right margin only hosts wide
+   charts.  The dark theme is our own, derived from the sidebar slate. */
 
 :root {
-    --font-family: "Iosevka", ui-monospace, monospace;
+    --font-serif: "Crimson Text", Georgia, serif;
+    --font-sans: "Source Sans 3 Variable", "Source Sans Pro", sans-serif;
+    --font-mono: "Source Code Pro Variable", Menlo, Consolas, Monaco, monospace;
+
+    --bg:             #ffffff;
+    --fg:             #222222; /* body text */
+    --fg-dim:         #444444; /* boxes, descriptions */
+    --fg-muted:       #717170; /* inline code, captions */
+    --rule:           #dee9ed; /* hairlines, link hover underline */
+    --link:           #1481b8;
+    --link-strong:    #004466; /* footer "next" hover */
+    --accent-soft:    #7aa0b8; /* dates, cites, footer */
+    --quote:          #5985a6;
+    --number:         #dee9ed; /* big chapter number */
+    --code-bg:        #faf8f5;
+    --code-fg:        #595959;
+
+    --nav-bg:         #29313d;
+    --nav-fg:         #7aa0b8;
+    --nav-dim:        #4b6781;
+    --nav-rule:       #3b4b5e;
+    --nav-hover:      #dee9ed;
+
+    /* Boxes: challenges (blue), design notes (green), sign-up (yellow). */
+    --note-bg:        #eef4f7;
+    --note-code:      #e4eef1;
+    --note-fg:        #1b6e98;
+    --tip-bg:         #f6f8f2;
+    --tip-code:       #eef1ea;
+    --tip-fg:         #5a7a2e;
+    --warn-bg:        #fcf6e8;
+    --warn-code:      #f7eed8;
+    --warn-fg:        #825e17;
+    --warn-accent:    #bf9540;
+    --caution-bg:     #fbeee8;
+    --caution-code:   #f6e2d9;
+    --caution-fg:     #b8441f;
+    --important-bg:   #f3eef8;
+    --important-code: #ebe3f3;
+    --important-fg:   #6b4596;
+
+    /* Chart series (src/components/Chart.astro), validated for
+       colour-vision deficiency and contrast against the page. */
+    --chart-1: #1481b8;
+    --chart-2: #dd713c;
+    --chart-3: #9966cc;
+    --chart-4: #c38e22;
+    --chart-5: #00a4b3;
+    --chart-6: #5a7a2e;
 }
 
-.index-blog-post-container::before,
-.clearfix::before {
-    content: '';
-    display: table;
-}
-
-.index-blog-post-container::after,
-.clearfix::after {
-    clear: both;
-    content: '';
-    display: table;
-}
-
-.index-blog-redirection-button a {
-    display: inline-block;
-    color: var(--prot-color-base-link-fg);
-    padding: 0.5rem 1rem;
-    border: 1px solid var(--prot-color-base-link-fg);
-}
-.index-blog-redirection-button a:hover,
-.index-blog-redirection-button a:focus {
-    background: var(--prot-color-base-link-hover-bg);
-    color: var(--prot-color-base-bg);
-    border-color: var(--prot-color-base-link-hover-bg);
-}
-
-/* The light theme follows the palette of craftinginterpreters.com
-   (comments name where the site uses each colour).  The dark theme is
-   based on 'modus-vivendi' from the 'modus-themes' package for Emacs. */
-:root {
-    --prot-color-black-fg:           #222222; /* body text */
-    --prot-color-grey-dark-fg:       #717170; /* inline code */
-    --prot-color-red-fg:             #b8441f; /* darkened .n orange */
-    --prot-color-green-fg:           #5a7a2e;
-    --prot-color-yellow-fg:          #825e17; /* sign-up text */
-    --prot-color-blue-fg:            #1481b8; /* links */
-    --prot-color-magenta-fg:         #9966cc; /* .a annotations */
-    --prot-color-cyan-fg:            #1b6e98; /* .i identifiers */
-    --prot-color-grey-light-fg:      #faf8f5; /* code blocks */
-    --prot-color-white-fg:           #ffffff;
-    --prot-color-red-bg:             #fbeee8;
-    --prot-color-green-bg:           #f6f8f2; /* design notes */
-    --prot-color-yellow-bg:          #fcf6e8; /* sign-up box */
-    --prot-color-blue-bg:            #eef4f7; /* challenges */
-    --prot-color-magenta-bg:         #f3eef8;
-    --prot-color-cyan-bg:            #e4eef1; /* challenge code */
-    --prot-color-infobar-bg:         #29313d; /* nav */
-    --prot-color-infobar-fg:         #7aa0b8; /* nav headings */
-    --prot-color-infobar-link-fg:    #dee9ed; /* nav hover */
-    --prot-color-heading-2:          #222222;
-    --prot-color-heading-3:          #444444; /* chapter heading links */
-    --prot-color-heading-4:          #595959;
-    --prot-color-heading-5:          #595959;
-    --prot-color-heading-6:          #595959;
-    --prot-color-base-bg:            var(--prot-color-white-fg);
-    --prot-color-base-dim-bg:        var(--prot-color-grey-light-fg);
-    --prot-color-base-fg:            var(--prot-color-black-fg);
-    --prot-color-base-dim-fg:        var(--prot-color-grey-dark-fg);
-    --prot-color-base-link-fg:       #1481b8; /* links */
-    --prot-color-base-link-alt-fg:   #1b6e98;
-    --prot-color-base-link-hover-bg: #1481b8;
-    --prot-color-base-link-hover-fg: #ffffff;
-    --prot-color-inline-code-bg:     var(--prot-color-base-bg);
-    --prot-color-inline-code-fg:     #717170; /* inline code */
-    --prot-color-code-keyword-fg:    #0099e6; /* .k keywords */
-    --prot-color-code-string-fg:     #c38e22; /* .s strings */
-    --prot-color-code-block-bg:      var(--prot-color-base-dim-bg);
-    --prot-color-code-block-fg:      #595959; /* code blocks */
-}
-
-/* Dark palette.  It applies on the OS `prefers-color-scheme` unless
-   the reader forced light; the infobar toggle sets `data-theme` on
-   <html> to override the OS preference in either direction.  The two
-   blocks carry the same values: one for the auto case, one for the
-   toggle. */
-@media (prefers-color-scheme: dark) {
+/* Dark palette.  It applies on the OS `prefers-color-scheme` unless the
+   reader forced light; the theme toggle sets `data-theme` on <html> to
+   override the OS preference in either direction.  The two blocks carry
+   the same values.  Screen only, so print stays light. */
+@media screen and (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-        --prot-color-black-fg:         #000000;
-        --prot-color-grey-dark-fg:     #1e1e1e;
-        --prot-color-red-fg:           #ff7f86;
-        --prot-color-green-fg:         #00c06f;
-        --prot-color-yellow-fg:        #dfaf7a;
-        --prot-color-blue-fg:          #79a8ff;
-        --prot-color-magenta-fg:       #b6a0ff;
-        --prot-color-cyan-fg:          #6ae4b9;
-        --prot-color-grey-light-fg:    #989898;
-        --prot-color-white-fg:         #ffffff;
-        --prot-color-red-bg:           #3a0c14;
-        --prot-color-green-bg:         #092f1f;
-        --prot-color-yellow-bg:        #381d0f;
-        --prot-color-blue-bg:          #12154a;
-        --prot-color-magenta-bg:       #2f0c3f;
-        --prot-color-cyan-bg:          #042837;
-        --prot-color-infobar-bg:       #202020;
-        --prot-color-infobar-fg:       #b2a2a2;
-        --prot-color-infobar-link-fg:  #c8d4df;
-        --prot-color-heading-2:        #d2b580;
-        --prot-color-heading-3:        #82b0ec;
-        --prot-color-heading-4:        #feacd0;
-        --prot-color-heading-5:        #88ca9f;
-        --prot-color-heading-6:        #ff9580;
-        --prot-color-base-bg:          var(--prot-color-black-fg);
-        --prot-color-base-dim-bg:      var(--prot-color-grey-dark-fg);
-        --prot-color-base-fg:          var(--prot-color-white-fg);
-        --prot-color-base-dim-fg:      var(--prot-color-grey-light-fg);
-        --prot-color-base-link-fg:     var(--prot-color-blue-fg);
-        --prot-color-base-link-alt-fg: var(--prot-color-magenta-fg);
-        --prot-color-base-link-hover-bg: var(--prot-color-cyan-fg);
-        --prot-color-base-link-hover-fg: var(--prot-color-cyan-bg);
-        --prot-color-inline-code-fg:   var(--prot-color-cyan-fg);
-        --prot-color-code-keyword-fg:  var(--prot-color-magenta-fg);
-        --prot-color-code-string-fg:   var(--prot-color-cyan-fg);
+        --bg:             #1d2128;
+        --fg:             #d9d6d1;
+        --fg-dim:         #b8b5b0;
+        --fg-muted:       #9a9893;
+        --rule:           #313b47;
+        --link:           #5db0e0;
+        --link-strong:    #9fd3f0;
+        --accent-soft:    #7aa0b8;
+        --quote:          #8fb3cc;
+        --number:         #2b333e;
+        --code-bg:        #252a32;
+        --code-fg:        #c9c6c1;
+        --nav-bg:         #14171c;
+        --nav-fg:         #7aa0b8;
+        --nav-dim:        #4b6781;
+        --nav-rule:       #2a3442;
+        --nav-hover:      #dee9ed;
+        --note-bg:        #1e2a33;
+        --note-code:      #24343f;
+        --note-fg:        #7fc0e6;
+        --tip-bg:         #222a20;
+        --tip-code:       #2a3427;
+        --tip-fg:         #9cc46a;
+        --warn-bg:        #2d2717;
+        --warn-code:      #3a321d;
+        --warn-fg:        #e3bd6e;
+        --warn-accent:    #c99a45;
+        --caution-bg:     #331f1b;
+        --caution-code:   #412823;
+        --caution-fg:     #f08a6c;
+        --important-bg:   #2a2233;
+        --important-code: #342a40;
+        --important-fg:   #c4a6ee;
+        --chart-1: #4f8fe0;
+        --chart-2: #e0703a;
+        --chart-3: #9a7be8;
+        --chart-4: #c08a1e;
+        --chart-5: #1ea3b0;
+        --chart-6: #7a9e2a;
+        color-scheme: dark;
+    }
+}
+@media screen {
+    :root[data-theme="dark"] {
+        --bg:             #1d2128;
+        --fg:             #d9d6d1;
+        --fg-dim:         #b8b5b0;
+        --fg-muted:       #9a9893;
+        --rule:           #313b47;
+        --link:           #5db0e0;
+        --link-strong:    #9fd3f0;
+        --accent-soft:    #7aa0b8;
+        --quote:          #8fb3cc;
+        --number:         #2b333e;
+        --code-bg:        #252a32;
+        --code-fg:        #c9c6c1;
+        --nav-bg:         #14171c;
+        --nav-fg:         #7aa0b8;
+        --nav-dim:        #4b6781;
+        --nav-rule:       #2a3442;
+        --nav-hover:      #dee9ed;
+        --note-bg:        #1e2a33;
+        --note-code:      #24343f;
+        --note-fg:        #7fc0e6;
+        --tip-bg:         #222a20;
+        --tip-code:       #2a3427;
+        --tip-fg:         #9cc46a;
+        --warn-bg:        #2d2717;
+        --warn-code:      #3a321d;
+        --warn-fg:        #e3bd6e;
+        --warn-accent:    #c99a45;
+        --caution-bg:     #331f1b;
+        --caution-code:   #412823;
+        --caution-fg:     #f08a6c;
+        --important-bg:   #2a2233;
+        --important-code: #342a40;
+        --important-fg:   #c4a6ee;
+        --chart-1: #4f8fe0;
+        --chart-2: #e0703a;
+        --chart-3: #9a7be8;
+        --chart-4: #c08a1e;
+        --chart-5: #1ea3b0;
+        --chart-6: #7a9e2a;
         color-scheme: dark;
     }
 }
 
-:root[data-theme="dark"] {
-    --prot-color-black-fg:         #000000;
-    --prot-color-grey-dark-fg:     #1e1e1e;
-    --prot-color-red-fg:           #ff7f86;
-    --prot-color-green-fg:         #00c06f;
-    --prot-color-yellow-fg:        #dfaf7a;
-    --prot-color-blue-fg:          #79a8ff;
-    --prot-color-magenta-fg:       #b6a0ff;
-    --prot-color-cyan-fg:          #6ae4b9;
-    --prot-color-grey-light-fg:    #989898;
-    --prot-color-white-fg:         #ffffff;
-    --prot-color-red-bg:           #3a0c14;
-    --prot-color-green-bg:         #092f1f;
-    --prot-color-yellow-bg:        #381d0f;
-    --prot-color-blue-bg:          #12154a;
-    --prot-color-magenta-bg:       #2f0c3f;
-    --prot-color-cyan-bg:          #042837;
-    --prot-color-infobar-bg:       #202020;
-    --prot-color-infobar-fg:       #b2a2a2;
-    --prot-color-infobar-link-fg:  #c8d4df;
-    --prot-color-heading-2:        #d2b580;
-    --prot-color-heading-3:        #82b0ec;
-    --prot-color-heading-4:        #feacd0;
-    --prot-color-heading-5:        #88ca9f;
-    --prot-color-heading-6:        #ff9580;
-    --prot-color-base-bg:          var(--prot-color-black-fg);
-    --prot-color-base-dim-bg:      var(--prot-color-grey-dark-fg);
-    --prot-color-base-fg:          var(--prot-color-white-fg);
-    --prot-color-base-dim-fg:      var(--prot-color-grey-light-fg);
-    --prot-color-base-link-fg:     var(--prot-color-blue-fg);
-    --prot-color-base-link-alt-fg: var(--prot-color-magenta-fg);
-    --prot-color-base-link-hover-bg: var(--prot-color-cyan-fg);
-    --prot-color-base-link-hover-fg: var(--prot-color-cyan-bg);
-    --prot-color-inline-code-fg:   var(--prot-color-cyan-fg);
-    --prot-color-code-keyword-fg:  var(--prot-color-magenta-fg);
-    --prot-color-code-string-fg:   var(--prot-color-cyan-fg);
-    color-scheme: dark;
+/* Names the Vue playgrounds and comments are written against. */
+:root {
+    --prot-color-base-bg:      var(--bg);
+    --prot-color-base-fg:      var(--fg);
+    --prot-color-base-dim-fg:  var(--fg-muted);
+    --prot-color-base-link-fg: var(--link);
+    --prot-color-green-fg:     var(--tip-fg);
+    --prot-color-yellow-fg:    var(--warn-fg);
+    --prot-color-red-fg:       var(--caution-fg);
+    --prot-color-magenta-fg:   var(--important-fg);
+    --paper:                   var(--bg);
+    --paper-raised:            var(--bg);
+    --ink:                     var(--fg);
+    --muted:                   var(--fg-muted);
+    --rule-dark:               var(--accent-soft);
+    --accent:                  var(--link);
+    --code-rule:               var(--rule);
+    --color-note:              var(--note-fg);
+    --color-tip:               var(--tip-fg);
+    --color-warning:           var(--warn-fg);
+    --color-caution:           var(--caution-fg);
+    --color-important:         var(--important-fg);
+}
+
+/* ------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------ */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
 }
 
 html {
-    font-family: var(--font-family);
-    font-size: 16px;
     -webkit-text-size-adjust: 100%;
-}
-@media screen and (min-width: 75em) {
-    html {
-        font-size: 20px;
-    }
-}
-article,
-aside,
-footer,
-header,
-nav,
-section {
-    display: block;
+    /* Same viewport width on short and long pages. */
+    scrollbar-gutter: stable;
 }
 
 body {
-    background-color: var(--prot-color-base-bg);
-    color: var(--prot-color-base-fg);
-    font-family: var(--font-family);
-    line-height: 1.44;
     margin: 0;
-    word-wrap: break-word;
+    background: var(--bg);
+    color: var(--fg);
+    font: normal 16px/24px var(--font-serif);
+    overflow-wrap: break-word;
 }
 
-hr {
-    background: var(--prot-color-base-dim-fg);
-    display: block;
-    border: 0;
-    width: 100%;
-    height: 1px;
-    margin: 2.16rem auto;
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-    font-family: var(--font-family);
-    line-height: 1.2;
-    padding: 0;
-    margin-bottom: 0.5rem;
-}
-
-h1,
-.h1 {
-    font-size: 2.073rem;
-    font-weight: 700;
-}
-
-h2,
-.h2 {
-    font-size: 1.728rem;
-    font-weight: 700;
-    color: var(--prot-color-heading-2);
-}
-
-h3,
-.h3 {
-    font-size: 1.44rem;
-    font-weight: 700;
-    color: var(--prot-color-heading-3);
-}
-
-h4,
-.h4 {
-    font-size: 1.2rem;
-    font-weight: 700;
-    color: var(--prot-color-heading-4);
-}
-
-h5,
-.h5 {
-    font-size: 1.2rem;
-    font-weight: 700;
-    color: var(--prot-color-heading-5);
-}
-
-h6,
-.h6 {
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--prot-color-heading-6);
-}
-
-p,
-.post-header-meta {
-    margin: 0 0 1.44rem;
-    padding: 0;
-}
-
-b,
-strong {
-    font-weight: 700;
-}
-
-i,
-em {
-    font-style: italic;
-}
-
-blockquote {
-    color: var(--prot-color-base-dim-fg);
-    font-style: italic;
+h1, h2, h3, h4, h5, h6, p, blockquote, ul, ol, dl, dd, figure {
     margin: 0;
-    padding-left: 1.44rem;
-}
-@media screen and (min-width: 44.375em) {
-    blockquote {
-        padding-left: 2.16rem;
-    }
-}
-@media screen and (min-width: 75em) {
-    blockquote {
-        padding-left: 3.6rem;
-    }
-}
-blockquote b, blockquote strong {
-    font-style: normal;
-    font-weight: 700;
-}
-blockquote i, blockquote em {
-    font-style: italic;
-    font-weight: 700;
-}
-
-ul,
-ol {
-    margin: 0 0 1.44rem;
-    padding: 0 0 0 1.44rem;
-}
-
-pre,
-code,
-samp {
-    font-family: var(--font-family);
-}
-
-pre {
-    background: var(--prot-color-code-block-bg);
-    font-size: 0.889rem;
-    margin: 1.44rem 0;
-    padding: 1rem;
-    padding-left: 1.44rem;
-    white-space: pre-wrap;
-    overflow-x: auto;
-    word-break: normal;
-    word-wrap: inherit;
-    border-top: 1px solid var(--prot-color-base-dim-fg);
-    border-bottom: 1px solid var(--prot-color-base-dim-fg);
-}
-
-table {
-    margin: 1.44rem 0;
-    border-collapse: collapse;
-    font-size: 0.79rem;
-}
-@media screen and (min-width: 44.375em) {
-    table {
-        margin: 2.16rem 0;
-    }
-}
-thead {
-    background-color: var(--prot-color-base-dim-bg);
-}
-
-th {
-    border: 5px solid var(--prot-color-base-dim-bg);
-    padding: 0.5rem;
-}
-
-tbody {
-    border: 5px solid var(--prot-color-base-dim-bg);
-}
-
-td {
-    border: 1px solid var(--prot-color-base-dim-bg);
-    padding: 0.5rem;
-}
-
-tr:hover {
-    background-color: var(--prot-color-base-dim-bg);
-}
-
-figure {
-    margin: 0;
-    padding: 0;
 }
 
 img {
@@ -390,37 +206,29 @@ img {
     max-width: 100%;
 }
 
-figure img,
-p > img {
-    display: block;
-    margin: 1.5rem 0;
-    max-width: min(100%, 960px);
+a {
+    color: var(--link);
+    text-decoration: none;
+    border-bottom: solid 1px transparent;
+    transition: color 0.2s ease, border-color 0.4s ease;
+}
+a:hover {
+    border-bottom-color: var(--rule);
+}
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 2px;
 }
 
-.lightbox {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.92);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 2rem;
-    z-index: 1000;
-    cursor: zoom-out;
-}
-
-.lightbox.open {
-    display: flex;
-}
-
-.lightbox img {
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
+hr {
+    margin: 48px 0;
+    border: 0;
+    border-top: solid 1px var(--rule);
 }
 
 small {
-    font-size: 0.79rem;
+    font-size: 13px;
 }
 
 abbr[title] {
@@ -431,136 +239,18 @@ abbr[title] {
 
 sub,
 sup {
-    font-size: 85%;
+    font-size: 75%;
     line-height: 0;
     position: relative;
     vertical-align: baseline;
 }
-
-sub {
-    bottom: -0.25em;
-}
-
-sup {
-    top: -0.5em;
-}
+sub { bottom: -0.25em; }
+sup { top: -0.5em; }
 
 time {
-    font-variant: tabular-nums;
+    font-variant-numeric: tabular-nums;
 }
 
-dt {
-    font-weight: 700;
-}
-
-.infobar {
-    background: var(--prot-color-infobar-bg);
-    color: var(--prot-color-infobar-fg);
-    font-family: var(--font-family);
-}
-@media screen and (min-width: 75em) {
-    .infobar {
-        position: fixed;
-        top: 0;
-        left: 0;
-        bottom: 0;
-        width: calc(100% / 5);
-    }
-}
-.infobar-inner {
-    max-width: 38rem;
-    margin: 0 auto;
-    padding: 1rem;
-}
-@media screen and (min-width: 75em) {
-    .infobar-inner {
-        position: absolute;
-        right: 1rem;
-        left: 1rem;
-        bottom: 1rem;
-    }
-}
-.infobar-header {
-    padding: 0;
-    margin: 0;
-}
-@media screen and (min-width: 75em) {
-    .infobar-header {
-        margin-bottom: 1.44rem;
-    }
-}
-.infobar-navigation {
-    padding: 1rem 0;
-}
-@media screen and (min-width: 75em) {
-    .infobar-navigation {
-        padding: 0;
-    }
-}
-.infobar-navigation ul {
-    display: inline;
-    list-style-type: none;
-    margin: 0.5rem 0 0;
-    padding: 0;
-}
-@media screen and (min-width: 75em) {
-    .infobar-navigation ul {
-        display: block;
-        margin: 0;
-    }
-}
-.infobar-navigation ul li {
-    display: inline-block;
-    line-height: 2rem;
-    margin-right: 0.5rem;
-}
-@media screen and (min-width: 75em) {
-    .infobar-navigation ul li {
-        display: block;
-        line-height: 1.44rem;
-    }
-    .infobar-navigation ul li + li {
-        margin-top: 0.5rem;
-    }
-}
-.infobar-navigation ul li:last-child {
-    margin-right: 0;
-    padding-right: 0;
-}
-
-body {
-    display: -ms-flexbox;
-    display: flex;
-    -ms-flex-direction: column;
-    flex-direction: column;
-    min-height: 100vh;
-}
-
-main {
-    -ms-flex: 1 0 auto;
-    flex: 1 0 auto;
-}
-
-.container {
-    margin: 1.44rem auto;
-}
-@media screen and (min-width: 44.375em) {
-    .container {
-        max-width: 42rem;
-    }
-}
-@media screen and (min-width: 75em) {
-    .container {
-        max-width: 46rem;
-        position: relative;
-        margin-left: calc(calc(100% / 5) + 3.6rem);
-    }
-}
-@media screen and (min-width: 90em) {
-    .container {
-        max-width: 62rem;
-    }
-}
 .screen-reader-text {
     clip: rect(1px, 1px, 1px, 1px);
     height: 1px;
@@ -570,914 +260,587 @@ main {
     word-wrap: normal !important;
 }
 
-.skip-link {
-    display: block;
-    left: -9999em;
-    outline: none;
-    padding: 1rem 2rem;
-    top: -9999em;
-}
 .skip-link:focus {
     clip: auto;
     height: auto;
-    left: 1rem;
-    top: 1rem;
     width: auto;
-    z-index: 100000;
-}
-
-p + h2,
-.post-header-meta + h2,
-p + h3,
-.post-header-meta + h3,
-ul + h2,
-ul + h3,
-ol + h2,
-ol + h3,
-blockquote + h2,
-blockquote + h3,
-div + h2,
-div + h3,
-small + h2,
-small + h3,
-pre + h2,
-pre + h3,
-dd + dt,
-div + p,
-pre + p {
-    margin-top: 1.44rem;
-}
-@media screen and (min-width: 44.375em) {
-    p + h2,
-    .post-header-meta + h2,
-    p + h3,
-    .post-header-meta + h3,
-    ul + h2,
-    ul + h3,
-    ol + h2,
-    ol + h3,
-    blockquote + h2,
-    blockquote + h3,
-    div + h2,
-    div + h3,
-    small + h2,
-    small + h3,
-    pre + h2,
-    pre + h3,
-    dd + dt,
-    div + p,
-    pre + p {
-        margin-top: 2.16rem;
-    }
-}
-h1 + h2.subtitle,
-h2 + h3,
-h3 + h4,
-h4 + h5,
-h5 + h6,
-h1 + h6,
-h2 + h6,
-h3 + h6 {
-    margin-top: 0;
-}
-
-ul ul,
-ul ol,
-ol ol,
-ol ul {
-    margin: 0;
-}
-
-li + li,
-li ul,
-li ol {
-    margin-top: 0.5rem;
-}
-
-ol ul {
-    list-style-type: disc;
-}
-
-.print-meta {
-    display: none;
-}
-
-.print-note p,
-.print-note .post-header-meta {
-    margin-bottom: 0;
-}
-
-a {
-    color: var(--prot-color-base-link-fg);
-    text-decoration: underline;
-}
-a:hover, a:focus {
-    background: var(--prot-color-base-link-hover-bg);
-    color: var(--prot-color-base-link-hover-fg);
-    outline: none;
-    text-decoration: none;
-}
-a:visited {
-    color: var(--prot-color-base-link-alt-fg);
-}
-a:visited:hover, a:visited:focus {
-    background: var(--prot-color-base-link-hover-bg);
-    color: var(--prot-color-base-link-hover-fg);
-}
-.infobar a {
-    color: var(--prot-color-infobar-link-fg);
-    text-decoration: none;
-}
-.infobar a:hover,
-.infobar a:focus {
-    background: var(--prot-color-base-link-hover-bg);
-    color: var(--prot-color-base-link-hover-fg);
-}
-.button a,
-.index-rss a, a[href^="#fn"] {
-    text-decoration: none;
-}
-a.skip-link {
-    background: var(--prot-color-base-fg) !important;
-    color: var(--prot-color-base-bg) !important;
-}
-a.skip-link:hover {
-    background: var(--prot-color-base-dim-fg) !important;
-}
-
-.index-header-meta {
-    margin: 1.44rem 0;
-}
-@media screen and (min-width: 75em) {
-    .index-header-meta {
-        margin: 2.16rem 0;
-    }
-}
-.index-rss {
-    display: block;
-}
-
-.index-rss-feed-text {
-    margin-right: 0.25rem;
-}
-
-.index-rss-feed-label {
-    color: var(--prot-color-red-fg);
-}
-.index-rss-feed-text:hover .index-rss-feed-label,
-.index-rss-feed-text:focus .index-rss-feed-label {
-    color: inherit;
-}
-
-.index-blog {
-    margin-bottom: 2.16rem;
-}
-.index-blog ul {
-    list-style-type: none;
-    padding: 0;
-    margin: 0;
-}
-.index-blog ul li + li {
-    margin-top: 1rem;
-}
-.index-blog article {
-    display: block;
-}
-@media screen and (min-width: 44.375em) {
-    .index-blog article {
-        display: grid;
-        grid-template-columns: 11em 1fr;
-        column-gap: 0;
-    }
-    .index-blog-post-timestamp {
-        grid-column: 1;
-        grid-row: 1;
-    }
-    .index-blog-post-link {
-        grid-column: 2;
-        grid-row: 1;
-        justify-self: start;
-    }
-    .index-blog-post-description {
-        grid-column: 2;
-        grid-row: 2;
-        padding-left: 0 !important;
-    }
-}
-.index-blog article + article {
-    margin-top: 2.16rem;
-}
-@media screen and (min-width: 75em) {
-    .index-blog article + article {
-        margin-top: 3.6rem;
-    }
-}
-.index-blog-post-timestamp {
-    color: var(--prot-color-base-dim-fg);
-    display: inline;
-    margin: 0 0.5rem 0 0;
-}
-@media screen and (min-width: 44.375em) {
-    .index-blog-post-timestamp {
-        display: table-cell;
-        padding: 0;
-        margin: 0;
-        min-width: 11em;
-        white-space: nowrap;
-    }
-}
-.index-blog-post-link {
-    display: inline;
-}
-@media screen and (min-width: 44.375em) {
-    .index-blog-post-link {
-        display: table-cell;
-        padding-left: 0;
-    }
-}
-.index-blog-post-collection {
-    color: var(--prot-color-base-dim-fg);
-    display: inline;
-    margin: 0;
-}
-.index-blog-post-link:hover .index-blog-post-collection,
-.index-blog-post-link:focus .index-blog-post-collection {
-    color: inherit;
-}
-
-.index-blog-post-meta-label {
-    color: var(--prot-color-yellow-fg);
-}
-.index-blog-post-link:hover .index-blog-post-meta-label,
-.index-blog-post-link:focus .index-blog-post-meta-label {
-    color: inherit;
-}
-
-.index-blog-section-heading {
-    padding-bottom: 0.5rem;
-    margin-bottom: 1.44rem;
-    border-bottom: 1px dashed var(--prot-color-base-dim-fg);
-}
-@media screen and (min-width: 44.375em) {
-    .index-blog-section-heading {
-        margin-top: 2.16rem;
-    }
-}
-.index-notice-card {
-    font-family: var(--font-family);
-    font-size: 0.889rem;
-    padding: 1rem;
-    margin-top: 2.16rem;
-    border: 1px solid var(--prot-color-blue-fg);
-    border-left: 10px solid var(--prot-color-blue-fg);
-}
-@media screen and (min-width: 44.375em) {
-    .index-notice-card {
-        margin-top: 3.6rem;
-    }
-}
-@media screen and (min-width: 75em) {
-    .index-notice-card {
-        margin-top: 5.04rem;
-    }
-}
-.index-blog-redirection-button {
-    margin-top: 2.16rem;
-}
-@media screen and (min-width: 44.375em) {
-    .index-blog-redirection-button {
-        margin-top: 3.6rem;
-    }
-}
-.post,
-.post-header-inner,
-.post-footer-inner {
-    display: block;
-    max-width: 38rem;
-    margin: 0 auto;
-    padding: 1rem;
-}
-@media screen and (min-width: 44.375em) {
-    .post,
-    .post-header-inner,
-    .post-footer-inner {
-        max-width: 42rem;
-    }
-}
-@media screen and (min-width: 75em) {
-    .post,
-    .post-header-inner,
-    .post-footer-inner {
-        max-width: 46rem;
-    }
-}
-@media screen and (min-width: 90em) {
-    .post,
-    .post-header-inner,
-    .post-footer-inner {
-        max-width: 62rem;
-    }
-}
-.post-header {
-    padding: 0;
-}
-@media screen and (min-width: 44.375em) {
-    .post-header {
-        padding-bottom: 1.44rem;
-    }
-}
-.post-header h1 {
-    margin-top: 0;
-}
-.post-header .subtitle {
-    font-weight: 400;
-    color: var(--prot-color-base-dim-fg);
-}
-
-.post-header-meta h4:not(a),
-.post-header-meta span:not(a),
-.post-header-meta time:not(a) {
-    color: var(--prot-color-base-dim-fg);
-}
-
-p code,
-.post-header-meta code,
-li code,
-dd code {
-    background: var(--prot-color-inline-code-bg);
-    color: var(--prot-color-inline-code-fg);
-    font-size: 0.889rem;
-    padding: 0.1em;
-}
-
-p pre code,
-.post-header-meta pre code,
-li pre code,
-dd pre code {
-    background: none;
-    color: var(--prot-color-code-block-fg);
-}
-
-h1 code,
-h2 code,
-h3 code,
-h4 code,
-h5 code,
-h6 code,
-dt code {
-    background: var(--prot-color-inline-code-bg);
-    color: var(--prot-color-inline-code-fg);
-}
-
-p,
-.post-header-meta,
-ul,
-ol,
-li,
-dd,
-dt {
-    max-width: 46rem;
-}
-
-@media screen and (min-width: 44.375em) {
-    blockquote p, blockquote .post-header-meta {
-        max-width: calc(46rem - 2.16rem);
-    }
-}
-
-@media screen and (min-width: 75em) {
-    blockquote p, blockquote .post-header-meta {
-        max-width: calc(46rem - 3.6rem);
-    }
-}
-
-.post-body-poem pre,
-.post-body-poem code,
-.post-body-poem .highlight {
-    background-color: unset;
-    font-size: unset;
-    font-family: unset;
-    margin: unset;
-    padding: unset;
-    border: unset;
-}
-
-.highlight {
-    background: var(--prot-color-code-block-bg);
-    color: var(--prot-color-code-block-fg);
-}
-.highlight .bp,
-.highlight .c,
-.highlight .cm,
-.highlight .cp,
-.highlight .c1,
-.highlight .cs {
-    color: var(--prot-color-base-dim-fg);
-    font-style: italic;
-}
-.highlight .err,
-.highlight .gr,
-.highlight .gt {
-    color: var(--prot-color-red-fg);
-    font-weight: 700;
-}
-.highlight .k,
-.highlight .nb {
-    color: var(--prot-color-code-keyword-fg);
-    font-weight: 700;
-}
-
-.highlight .ge {
-    font-style: italic;
-}
-
-.highlight .gh {
-}
-
-.highlight .go,
-.highlight .gp,
-.highlight .gs,
-.highlight .gu,
-.highlight .kc,
-.highlight .kd,
-.highlight .kp,
-.highlight .kr,
-.highlight .o,
-.highlight .ow {
-    font-weight: 700;
-}
-
-.highlight .ne,
-.highlight .nf,
-.highlight .ss {
-    color: var(--prot-color-code-keyword-fg);
-}
-
-.highlight .mf,
-.highlight .mh,
-.highlight .mi,
-.highlight .mo,
-.highlight .il {
-}
-
-.highlight .s,
-.highlight .sb,
-.highlight .sc,
-.highlight .sd,
-.highlight .s1,
-.highlight .s2,
-.highlight .se,
-.highlight .sh,
-.highlight .si,
-.highlight .sx {
-    color: var(--prot-color-code-string-fg);
-}
-
-.highlight .sr {
-
-}
-.highlight .vc,
-.highlight .vg,
-.highlight .vi {
-}
-
-.nextprev {
-    display: block;
-    margin: 2.16rem auto 0;
-    padding: 2.16rem 0;
-    border-top: 1px dashed var(--prot-color-base-dim-fg);
-    overflow: hidden;
-}
-.nextprev div {
-    display: block;
-    padding: 1.44rem 0;
-}
-.nextprev div:last-child {
-    padding: 1.44rem 0;
-}
-.nextprev div + div {
-    padding-top: 1.44rem;
-}
-.nextprev span {
-    color: var(--prot-color-base-dim-fg);
-    margin-right: 0.5rem;
-}
-
-.banner,
-.critical,
-.warn,
-.note,
-.info {
-    font-family: var(--font-family);
-    padding: 1rem;
-    margin: 1.44rem 0;
-}
-
-.info {
-    border: 1px solid var(--prot-color-blue-fg);
-    border-left: 10px solid var(--prot-color-blue-fg);
-}
-
-.note {
-    border: 1px solid var(--prot-color-cyan-fg);
-    border-left: 10px solid var(--prot-color-cyan-fg);
-}
-
-.warn {
-    border: 1px solid var(--prot-color-yellow-fg);
-    border-left: 10px solid var(--prot-color-yellow-fg);
-}
-
-.critical {
-    border: 1px solid var(--prot-color-red-fg);
-    border-left: 10px solid var(--prot-color-red-fg);
-}
-
-.banner {
-    background: var(--prot-color-cyan-bg);
-    color: var(--prot-color-base-fg);
-    font-size: 1.2rem;
-    border: 1px solid var(--prot-color-blue-fg);
-    border-left: 10px solid var(--prot-color-blue-fg);
-}
-
-.guestbox {
-    background: var(--prot-color-base-dim-bg);
-    margin: 1.44rem 0;
-    padding: 1rem;
-}
-
-.medialayer {
-    width: 100%;
-    padding: 0 0 1.44rem 0;
-    margin: 0 0 1.44rem 0;
-}
-
-.mediaframe {
-    display: block;
-    max-width: 38rem;
-    margin: 0 auto;
-    background: var(--prot-color-base-dim-bg);
-}
-@media screen and (min-width: 44.375em) {
-    .mediaframe {
-        max-width: 42rem;
-    }
-}
-@media screen and (min-width: 75em) {
-    .mediaframe {
-        max-width: 46rem;
-    }
-}
-@media screen and (min-width: 90em) {
-    .mediaframe {
-        max-width: 62rem;
-    }
-}
-.mediawrapper {
-    height: 0;
-    padding-bottom: 56.25%;
-    padding-top: 25px;
-    position: relative;
-}
-.mediawrapper iframe {
-    height: 100%;
-    left: 0;
-    position: absolute;
-    top: 0;
-    width: 100%;
-    border: 0;
-}
-
-.footnote::before,
-.footref::before {
-    content: '[';
-    display: inline;
-}
-
-.footnote::after,
-.footref::after {
-    content: ']';
-    display: inline;
-}
-
-h2.footnotes {
-    font-size: 1rem;
-    margin: 1rem 0;
-    padding: 1rem 0;
-}
-
-.footnotes {
-    font-size: 0.889rem;
-    margin: 3.6rem 0 0;
-    padding: 1.44rem 0 0;
-    border-top: 1px dotted var(--prot-color-base-dim-fg);
-}
-.footnotes p,
-.footnotes .post-header-meta {
-    margin-bottom: 0.5rem;
-}
-
-.footnum {
-    font-size: 100%;
-}
-.footnum::before {
-    content: '[^';
-    display: inline;
-}
-.footnum::after {
-    content: ']';
-    display: inline;
-}
-
-.footer {
-    display: block;
-    max-width: 38rem;
-    margin: 0 auto;
-    font-size: 0.889rem;
-    color: var(--prot-color-base-dim-fg);
-    padding: 1rem;
-}
-@media screen and (min-width: 44.375em) {
-    .footer {
-        max-width: 42rem;
-    }
-}
-@media screen and (min-width: 75em) {
-    .footer {
-        max-width: 46rem;
-    }
-}
-@media screen and (min-width: 90em) {
-    .footer {
-        max-width: 62rem;
-    }
-}
-@media screen and (min-width: 75em) {
-    .footer {
-        max-width: 46rem;
-        position: relative;
-        margin-left: calc(calc(100% / 5) + 3.6rem);
-    }
-}
-.footer-block {
-    padding: 0 0 0.5rem;
-}
-.footer-block + .footer-block {
-    padding: 0.5rem 0;
-    border-top: 1px dotted var(--prot-color-base-dim-fg);
-}
-
-.index-blog-post-description {
-    color: var(--prot-color-base-dim-fg);
-    margin: 0.25rem 0 0;
-    font-size: 0.95rem;
-    line-height: 1.5;
-}
-@media screen and (min-width: 44.375em) {
-    .index-blog-post-description {
-        padding-left: 11em;
-    }
-}
-
-.post-status {
-    display: inline-block;
-    margin-left: 0.5rem;
-    padding: 0.05em 0.45em;
-    font-family: var(--font-family);
-    font-size: 0.72rem;
-    font-weight: 700;
-    line-height: 1.4;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    vertical-align: middle;
-    border: 1px solid currentColor;
-    border-radius: 2px;
-    background: var(--prot-color-yellow-bg);
-    color: var(--prot-color-yellow-fg);
-}
-.post-status-in-progress {
-    background: var(--prot-color-yellow-bg);
-    color: var(--prot-color-yellow-fg);
-}
-.post-status-draft {
-    background: var(--prot-color-red-bg);
-    color: var(--prot-color-red-fg);
+    top: 12px;
+    left: 12px;
+    z-index: 100;
+    padding: 6px 12px;
+    background: var(--fg);
+    color: var(--bg);
+    font: 600 14px/24px var(--font-sans);
 }
 
 /* ------------------------------------------------------------------
-   Additions for the Astro site (not part of the prot stylesheet).
+   Navigation: the fixed sidebar (wide) and the top bar (narrow)
    ------------------------------------------------------------------ */
 
-/* The Vue playgrounds and comments are styled with the old paper
-   variables; map them onto the prot palette. */
-:root {
-    --paper:           var(--prot-color-base-bg);
-    --paper-raised:    var(--prot-color-base-bg);
-    --ink:             var(--prot-color-base-fg);
-    --muted:           var(--prot-color-base-dim-fg);
-    --rule:            color-mix(in srgb, var(--prot-color-base-fg) 20%, var(--prot-color-base-bg));
-    --rule-dark:       var(--prot-color-base-dim-fg);
-    --accent:          var(--prot-color-base-link-fg);
-    --code-bg:         var(--prot-color-code-block-bg);
-    --code-rule:       var(--prot-color-base-dim-bg);
-    --color-note:      var(--prot-color-blue-fg);
-    --color-tip:       var(--prot-color-green-fg);
-    --color-warning:   var(--prot-color-yellow-fg);
-    --color-caution:   var(--prot-color-red-fg);
-    --color-important: var(--prot-color-magenta-fg);
+nav.wide,
+nav.narrow {
+    background: var(--nav-bg);
+    color: var(--nav-dim);
+    font: 300 15px/24px var(--font-sans);
 }
-
-/* Always reserve the scrollbar's space, so the viewport (and the
-   sidebar's 1/5 share of it) has the same width on short and long
-   pages. */
-html {
-    scrollbar-gutter: stable;
+nav a,
+nav button {
+    color: var(--nav-fg);
+    border-bottom: none;
 }
-
-.post *,
-.post *::before,
-.post *::after {
-    box-sizing: border-box;
+nav a:hover,
+nav button:hover,
+nav a[aria-current="page"] {
+    color: var(--nav-hover);
+    border-bottom: none;
 }
-
-/* Theme toggle, styled like the other infobar links. */
-.theme-toggle {
+nav button {
     padding: 0;
     border: 0;
     background: none;
-    color: var(--prot-color-infobar-link-fg);
     font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
     cursor: pointer;
-}
-.theme-toggle:hover,
-.theme-toggle:focus {
-    background: var(--prot-color-base-link-hover-bg);
-    color: var(--prot-color-base-link-hover-fg);
-    outline: none;
+    transition: color 0.2s ease;
 }
 
-.infobar a[aria-current="page"] {
-    text-decoration: underline;
+nav .logotype {
+    display: block;
+    color: var(--nav-hover);
+    font: 600 34px/36px var(--font-serif);
+    text-align: center;
+}
+nav .logotype small {
+    display: block;
+    margin-top: 10px;
+    color: var(--nav-dim);
+    font: 400 12px/18px var(--font-sans);
+    letter-spacing: 1px;
+    text-transform: uppercase;
 }
 
-/* Shiki code blocks: prot's block background, light token colours by
-   default, the `--shiki-dark` colours in dark mode. */
+nav h3 {
+    font: 400 18px/24px var(--font-sans);
+    color: var(--nav-fg);
+}
+nav h3 small,
+nav li small {
+    float: right;
+    margin-left: 12px;
+    color: var(--nav-dim);
+}
+nav h3 small {
+    font-size: 16px;
+}
+nav li small {
+    font-size: 14px;
+}
+
+nav ul {
+    list-style-type: none;
+    margin: 6px 0 3px;
+    padding: 6px 0 4px;
+    border-top: solid 1px var(--nav-rule);
+    border-bottom: solid 1px var(--nav-rule);
+}
+nav ul.site {
+    margin-top: 24px;
+}
+
+nav .prev-next {
+    display: flow-root;
+    padding-top: 7px;
+    font: 400 12px/18px var(--font-sans);
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+nav .prev-next .left { float: left; }
+nav .prev-next .right { float: right; }
+
+nav.wide {
+    display: none;
+}
+nav.wide .logotype {
+    padding: 55px 48px 23px;
+}
+nav.wide .contents {
+    margin: 24px 48px;
+}
+
+nav.narrow {
+    position: relative;
+    padding: 9px 0 6px;
+    text-align: center;
+}
+nav.narrow .logotype {
+    display: inline-block;
+    font-size: 22px;
+    line-height: 30px;
+}
+nav.narrow .prev,
+nav.narrow .next {
+    position: absolute;
+    top: 8px;
+    padding: 0 48px;
+    font-size: 28px;
+    line-height: 30px;
+}
+nav.narrow .prev { left: 0; }
+nav.narrow .next { right: 0; }
+nav.narrow ul.site {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 24px;
+    margin: 2px 0 0;
+    padding: 0;
+    border: 0;
+    font: 400 12px/24px var(--font-sans);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* ------------------------------------------------------------------
+   Page and article
+   ------------------------------------------------------------------ */
+
+.page {
+    max-width: calc(576px + 2 * 48px);
+    margin: 0 auto;
+    padding: 0 48px;
+}
+
+article {
+    position: relative;
+}
+
+article h1 {
+    position: relative;
+    z-index: 2;
+    padding: 110px 0 18px;
+    font: 400 44px/48px var(--font-serif);
+}
+
+article .number {
+    position: absolute;
+    top: 73px;
+    right: 0;
+    z-index: 1;
+    color: var(--number);
+    font: 300 72px var(--font-sans);
+}
+
+.post-meta {
+    margin: 0 0 24px;
+    color: var(--accent-soft);
+    font: 400 15px/24px var(--font-sans);
+}
+.post-meta > * + *::before {
+    content: "·";
+    margin: 0 8px;
+}
+.post-meta .post-status::before {
+    content: none;
+}
+
+article p,
+article ol,
+article ul,
+article dl {
+    margin: 24px 0;
+}
+article ol,
+article ul {
+    padding: 0 0 0 24px;
+}
+article li > ul,
+article li > ol,
+article li > p {
+    margin: 0;
+}
+
+/* Headings.  In posts they follow the book's chapters: a semibold h2 and
+   an italic h3, each numbered "chapter . section" on the right.  Other
+   pages use the contents page's small-caps headings. */
+article h2 {
+    margin: 48px 0 6px;
+    font: 600 18px/24px var(--font-sans);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+article h2 + p,
+article h2 + ul,
+article h2 + dl {
+    margin-top: 12px;
+}
+article h3 {
+    margin: 48px 0 0;
+    font: italic 24px/30px var(--font-serif);
+}
+article h4,
+article h5,
+article h6 {
+    margin: 36px 0 0;
+    color: var(--fg-dim);
+    font: 600 16px/24px var(--font-sans);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+article.chapter .post-body {
+    counter-reset: section subsection figure listing table demo;
+}
+article.chapter .post-body > h2 {
+    counter-increment: section;
+    counter-reset: subsection;
+    margin: 69px 0 0;
+    padding-bottom: 3px;
+    font: 600 30px/34px var(--font-serif);
+    letter-spacing: normal;
+    text-transform: none;
+}
+article.chapter .post-body > h2 + p {
+    margin-top: 24px;
+}
+article.chapter .post-body > h3 {
+    counter-increment: subsection;
+    margin-top: 71px;
+    padding-bottom: 1px;
+}
+article.chapter .post-body > h2::before,
+article.chapter .post-body > h3::before {
+    float: right;
+    margin-left: 12px;
+    font: 700 22px/34px var(--font-serif);
+    font-style: normal;
+}
+article.chapter .post-body > h2::before {
+    content: var(--chapter) "\200A.\200A" counter(section);
+}
+article.chapter .post-body > h3::before {
+    content: var(--chapter) "\200A.\200A" counter(section) "\200A.\200A" counter(subsection);
+    font: 600 16px/30px var(--font-serif);
+}
+
+/* Headings link to themselves (src/plugins/rehype-heading-links.mjs);
+   hovering shows a § in the left margin. */
+.heading-link,
+.heading-link:hover {
+    color: inherit;
+    border-bottom: none;
+}
+.heading-link::before {
+    content: "\00A7";
+    position: absolute;
+    left: -48px;
+    width: 48px;
+    color: transparent;
+    font-style: normal;
+    text-align: center;
+    transition: color 0.2s ease;
+}
+.heading-link:hover::before,
+.heading-link:focus-visible::before {
+    color: var(--rule);
+}
+
+strong,
+b {
+    font-weight: 700;
+}
+
+/* ------------------------------------------------------------------
+   Code
+   ------------------------------------------------------------------ */
+
+code,
+kbd,
+samp {
+    padding: 2px;
+    color: var(--fg-muted);
+    font-family: var(--font-mono);
+    font-size: 0.9375em;
+}
+strong code {
+    color: inherit;
+    font-weight: bold;
+}
+a code {
+    color: var(--link);
+}
+
+pre,
 pre.astro-code {
-    background: var(--prot-color-code-block-bg) !important;
+    margin: 12px -12px;
+    padding: 12px;
+    border-radius: 3px;
+    background: var(--code-bg) !important;
+    color: var(--code-fg);
+    font: normal 13px/20px var(--font-mono);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+pre code {
+    padding: 0;
+    color: inherit;
+    font: inherit;
 }
 
-@media (prefers-color-scheme: dark) {
+/* Shiki: light token colours inline, the `--shiki-dark` colours in dark
+   mode. */
+@media screen and (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) .astro-code,
     :root:not([data-theme="light"]) .astro-code span[style] {
         color: var(--shiki-dark) !important;
     }
 }
-:root[data-theme="dark"] .astro-code,
-:root[data-theme="dark"] .astro-code span[style] {
-    color: var(--shiki-dark) !important;
-}
-
-/* Line-art figures (dark strokes on transparent) need a light card in
-   dark mode. */
-@media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) figure.figure img {
-        padding: 0.85rem;
-        background: #f4f1e9;
+@media screen {
+    :root[data-theme="dark"] .astro-code,
+    :root[data-theme="dark"] .astro-code span[style] {
+        color: var(--shiki-dark) !important;
     }
 }
-:root[data-theme="dark"] figure.figure img {
-    padding: 0.85rem;
-    background: #f4f1e9;
+
+/* ------------------------------------------------------------------
+   Quotes, boxes, tables
+   ------------------------------------------------------------------ */
+
+blockquote {
+    position: relative;
+    margin: 29px 0 31px;
+}
+blockquote::before,
+blockquote::after {
+    position: absolute;
+    top: -20px;
+    color: var(--rule);
+    font: italic 72px var(--font-serif);
+}
+blockquote::before {
+    content: "\201C";
+    left: -7px;
+}
+blockquote::after {
+    content: "\201D";
+    right: 8px;
+}
+article blockquote p {
+    margin: 0 48px;
+    color: var(--quote);
+    font: italic 24px/36px var(--font-serif);
+}
+article blockquote p + p {
+    margin-top: 12px;
+}
+blockquote p em {
+    font-style: normal;
+}
+/* A closing "— Author" line. */
+article blockquote p:has(> cite) {
+    color: var(--accent-soft);
+    font-size: 18px;
+    font-style: normal;
+    text-align: right;
+}
+blockquote cite {
+    font-style: normal;
+}
+/* The dash comes with the <cite>, pale like the book's. */
+blockquote cite::before {
+    content: "\2014\00A0";
+    color: var(--rule);
+}
+blockquote cite em {
+    font-style: italic;
 }
 
-/* Numbered figures, listings and tables (see src/plugins). */
+/* GitHub alerts as the book's boxes. */
+.markdown-alert {
+    margin: 24px -12px;
+    padding: 12px;
+    border-radius: 3px;
+    background: var(--alert-bg);
+    color: var(--fg-dim);
+    font: normal 16px/24px var(--font-sans);
+}
+.markdown-alert > * {
+    margin: 0;
+}
+.markdown-alert > * + * {
+    margin-top: 12px;
+}
+.markdown-alert-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--alert-fg);
+    font: 600 16px/24px var(--font-sans);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+.markdown-alert code {
+    border-radius: 2px;
+    background: var(--alert-code);
+}
+.markdown-alert pre,
+.markdown-alert pre.astro-code {
+    margin: 12px 0 0;
+    background: var(--alert-code) !important;
+}
+.markdown-alert pre code {
+    background: none;
+}
+.markdown-alert-note      { --alert-bg: var(--note-bg);      --alert-code: var(--note-code);      --alert-fg: var(--note-fg); }
+.markdown-alert-tip       { --alert-bg: var(--tip-bg);       --alert-code: var(--tip-code);       --alert-fg: var(--tip-fg); }
+.markdown-alert-important { --alert-bg: var(--important-bg); --alert-code: var(--important-code); --alert-fg: var(--important-fg); }
+.markdown-alert-warning   { --alert-bg: var(--warn-bg);      --alert-code: var(--warn-code);      --alert-fg: var(--warn-fg); }
+.markdown-alert-caution   { --alert-bg: var(--caution-bg);   --alert-code: var(--caution-code);   --alert-fg: var(--caution-fg); }
+
+table {
+    width: 100%;
+    margin: 24px 0;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+}
+thead {
+    font: 700 15px var(--font-serif);
+}
+th {
+    padding: 3px 0 0;
+    border-bottom: solid 1px var(--accent-soft);
+    text-align: left;
+}
+td {
+    padding: 3px 0 0;
+    border-bottom: solid 1px var(--rule);
+    line-height: 22px;
+    vertical-align: top;
+}
+th + th,
+td + td {
+    padding-left: 12px;
+}
+
+/* ------------------------------------------------------------------
+   Figures, listings, tables and demos, numbered (see src/plugins)
+   ------------------------------------------------------------------ */
+
 .post-body {
     counter-reset: figure listing table demo;
 }
-figure.figure,
-figure.listing,
-figure.table {
-    margin: 1.44rem 0;
+article figure {
+    margin: 24px 0;
+}
+figure img,
+p > img {
+    display: block;
+    max-width: 100%;
+}
+figure.figure img {
+    margin: 0 auto 8px;
 }
 figure.figure { counter-increment: figure; }
 figure.listing { counter-increment: listing; }
-figure.table { counter-increment: table; }
-figure.figure img {
-    margin-bottom: 0.5rem;
-}
+figure.table { counter-increment: table; overflow-x: auto; }
+figure.demo { counter-increment: demo; }
+
 figure.listing pre,
+figure.listing pre.astro-code {
+    margin: 0 -12px;
+}
 figure.table table {
     margin: 0;
 }
-figure.listing figcaption {
-    margin-top: 0.5rem;
+
+figcaption {
+    margin-top: 8px;
+    color: var(--fg-muted);
+    font: normal 14px/20px var(--font-serif);
 }
 figure.table figcaption {
-    margin-bottom: 0.5rem;
+    margin: 0 0 8px;
 }
-figure figcaption {
-    color: var(--prot-color-base-dim-fg);
-    font-size: 0.889rem;
+figure.listing figcaption,
+figure.demo figcaption {
+    margin-top: 12px;
+}
+figcaption::before {
+    color: var(--fg);
+    font-weight: 600;
 }
 figure.figure figcaption::before { content: "Figure " counter(figure) ". "; }
 figure.listing figcaption::before { content: "Listing " counter(listing) ". "; }
 figure.table figcaption::before { content: "Table " counter(table) ". "; }
-figure figcaption::before {
-    font-weight: 700;
+figure.demo figcaption::before { content: "Demo " counter(demo) ". "; }
+
+/* Line-art figures (dark strokes on transparent) need a light card in
+   dark mode. */
+@media screen and (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) figure.figure img {
+        padding: 12px;
+        border-radius: 3px;
+        background: #f4f1e9;
+    }
+}
+@media screen {
+    :root[data-theme="dark"] figure.figure img {
+        padding: 12px;
+        border-radius: 3px;
+        background: #f4f1e9;
+    }
 }
 
-/* GitHub-style alerts, drawn as prot's note boxes. */
-.markdown-alert {
-    font-family: var(--font-family);
-    padding: 1rem;
-    margin: 1.44rem 0;
-    border: 1px solid var(--alert-color);
-    border-left: 10px solid var(--alert-color);
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background: rgba(0, 0, 0, 0.92);
+    cursor: zoom-out;
 }
-.markdown-alert > :last-child {
-    margin-bottom: 0;
-}
-.markdown-alert-title {
-    font-weight: 700;
-    margin-bottom: 0.5rem;
-}
-.markdown-alert-note      { --alert-color: var(--prot-color-blue-fg); }
-.markdown-alert-tip       { --alert-color: var(--prot-color-green-fg); }
-.markdown-alert-important { --alert-color: var(--prot-color-magenta-fg); }
-.markdown-alert-warning   { --alert-color: var(--prot-color-yellow-fg); }
-.markdown-alert-caution   { --alert-color: var(--prot-color-red-fg); }
-
-/* remark-rehype footnotes, in prot's [n] style. */
-.footnotes h2 {
-    font-size: 1rem;
-    color: inherit;
-    margin: 0 0 1rem;
-}
-a[data-footnote-ref] {
-    text-decoration: none;
-}
-a[data-footnote-ref]::before { content: '['; }
-a[data-footnote-ref]::after { content: ']'; }
-.data-footnote-backref {
-    text-decoration: none;
-}
-
-/* Bibliography from rehype-citation (Vancouver / numeric CSL), as a
-   hanging-indent list. */
-.csl-entry {
+.lightbox.open {
     display: flex;
-    gap: 0.5rem;
-    margin-bottom: 0.5rem;
 }
-.csl-left-margin {
-    flex: 0 0 auto;
-    min-width: 1.75rem;
-    text-align: right;
-}
-.csl-right-inline {
-    flex: 1 1 auto;
-    overflow-wrap: anywhere;
+.lightbox img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
 }
 
 /* Interactive demos in MDX posts (src/components/Demo.astro): a tinted
-   band like a code block, numbered "Demo N." in the caption.  The
-   controls below are shared by the Vue components in src/components/vue. */
-figure.demo {
-    counter-increment: demo;
-    margin: 1.44rem 0;
-}
-figure.demo figcaption {
-    margin-top: 0.5rem;
-}
-figure.demo figcaption::before {
-    content: "Demo " counter(demo) ". ";
-}
+   band like a code block.  The controls are shared by the Vue
+   components in src/components/vue. */
 .demo-body {
-    padding: 1rem 1.44rem;
-    background: var(--prot-color-code-block-bg);
-    border-top: 1px solid var(--prot-color-base-dim-fg);
-    border-bottom: 1px solid var(--prot-color-base-dim-fg);
-    font-size: 0.889rem;
+    margin: 0 -12px;
+    padding: 12px;
+    border-radius: 3px;
+    background: var(--code-bg);
+    font: normal 15px/22px var(--font-sans);
 }
 .demo-body button {
-    padding: 0.25rem 0.75rem;
-    border: 1px solid var(--prot-color-base-link-fg);
-    color: var(--prot-color-base-link-fg);
-    background: transparent;
-    font: inherit;
+    padding: 4px 10px;
+    border: 0;
+    border-radius: 3px;
+    background: var(--note-bg);
+    color: var(--link);
+    font: 600 12px/18px var(--font-sans);
+    letter-spacing: 1px;
+    text-transform: uppercase;
     cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 .demo-body button.primary {
-    color: var(--prot-color-base-bg);
-    background: var(--prot-color-base-link-fg);
+    background: var(--link);
+    color: var(--bg);
 }
-.demo-body button:hover,
-.demo-body button:focus-visible {
-    border-color: var(--prot-color-base-link-hover-bg);
-    color: var(--prot-color-base-link-hover-fg);
-    background: var(--prot-color-base-link-hover-bg);
-    outline: none;
+.demo-body button:hover {
+    background: var(--rule);
+    color: var(--link-strong);
 }
 .demo-body button:disabled {
     cursor: wait;
@@ -1485,21 +848,360 @@ figure.demo figcaption::before {
 }
 .demo-body input[type="range"],
 .demo-body input[type="checkbox"] {
-    accent-color: var(--prot-color-base-link-fg);
+    accent-color: var(--link);
 }
 .demo-hint {
     margin: 0;
-    color: var(--prot-color-base-dim-fg);
+    color: var(--fg-muted);
+}
+
+/* D2 diagrams rendered by src/plugins/remark-d2.mjs. */
+.d2-diagram {
+    margin: 24px 0;
+    overflow-x: auto;
+}
+.d2-diagram > svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 8px;
+}
+
+/* Charts (src/components/Chart.astro).  The 960px drawing scales with
+   the column, so text and lines keep their proportions. */
+figure.chart svg {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    overflow: visible;
+    color: var(--fg-muted);
+    font-family: var(--font-sans);
+    font-size: 12px;
+}
+.chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 20px;
+    margin: 0 0 8px;
+    padding: 0;
+    list-style: none;
+    font: 400 14px/24px var(--font-sans);
+}
+article .chart-legend {
+    margin: 0 0 8px;
+    padding: 0;
+}
+.chart-legend li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.chart-swatch {
+    width: 14px;
+    height: 4px;
+    border-radius: 2px;
+}
+.chart-table {
+    margin-top: 8px;
+    font: 400 14px/20px var(--font-sans);
+}
+.chart-table summary {
+    color: var(--link);
+    cursor: pointer;
+}
+.chart-table table {
+    margin: 8px 0 0;
+}
+
+/* ------------------------------------------------------------------
+   Footnotes and bibliography
+   ------------------------------------------------------------------ */
+
+.footnotes {
+    margin-top: 48px;
+    padding-top: 12px;
+    border-top: solid 1px var(--rule);
+    font: normal 14px/20px var(--font-serif);
+}
+article .footnotes h2 {
+    margin: 0 0 6px;
+    color: var(--accent-soft);
+    font-size: 13px;
+}
+article .footnotes ol {
+    margin: 0;
+    padding-left: 20px;
+}
+article .footnotes li + li {
+    margin-top: 8px;
+}
+article .footnotes p {
+    margin: 0;
+}
+a[data-footnote-ref] {
+    font-family: var(--font-sans);
+    font-weight: 600;
+}
+.data-footnote-backref {
+    border-bottom: none;
+}
+
+/* rehype-citation (Vancouver / numeric CSL), as a hanging-indent list. */
+.csl-bib-body {
+    margin: 24px 0;
+    font: normal 14px/20px var(--font-serif);
+}
+.csl-entry {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+.csl-left-margin {
+    flex: 0 0 auto;
+    min-width: 28px;
+    color: var(--accent-soft);
+    text-align: right;
+}
+.csl-right-inline {
+    flex: 1 1 auto;
+    overflow-wrap: anywhere;
+}
+
+/* ------------------------------------------------------------------
+   Post list (home, blog), like the book's table of contents
+   ------------------------------------------------------------------ */
+
+article ul.post-list {
+    margin: 12px 0 24px;
+    padding: 0;
+    list-style: none;
+}
+.post-list li {
+    position: relative;
+    padding-left: 36px;
+}
+.post-list li + li {
+    margin-top: 18px;
+}
+.post-list .num {
+    position: absolute;
+    left: 0;
+    color: var(--accent-soft);
+    font: 400 16px/24px var(--font-sans);
+    letter-spacing: 1px;
+}
+.post-list a {
+    font: 600 17px/24px var(--font-sans);
+}
+.post-list time {
+    float: right;
+    margin-left: 12px;
+    color: var(--accent-soft);
+    font: 400 14px/24px var(--font-sans);
+}
+article .post-list p {
+    margin: 0;
+    color: var(--fg-dim);
+}
+
+.post-status {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 0 6px;
+    border-radius: 3px;
+    background: var(--warn-bg);
+    color: var(--warn-accent);
+    font: 600 11px/18px var(--font-sans);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    vertical-align: 2px;
+}
+.post-status-draft {
+    background: var(--caution-bg);
+    color: var(--caution-fg);
+}
+
+/* ------------------------------------------------------------------
+   Footer
+   ------------------------------------------------------------------ */
+
+article footer {
+    position: relative;
+    margin: 48px 0;
+    padding-top: 48px;
+    border-top: solid 1px var(--rule);
+    color: var(--accent-soft);
+    font: 400 15px/24px var(--font-sans);
+    text-align: center;
+}
+article footer a,
+article footer a:hover {
+    border: none;
+}
+article footer .next {
+    position: absolute;
+    top: -13px;
+    right: 0;
+    max-width: 100%;
+    padding-left: 4px;
+    background: var(--bg);
+    font: 400 17px/24px var(--font-sans);
+    letter-spacing: 1px;
+    text-align: right;
+    text-transform: uppercase;
+}
+article footer .next:hover {
+    color: var(--link-strong);
+}
+
+/* ------------------------------------------------------------------
+   Breakpoints (the book's: 1344, 630 and 580px)
+   ------------------------------------------------------------------ */
+
+@media screen and (min-width: 1344px) {
+    nav.wide {
+        display: block;
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 336px;
+        overflow-y: auto;
+    }
+    nav.narrow {
+        display: none;
+    }
+    .page {
+        width: 912px;
+        max-width: none;
+        margin: 0 auto 0 384px;
+        padding: 0;
+    }
+    article {
+        width: 576px;
+    }
+    article h1 {
+        padding: 109px 0 19px;
+        font-size: 48px;
+    }
+    article .number {
+        top: 50px;
+        right: auto;
+        left: 624px;
+        font-size: 96px;
+    }
+    /* Opt-in wide figures (images, D2 diagrams, charts) take the empty
+       right margin too, like the book's `img.wide`. */
+    article .wide {
+        width: 912px;
+        max-width: none;
+    }
+}
+
+@media screen and (max-width: 630px) {
+    .page {
+        padding: 0 24px;
+    }
+    nav.narrow .prev,
+    nav.narrow .next {
+        padding: 0 24px;
+    }
+    .heading-link::before {
+        left: -24px;
+        width: 24px;
+    }
+    article footer {
+        padding-top: 24px;
+    }
+    article footer .next {
+        position: static;
+        display: block;
+        margin: 0 0 24px;
+        padding: 0;
+        font-size: 15px;
+    }
+}
+
+@media screen and (max-width: 580px) {
+    body {
+        font-size: 15px;
+        line-height: 22px;
+    }
+    article h1 {
+        padding: 100px 0 14px;
+        font-size: 36px;
+        line-height: 40px;
+    }
+    article .number {
+        top: 61px;
+    }
+    article p,
+    article ol,
+    article ul,
+    article dl {
+        margin: 22px 0;
+    }
+    article ol,
+    article ul {
+        padding-left: 22px;
+    }
+    article.chapter .post-body > h2 {
+        margin-top: 64px;
+        padding-bottom: 2px;
+        font-size: 22px;
+        line-height: 26px;
+    }
+    article.chapter .post-body > h3 {
+        margin-top: 64px;
+        font-size: 20px;
+        line-height: 26px;
+    }
+    article.chapter .post-body > h2::before {
+        font-size: 18px;
+        line-height: 26px;
+    }
+    article.chapter .post-body > h3::before {
+        line-height: 26px;
+    }
+    blockquote {
+        margin: 27px 0 28px;
+    }
+    blockquote::before,
+    blockquote::after {
+        top: -17px;
+        font-size: 52px;
+    }
+    article blockquote p {
+        margin: 0 22px;
+        font-size: 20px;
+        line-height: 33px;
+    }
+    .post-list time {
+        float: none;
+        display: block;
+        margin: 0;
+    }
 }
 
 @media print {
-    .infobar,
-    .skip-link {
+    nav,
+    .skip-link,
+    .correspondence,
+    article .number {
         display: none;
     }
-    .container,
-    .footer {
-        margin-left: auto;
+    .page {
+        width: auto;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+    }
+    article {
+        width: auto;
+    }
+    article h1 {
+        padding-top: 0;
     }
     pre,
     table,
@@ -1511,92 +1213,4 @@ figure.demo figcaption::before {
     h1, h2, h3, h4, h5, h6 {
         break-after: avoid;
     }
-}
-
-/* D2 diagrams rendered by src/plugins/remark-d2.mjs. */
-.d2-diagram {
-    margin: 1.44rem 0;
-    overflow-x: auto;
-}
-.d2-diagram > svg {
-    display: block;
-    max-width: 100%;
-    height: auto;
-    margin-bottom: 0.5rem;
-}
-
-/* Charts (src/components/Chart.astro).  Categorical series colours in
-   fixed order, validated for colour-vision deficiency and contrast with
-   the dataviz palette checker: light against #ffffff, dark against
-   #000000.  Light slot 4 (gold) is below 3:1, hence the table view. */
-:root {
-    --chart-1: #1481b8;
-    --chart-2: #dd713c;
-    --chart-3: #9966cc;
-    --chart-4: #c38e22;
-    --chart-5: #00a4b3;
-    --chart-6: #5a7a2e;
-}
-@media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-        --chart-1: #4f8fe0;
-        --chart-2: #e0703a;
-        --chart-3: #9a7be8;
-        --chart-4: #c08a1e;
-        --chart-5: #1ea3b0;
-        --chart-6: #7a9e2a;
-    }
-}
-:root[data-theme="dark"] {
-    --chart-1: #4f8fe0;
-    --chart-2: #e0703a;
-    --chart-3: #9a7be8;
-    --chart-4: #c08a1e;
-    --chart-5: #1ea3b0;
-    --chart-6: #7a9e2a;
-}
-
-/* Fill the text column; the 960px drawing scales with it, so text and
-   lines keep their proportions. */
-figure.chart svg {
-    display: block;
-    width: 100%;
-    max-width: 100%;
-    height: auto;
-    overflow: visible;
-    color: var(--prot-color-base-dim-fg);
-    font-family: var(--font-family);
-    font-size: 12px;
-}
-.chart-legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 1.25rem;
-    margin: 0 0 0.5rem;
-    padding: 0;
-    list-style: none;
-    font-size: 0.889rem;
-}
-.chart-legend li {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    margin: 0;
-}
-.chart-swatch {
-    width: 0.9rem;
-    height: 0.25rem;
-    border-radius: 2px;
-}
-.chart-table {
-    margin-top: 0.5rem;
-    font-size: 0.889rem;
-}
-.chart-table summary {
-    color: var(--prot-color-base-link-fg);
-    cursor: pointer;
-}
-.chart-table table {
-    margin: 0.5rem 0 0;
-    font-variant-numeric: tabular-nums;
 }

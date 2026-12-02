@@ -10,7 +10,9 @@
  *
  * becomes <figure class="figure d2-diagram"> with the SVG and a
  * <figcaption>, numbered "Figure N." like captioned images. Without a
- * caption it is a plain <div class="d2-diagram">.
+ * caption it is a plain <div class="d2-diagram">. A `wide` flag in the
+ * fence meta (```d2 wide caption="…") adds the `wide` class, which spans
+ * the text column and its right margin.
  *
  * Diagrams are laid out with ELK, set in Iosevka (subset TTFs in
  * ./d2-fonts), and coloured from the site palettes: craftinginterpreters.com in light
@@ -133,9 +135,12 @@ export default function remarkD2() {
                 throw new Error(`D2 diagram in ${file.path}:${line} failed: ${error.message ?? error}`);
             }
             const caption = node.meta?.match(/(?:caption|title)="([^"]*)"/)?.[1];
+            // Drop quoted values first, so a caption containing "wide" is no flag.
+            const wide = /(?:^|\s)wide(?:\s|$)/.test(node.meta?.replace(/"[^"]*"/g, "") ?? "");
+            const classes = wide ? "d2-diagram wide" : "d2-diagram";
             const html = caption
-                ? `<figure class="figure d2-diagram">${svg}<figcaption>${escapeHtml(caption)}</figcaption></figure>`
-                : `<div class="d2-diagram">${svg}</div>`;
+                ? `<figure class="figure ${classes}">${svg}<figcaption>${escapeHtml(caption)}</figcaption></figure>`
+                : `<div class="${classes}">${svg}</div>`;
             parent.children[parent.children.indexOf(node)] = { type: "html", value: html };
         }
     };

@@ -22,14 +22,14 @@ fewer mistakes and better maintainability
 > legibility by creating a domain-specific language (DSL). The term was coined
 > in 2005 by Eric Evans and Martin Fowler.
 >
-> -- <cite>wikipedia</cite>
+> <cite>wikipedia</cite>
 
 > A **Cascading** API is designed to **allow** operations to be expressed via an
 > unbroken sequence of chained method calls, which can be split over multiple
 > statements. A **Fluent** API is a cascading API designed to **always** be
 > expressed in a single statement
 >
-> -- <cite>David Beaumont</cite> [@beaumont-fluent-api]
+> <cite>David Beaumont</cite> [@beaumont-fluent-api]
 
 # Why ?
 
@@ -44,7 +44,7 @@ why do we care about expressing something in a single statement ? what are the
 > A well designed fluent API makes domain-specific operations more
 > understandable & maintainable.
 >
-> -- <cite>David Beaumont</cite>
+> <cite>David Beaumont</cite>
 
 # Designing Fluent APIs
 

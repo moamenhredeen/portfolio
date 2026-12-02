@@ -1,38 +1,31 @@
 ---
-import { getCollection } from "astro:content";
+import { getNumberedPosts } from "../lib/posts";
 
 interface Props {
     limit?: number;
 }
 
 const { limit } = Astro.props;
-const posts = (await getCollection("posts"))
-    .sort((a, b) => (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0))
-    .slice(0, limit);
+const posts = (await getNumberedPosts()).reverse().slice(0, limit);
 ---
 
-<section class="index-blog">
-    <ul>
-        {posts.map((post) => {
-            const status = post.data.status;
-            return (
-                <li>
-                    <article>
-                        {post.data.date && (
-                            <time class="index-blog-post-timestamp" datetime={post.data.date.toISOString().slice(0, 10)}>
-                                {post.data.date.toISOString().slice(0, 10)}
-                            </time>
-                        )}
-                        <a class="index-blog-post-link" href={`/blog/${post.id}`}>
-                            {post.data.title}
-                            {status && status !== "Done" && (
-                                <span class={`post-status post-status-${status.toLowerCase().replace(/ /g, "-")}`}>{status}</span>
-                            )}
-                        </a>
-                        <p class="index-blog-post-description">{post.data.description}</p>
-                    </article>
-                </li>
-            );
-        })}
-    </ul>
-</section>
+<ul class="post-list">
+    {posts.map(({ entry, number, href }) => {
+        const { title, description, date, status } = entry.data;
+        return (
+            <li>
+                <span class="num">{number}</span>
+                {date && (
+                    <time datetime={date.toISOString().slice(0, 10)}>
+                        {date.toISOString().slice(0, 10)}
+                    </time>
+                )}
+                <a href={href}>{title}</a>
+                {status && status !== "Done" && (
+                    <span class={`post-status post-status-${status.toLowerCase().replace(/ /g, "-")}`}>{status}</span>
+                )}
+                <p>{description}</p>
+            </li>
+        );
+    })}
+</ul>

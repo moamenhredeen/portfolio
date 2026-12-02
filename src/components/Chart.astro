@@ -9,7 +9,9 @@
  *   toggle all work;
  * - axes and grid in the muted text colour, text in the page font;
  * - an HTML legend, a numbered "Figure N." caption and, if `table` is
- *   given, the data as a table behind a <details> toggle.
+ *   given, the data as a table behind a <details> toggle;
+ * - the text column's width, or with `wide` the column plus its right
+ *   margin, for charts too dense for the column.
  *
  * Hover values come from a `title` channel on the marks (native tooltip).
  */
@@ -22,9 +24,10 @@ interface Props {
     // Series names in colour order; omit for a single series.
     legend?: string[];
     table?: { columns: string[]; rows: (string | number)[][] };
+    wide?: boolean;
 }
 
-const { caption, options, legend = [], table } = Astro.props;
+const { caption, options, legend = [], table, wide = false } = Astro.props;
 const colors = legend.map((_, i) => `var(--chart-${i + 1})`);
 
 const { document } = parseHTML("<!doctype html><html><body></body></html>");
@@ -38,7 +41,7 @@ const svg = Plot.plot({
 } as Plot.PlotOptions & { document: Document }).outerHTML;
 ---
 
-<figure class="figure chart">
+<figure class:list={["figure chart", { wide }]}>
     {legend.length > 1 && (
         <ul class="chart-legend">
             {legend.map((name, i) => (
