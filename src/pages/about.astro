@@ -65,6 +65,14 @@ const education = [
     },
 ];
 
+// The whole time at an organization, from its roles' periods ("2020–2025").
+const span = (roles: { period: string }[]) => {
+    const years = roles.flatMap(({ period }) => period.match(/\d{4}/g)?.map(Number) ?? []);
+    const first = Math.min(...years);
+    const last = Math.max(...years);
+    return first === last ? String(first) : `${first}–${last}`;
+};
+
 // Experience and education share one layout, numbered like the book's parts.
 const timelines = [
     { num: "2.", title: "Experience", groups: experience },
@@ -121,8 +129,11 @@ const skills = [
         <>
             <h2><span class="num">{num}</span>{title}</h2>
             {groups.map(({ organization, roles }) => (
-                <section class="cv-group">
-                    <h3>{organization}</h3>
+                <section class:list={["cv-group", { "cv-multi": roles.length > 1 }]}>
+                    <h3>
+                        {organization}
+                        {roles.length > 1 && <span class="cv-period">{span(roles)}</span>}
+                    </h3>
                     <ul class="cv-roles">
                         {roles.map(({ period, role, summary }) => (
                             <li>
@@ -159,17 +170,50 @@ const skills = [
     }
 
     /* An employer, then its roles: role in the sans with the period on
-       the right, summary below.  Indented to the section titles. */
+       the right, summary below. */
     .cv-group h3 {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        column-gap: 1em;
         margin: 1.4em 0 0.4em;
-        padding-left: 1.8em;
         color: var(--fg-muted);
         font-size: 0.95em;
     }
 
+    /* Several roles at one organization: a dot per role on a thin line
+       that joins them, newest first. */
+    .cv-multi .cv-roles {
+        padding-left: 22px;
+    }
+    .cv-multi .cv-roles li {
+        position: relative;
+    }
+    .cv-multi .cv-roles li::before {
+        content: "";
+        position: absolute;
+        left: -22px;
+        top: 9px;
+        box-sizing: border-box;
+        width: 8px;
+        height: 8px;
+        border: 1.5px solid var(--accent);
+        border-radius: 50%;
+        background: var(--bg);
+    }
+    .cv-multi .cv-roles li:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        left: -18.5px;
+        top: 17px;
+        bottom: calc(-0.8em - 9px);
+        width: 1px;
+        background: var(--rule);
+    }
+
     .cv-roles {
         margin: 0;
-        padding: 0 0 0 1.8em;
+        padding: 0;
         list-style: none;
     }
     .cv-roles li + li {
@@ -202,7 +246,7 @@ const skills = [
     /* Skills as a table: a rule above and below, hairlines between. */
     .skills {
         margin: 0.6em 0 1.5em;
-        padding-left: 1.8em;
+        padding: 0;
     }
     .skills > div {
         padding: 0.45em 0;
@@ -228,14 +272,6 @@ const skills = [
             display: grid;
             grid-template-columns: 8em 1fr;
             column-gap: 1em;
-        }
-    }
-
-    @media screen and (max-width: 600px) {
-        .cv-group h3,
-        .cv-roles,
-        .skills {
-            padding-left: 0;
         }
     }
 </style>
