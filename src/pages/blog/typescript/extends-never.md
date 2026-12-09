@@ -5,9 +5,17 @@ description: Examines why keyof T extends never in TypeScript's DeepReadonly is 
   Shows that mapped types handle primitives automatically, making the conditional check unnecessary and error-prone.
 date: "2025-06-23"
 author: Moamen Hredeen
+abstract: >-
+  A common `DeepReadonly` implementation guards its recursion with `keyof
+  T extends never`. That check is also true for a union whose members
+  share no keys, so such unions come back without `readonly`. This post
+  shows why, and that a plain mapped type already leaves primitives alone,
+  which makes the check unnecessary; `extends object` is the explicit
+  alternative.
 tags:
   - TypeScript
-  - TypeSystem
+  - type systems
+  - mapped types
 ---
 
 When examining TypeScript utility types, you might encounter this implementation of `DeepReadonly`:
@@ -57,7 +65,7 @@ if ("a" in obj) {
 
 Since the union has no common keys, `keyof T extends never` returns `true`, so we get the original type back without any `readonly` modifiers.
 
-# The Right Way: Skip the Check Entirely
+# The right way: skip the check entirely
 
 Mapped types already handle primitives correctly without explicit checks:
 
@@ -80,7 +88,7 @@ type Result3 = TestMapped<{ a: string } | { b: string }>;
 // { a: "transformed" } | { b: "transformed" }
 ```
 
-## extends object
+## `extends object`
 
 If you want to explicitly distinguish between objects and primitives, use `extends object`:
 
@@ -95,7 +103,7 @@ This works because:
 - Union types are automatically split, processed individually, then recombined
 - More explicit about the object vs. primitive distinction
 
-## Key Takeaways
+## Key takeaways
 
 1. **`keyof T extends never` is unreliable** - it fails on union types with no common keys
 2. **Mapped types are self-limiting** - they naturally handle primitives without explicit checks

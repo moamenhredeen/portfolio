@@ -1,5 +1,6 @@
 ---
 import { getNumberedPosts } from "../lib/posts";
+import { formatDate } from "../lib/dates";
 
 interface Props {
     limit?: number;
@@ -10,21 +11,24 @@ const posts = (await getNumberedPosts()).reverse().slice(0, limit);
 ---
 
 <ul class="post-list">
-    {posts.map(({ entry, number, href }) => {
-        const { title, description, date, status } = entry.data;
+    {posts.map(({ entry, href }) => {
+        const { title, description, date, status, lang } = entry.data;
         return (
             <li>
-                <span class="num">{number}</span>
-                {date && (
-                    <time datetime={date.toISOString().slice(0, 10)}>
-                        {date.toISOString().slice(0, 10)}
-                    </time>
-                )}
-                <a href={href}>{title}</a>
-                {status && status !== "Done" && (
-                    <span class={`post-status post-status-${status.toLowerCase().replace(/ /g, "-")}`}>{status}</span>
-                )}
-                <p>{description}</p>
+                <div class="entry">
+                    <a href={href}>{title}</a>
+                    {date && (
+                        <time datetime={date.toISOString().slice(0, 10)}>
+                            {formatDate(date, lang)}
+                        </time>
+                    )}
+                </div>
+                <p>
+                    {description}
+                    {status && status !== "Done" && (
+                        <> <span class={`post-status post-status-${status.toLowerCase().replace(/ /g, "-")}`}>({status})</span></>
+                    )}
+                </p>
             </li>
         );
     })}

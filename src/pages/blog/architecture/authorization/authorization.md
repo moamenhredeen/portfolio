@@ -4,13 +4,20 @@ title: Authorization
 description: What is authorization and what are the different authorization types
 author: Moamen Hredeen
 date: "2025-01-25"
+abstract: >-
+  Authorization decides what a user may do: whether a subject may perform
+  an action on a resource in a given context. This post compares the four
+  common models, access control lists, role-based (RBAC),
+  relationship-based (ReBAC) and attribute-based (ABAC) access control:
+  what each decision rests on, where each fits, and where each becomes
+  hard to manage. It ends with how real systems combine them.
 tags:
-  - AuthZ
-  - Authorization
+  - authorization
+  - access control
+  - ACL
   - RBAC
-  - ABAC
   - ReBAC
-  - ACLs
+  - ABAC
 ---
 
 Authorization is determining the access rights or privileges that a user has to
@@ -31,7 +38,7 @@ direction: right
 subject: "Subject\nAlice"
 action: "Action\nedit"
 resource: "Resource\nDocument 42"
-context: "Context\n- time\n- location\n- organization"
+context: "Context\ntime, location,\norganization"
 
 decision: "Access\nDecision" {shape: hexagon}
 allow: Allow {shape: oval}
@@ -220,7 +227,7 @@ correct. If the system cannot retrieve an attribute needed by a policy, it may
 not be able to make the decision safely. As policies grow, they can also become
 difficult to understand, test and audit.
 
-# Combining Access Control Models
+# Combining access control models
 
 These models are not mutually exclusive. A real system can use RBAC for broad
 permissions, ReBAC for resource ownership and ABAC for contextual restrictions.

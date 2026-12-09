@@ -20,10 +20,11 @@
     "@astrojs/sitemap": "^3.7.7",
     "@astrojs/vue": "^7.1.6",
     "@d2lang/d2": "0.3.0",
-    "@fontsource-variable/source-code-pro": "^5.3.1",
-    "@fontsource-variable/source-sans-3": "^5.3.1",
-    "@fontsource/crimson-text": "^5.3.0",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "@fontsource/ibm-plex-serif": "^5.3.1",
     "@observablehq/plot": "0.6.19",
+    "@resvg/resvg-js": "^2.6.2",
     "astro": "^7.4.14",
     "katex": "^0.19.1",
     "linkedom": "0.18.15",
@@ -31,6 +32,7 @@
     "rehype-katex": "^7.0.1",
     "remark-github-alerts": "^0.1.1",
     "remark-math": "^6.0.0",
+    "satori": "^0.64.3",
     "vue": "^3.5.46"
   },
   "devDependencies": {

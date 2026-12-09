@@ -9,37 +9,42 @@
  *   ```
  *
  * becomes <figure class="figure d2-diagram"> with the SVG and a
- * <figcaption>, numbered "Figure N." like captioned images. Without a
+ * <figcaption>, numbered "Figure N:" like captioned images. Without a
  * caption it is a plain <div class="d2-diagram">. A `wide` flag in the
- * fence meta (```d2 wide caption="…") adds the `wide` class, which spans
- * the text column and its right margin.
+ * fence meta (```d2 wide caption="…") adds the `wide` class, which lets
+ * the figure grow past the text column on wide screens.
  *
- * Diagrams are laid out with ELK, set in Iosevka (subset TTFs in
- * ./d2-fonts), and coloured from the site palettes: craftinginterpreters.com in light
- * mode, modus-vivendi in dark mode. Prefer leaving colours to the theme;
- * a hard-coded `style.fill` will not follow the dark mode switch.
+ * Diagrams are drawn like figures in a report: thin lines in the accent
+ * teal, shapes lightly tinted, containers open, labels in the sans
+ * (IBM Plex Sans) at a regular weight, crossing lines drawn through. Prefer leaving colours to the theme; a
+ * hard-coded `style.fill` will not follow the dark mode switch.
  */
 import { readFileSync } from "node:fs";
+import { inflateSync } from "node:zlib";
 import { D2 } from "@d2lang/d2";
 
 // D2 theme colour slots: N* neutrals (N1 text, N7 background), B* the
 // base hue (B1 strokes, B4-B6 fills), AA*/AB* accents.
+// The page's colours (src/styles/global.css): text in the text colour,
+// lines in the accent, shapes (B6, person icons B3) filled with the
+// tint of the abstract box; containers and every other fill slot are
+// the page colour, so containers are open outlines.
+const fills = (page, tint) => ({
+    N4: page, N5: page, N6: page, N7: page,
+    B3: tint, B4: page, B5: page, B6: tint,
+    AA4: page, AA5: page, AB4: page, AB5: page,
+});
+
 const lightPalette = {
-    N1: "#222222", N2: "#595959", N3: "#717170", N4: "#dad8d6",
-    N5: "#dee9ed", N6: "#f5f3f0", N7: "#ffffff",
-    B1: "#1481b8", B2: "#1481b8", B3: "#7aa0b8", B4: "#dee9ed",
-    B5: "#eef4f7", B6: "#faf8f5",
-    AA2: "#9966cc", AA4: "#fcf6e8", AA5: "#f6f8f2",
-    AB4: "#e4eef1", AB5: "#eef4f7",
+    N1: "#1d2125", N2: "#5f6670", N3: "#5f6670",
+    B1: "#0e5e6f", B2: "#0e5e6f", AA2: "#3a4047",
+    ...fills("#ffffff", "#eef5f6"),
 };
 
 const darkPalette = {
-    N1: "#ffffff", N2: "#989898", N3: "#c6daff", N4: "#646464",
-    N5: "#535353", N6: "#2f2f2f", N7: "#000000",
-    B1: "#79a8ff", B2: "#79a8ff", B3: "#646464", B4: "#2f2f2f",
-    B5: "#262626", B6: "#1e1e1e",
-    AA2: "#b6a0ff", AA4: "#2f0c3f", AA5: "#2f0c3f",
-    AB4: "#12154a", AB5: "#042837",
+    N1: "#dde2e6", N2: "#959ea8", N3: "#959ea8",
+    B1: "#6cc0d0", B2: "#6cc0d0", AA2: "#c3c9cf",
+    ...fills("#181b1e", "#1b2a2e"),
 };
 
 const toD2Map = (palette) =>
@@ -49,9 +54,69 @@ const themeVars =
     `vars: { d2-config: { theme-overrides: { ${toD2Map(lightPalette)} }; ` +
     `dark-theme-overrides: { ${toD2Map(darkPalette)} } } }\n`;
 
-// D2.js only accepts fonts as plain number arrays.
-const font = (name) =>
-    Array.from(readFileSync(new URL(`./d2-fonts/Iosevka-${name}.ttf`, import.meta.url)));
+// House style for every diagram, before the diagram's own source so a
+// diagram can still override it: regular-weight labels of one size
+// (D2 sets container titles larger and shape labels in bold), and thin
+// lines.
+const houseStyle = [
+    "**.style.bold: false",
+    "**.style.font-size: 16",
+    "**.style.stroke-width: 1",
+    "(** -> **)[*].style.stroke-width: 1",
+    "",
+].join("\n");
+
+// D2 needs sfnt fonts (TTF/OTF) as plain number arrays; Fontsource ships
+// IBM Plex Sans as WOFF, which is the same tables, each zlib-compressed.
+function woffToSfnt(woff) {
+    const count = woff.readUInt16BE(12);
+    const tables = [];
+    for (let i = 0; i < count; i++) {
+        const entry = 44 + 20 * i;
+        const offset = woff.readUInt32BE(entry + 4);
+        const compressed = woff.readUInt32BE(entry + 8);
+        const original = woff.readUInt32BE(entry + 12);
+        const raw = woff.subarray(offset, offset + compressed);
+        tables.push({
+            tag: woff.toString("latin1", entry, entry + 4),
+            checksum: woff.readUInt32BE(entry + 16),
+            data: compressed < original ? inflateSync(raw) : Buffer.from(raw),
+        });
+    }
+    let power = 1;
+    let log = 0;
+    while (power * 2 <= count) {
+        power *= 2;
+        log++;
+    }
+    const header = Buffer.alloc(12 + 16 * count);
+    header.write(woff.toString("latin1", 4, 8), 0, "latin1");
+    header.writeUInt16BE(count, 4);
+    header.writeUInt16BE(power * 16, 6);
+    header.writeUInt16BE(log, 8);
+    header.writeUInt16BE(count * 16 - power * 16, 10);
+    const parts = [header];
+    let position = header.length;
+    tables.forEach(({ tag, checksum, data }, i) => {
+        const record = 12 + 16 * i;
+        header.write(tag, record, "latin1");
+        header.writeUInt32BE(checksum, record + 4);
+        header.writeUInt32BE(position, record + 8);
+        header.writeUInt32BE(data.length, record + 12);
+        const padding = (4 - (data.length % 4)) % 4;
+        parts.push(data, Buffer.alloc(padding));
+        position += data.length + padding;
+    });
+    return Buffer.concat(parts);
+}
+
+// The same IBM Plex Sans files the page uses (astro.config.mjs), so the
+// labels D2 measures are exactly the labels the browser draws.
+const font = (file) =>
+    Array.from(woffToSfnt(readFileSync(new URL(
+        `../../node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-${file}.woff`,
+        import.meta.url,
+    ))));
 
 let d2;
 let fonts;
@@ -68,20 +133,40 @@ function renderDiagram(source) {
 async function renderNow(source) {
     d2 ??= new D2();
     fonts ??= {
-        fontRegular: font("Regular"),
-        fontItalic: font("Italic"),
-        fontBold: font("Bold"),
-        fontSemibold: font("SemiBold"),
+        fontRegular: font("400-normal"),
+        fontItalic: font("400-italic"),
+        fontBold: font("600-normal"),
+        fontSemibold: font("600-normal"),
     };
-    const result = await d2.compile(themeVars + source, {
+    const result = await d2.compile(themeVars + houseStyle + source, {
         layout: "elk",
         themeID: 0,
-        darkThemeID: 200,
+        darkThemeID: 100,
         pad: 0,
         noXMLTag: true,
         ...fonts,
     });
     return d2.render(result.diagram, result.renderOptions);
+}
+
+// D2 embeds the fonts it was given. The page already loads IBM Plex
+// Sans, so drop the copies and point the labels at the page's face.
+// Monospace faces stay.
+function usePageFont(svg) {
+    const faces = { regular: "", semibold: ";font-weight:600", bold: ";font-weight:600", italic: ";font-style:italic" };
+    return svg
+        .replace(/@font-face\{font-family:d2-\d+-font-(?:regular|bold|semibold|italic);src:url\([^)]*\)\}/g, "")
+        .replace(/font-family:d2-\d+-font-(regular|bold|semibold|italic)/g,
+            (_, face) => `font-family:var(--font-sans)${faces[face]}`);
+}
+
+// Where two connections cross, D2 cuts a small gap into one of them (a
+// mask with a circle per crossing). A figure in a report just draws the
+// crossing, so use the plain mask instead.
+function drawCrossings(svg) {
+    return svg
+        .replace(/ mask="url\(#(d2-\d+)-cg\d+\)"/g, ' mask="url(#$1)"')
+        .replace(/<mask id="d2-\d+-cg\d+"[\s\S]*?<\/mask>/g, "");
 }
 
 // D2 scopes its dark palette to `prefers-color-scheme`. Repeat those
@@ -129,7 +214,8 @@ export default function remarkD2() {
         for (const { node, parent } of fences) {
             let svg;
             try {
-                svg = setNaturalSize(followThemeToggle(await renderDiagram(node.value)));
+                svg = await renderDiagram(node.value);
+                svg = setNaturalSize(followThemeToggle(drawCrossings(usePageFont(svg))));
             } catch (error) {
                 const line = node.position?.start.line;
                 throw new Error(`D2 diagram in ${file.path}:${line} failed: ${error.message ?? error}`);

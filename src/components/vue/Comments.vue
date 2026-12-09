@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted } from "vue";
+import { formatDate } from "../../lib/dates";
 
 // The post this thread belongs to, e.g. "/blog/typescript/extends-never/".
 // Passed down from PostLayout so comments attach to the right page.
@@ -26,10 +27,9 @@ const submitting = ref(false);
 const submitError = ref("");
 const submitted = ref(false);
 
-const dateFmt = new Intl.DateTimeFormat("en", { month: "short", year: "numeric" });
-const formatDate = (iso: string) => {
+const formatCommentDate = (iso: string) => {
   const d = new Date(iso);
-  return isNaN(d.getTime()) ? "" : dateFmt.format(d);
+  return isNaN(d.getTime()) ? "" : formatDate(d, "en", true);
 };
 
 async function load() {
@@ -107,7 +107,7 @@ onMounted(load);
           {{ c.body }}
           <span class="corr-sig">
             — <span class="corr-author">{{ c.author }}</span>,
-            <span class="corr-date">{{ formatDate(c.created_at) }}</span>
+            <span class="corr-date">{{ formatCommentDate(c.created_at) }}</span>
           </span>
         </p>
       </li>

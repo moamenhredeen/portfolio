@@ -4,10 +4,15 @@ title: Fluent API Design
 description: Good APIs guide their users through a well-lit path, resulting in clearer code, fewer mistakes and better maintainability
 date: "2025-06-23"
 author: Moamen Hredeen
+abstract: >-
+  A fluent API lets a caller express an operation as one readable chain of
+  method calls. This post looks at why such APIs help and at the decisions
+  behind designing one: whether every step returns the same type, how
+  failure is signalled, whether the chain mutates its object, and how to
+  handle optional parameters, with examples from Guava, Truth and the JDK.
 tags:
-  - API
-  - SystemDesign
-  - SoftwareArchitecture
+  - API design
+  - software architecture
   - REST
   - Java
 ---
@@ -15,7 +20,7 @@ tags:
 Good APIs guide their users through a well-lit path, resulting in clearer code,
 fewer mistakes and better maintainability
 
-# What are Fluent APIs
+# What are fluent APIs?
 
 > In software engineering, a fluent interface is an object-oriented API whose
 > design relies extensively on method chaining. Its goal is to increase code
@@ -31,10 +36,10 @@ fewer mistakes and better maintainability
 >
 > <cite>David Beaumont</cite> [@beaumont-fluent-api]
 
-# Why ?
+# Why fluent APIs?
 
-why do we care about expressing something in a single statement ? what are the
-**benefits** of using Fluent APIs ?
+Why do we care about expressing something in a single statement? What are the
+**benefits** of using Fluent APIs?
 
 - Fluent APIs are domain specific languages, which gives the code semantic
   meaning, making it easier to tackle the complexity of a domain
@@ -46,9 +51,9 @@ why do we care about expressing something in a single statement ? what are the
 >
 > <cite>David Beaumont</cite>
 
-# Designing Fluent APIs
+# Designing fluent APIs
 
-## Type Uniformity
+## Type uniformity
 
 whether or not to return the same type at each point of the chain
 
@@ -147,7 +152,7 @@ for var line : lines {
 }
 ```
 
-## Optional Parameters
+## Optional parameters
 
 a valid no-op value to bypass the action of the method
 
@@ -163,7 +168,7 @@ Table: Five well-known builder-style APIs rated across the design dimensions dis
 | Flogger      | It Depends... | Homogeneous     | Infallible  | One-Shot    | Mutable       |
 | Truth        | Fluent        | Heterogeneous   | Infallible  | One-Shot    | Immutable     |
 
-## Tips & Tricks
+## Tips and tricks
 
 - think hard about method naming
 - consider parameter scope and method ordering carefully

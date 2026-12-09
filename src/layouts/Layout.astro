@@ -2,10 +2,19 @@
 import { Font } from 'astro:assets'
 import '../styles/global.css'
 import 'katex/dist/katex.min.css'
+import { formatDate } from '../lib/dates'
 
 interface NavLink {
     href: string;
     title: string;
+}
+
+interface ContentsEntry {
+    slug: string;
+    text: string;
+    depth: number;
+    // "1.", "1.1", or empty for an unnumbered section.
+    number: string;
 }
 
 interface Props {
@@ -20,10 +29,20 @@ interface Props {
     tags?: string[];
     // Page language, e.g. "de" for a German post.
     lang?: string;
-    // Post pages only: chapter number, top-level sections for the
-    // sidebar, and the neighbouring posts in publication order.
-    chapter?: number;
-    toc?: { slug: string; text: string }[];
+    // Post pages only: set like a report, with document facts, an
+    // abstract (the post's description), numbered sections and the
+    // neighbouring posts.
+    report?: boolean;
+    // The abstract; defaults to the description.  `code` in backticks
+    // is set as code.
+    abstract?: string;
+    minutesRead?: number;
+    // The post's topic (its folder), shown between date and reading time.
+    topic?: string;
+    // Posts: the sections, listed after the abstract.
+    contents?: ContentsEntry[];
+    // Social preview image (src/pages/og), a path on this site.
+    image?: string;
     prev?: NavLink;
     next?: NavLink;
 }
@@ -37,27 +56,45 @@ const {
     status,
     tags = [],
     lang = 'en',
-    chapter,
-    toc = [],
+    report = false,
+    abstract = description,
+    minutesRead,
+    topic,
+    contents,
+    image,
     prev,
     next,
 } = Astro.props;
 const documentTitle = title ? `${title} — Moamen Hredeen` : 'Moamen Hredeen';
 const pathname = Astro.url.pathname;
-const isHome = pathname === '/';
 const isBlog = pathname === '/blog' || pathname.startsWith('/blog/');
+const isWork = pathname === '/work' || pathname.startsWith('/work/');
 const isAbout = pathname === '/about' || pathname.startsWith('/about/');
 const statusClass = status && `post-status post-status-${status.toLowerCase().replace(/ /g, '-')}`;
 const showStatus = status && status !== 'Done';
-const displayDate = datePublished && new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' })
-    .format(new Date(datePublished));
+const displayDate = datePublished && formatDate(new Date(datePublished), lang);
+// Backtick spans in the abstract, as in Markdown.
+const abstractParts = abstract?.split('`') ?? [];
 const year = new Date().getFullYear();
+
+// The few words a report's front matter needs, in the post's language.
+const words = {
+    en: {
+        published: 'Published', topic: 'Topic', reading: 'Reading time', minutes: 'min', status: 'Status',
+        abstract: 'Abstract', keywords: 'Keywords', contents: 'Contents', previous: 'Previous', next: 'Next',
+    },
+    de: {
+        published: 'Veröffentlicht', topic: 'Thema', reading: 'Lesezeit', minutes: 'Min.', status: 'Status',
+        abstract: 'Zusammenfassung', keywords: 'Schlagwörter', contents: 'Inhalt', previous: 'Zurück', next: 'Weiter',
+    },
+}[lang === 'de' ? 'de' : 'en'];
 
 // Absolute URL for canonical + Open Graph. Astro.site is set in the config;
 // fall back to the request origin during dev.
 const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
 const isArticle = pathname.startsWith('/blog/') && pathname !== '/blog' && pathname !== '/blog/';
 const ogType = isArticle ? 'article' : 'website';
+const imageURL = image && new URL(image, Astro.site ?? Astro.url).href;
 
 // Schema.org structured data (JSON-LD). A BlogPosting on article pages,
 // otherwise the WebSite/Person for the site itself. Helps search engines
@@ -113,8 +150,8 @@ const jsonLd = isArticle
         </script>
         <!-- Fonts (configured in astro.config.mjs). The faces most pages
              show above the fold are preloaded. -->
-        <Font cssVariable="--font-serif" preload={[{ weight: 400, style: 'normal' }, { weight: 600, style: 'normal' }]} />
-        <Font cssVariable="--font-sans" preload />
+        <Font cssVariable="--font-serif" preload={[{ weight: 400, style: 'normal' }]} />
+        <Font cssVariable="--font-sans" preload={[{ weight: 600, style: 'normal' }]} />
         <Font cssVariable="--font-mono" />
         <meta name="description" content={description} />
         <link rel="canonical" href={canonicalURL} />
@@ -137,11 +174,20 @@ const jsonLd = isArticle
         <meta property="og:url" content={canonicalURL} />
         <meta property="og:site_name" content="Moamen Hredeen" />
         <meta property="og:locale" content={lang === 'de' ? 'de_DE' : 'en_US'} />
+        {imageURL && (
+            <>
+                <meta property="og:image" content={imageURL} />
+                <meta property="og:image:width" content="1200" />
+                <meta property="og:image:height" content="630" />
+                <meta property="og:image:alt" content={title} />
+            </>
+        )}
 
         <!-- Twitter -->
-        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:card" content={imageURL ? 'summary_large_image' : 'summary'} />
         <meta name="twitter:title" content={documentTitle} />
         <meta name="twitter:description" content={description} />
+        {imageURL && <meta name="twitter:image" content={imageURL} />}
 
         <!-- Structured data -->
         <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
@@ -159,82 +205,70 @@ const jsonLd = isArticle
     <body id="top">
         <a class="skip-link screen-reader-text" href="#content">Skip to content</a>
 
-        <!-- Wide screens: a fixed sidebar, like the book's table of contents. -->
-        <nav class="wide" aria-label="Main menu">
-            <a class="logotype" href="/">
-                Moamen Hredeen
-                <small>Notes on building software</small>
-            </a>
-            <div class="contents">
-                {chapter && (
+        <header class="site-header">
+            <a class="site-name" href="/">Moamen Hredeen</a>
+            <nav aria-label="Main menu">
+                <a href="/blog" aria-current={isBlog ? "page" : undefined}>Writing</a>
+                <a href="/work" aria-current={isWork ? "page" : undefined}>Work</a>
+                <a href="/about" aria-current={isAbout ? "page" : undefined}>About</a>
+                <a href="/rss.xml">RSS</a>
+                <button class="theme-toggle" type="button">Theme</button>
+            </nav>
+        </header>
+
+        <main id="content" class="page" aria-label="Content">
+            <article class:list={[{ report }]}>
+                <h1>{heading}</h1>
+                {report ? (
                     <>
-                        <h3><a href="#top">{heading}<small>{chapter}</small></a></h3>
-                        {toc.length > 0 && (
-                            <ul>
-                                {toc.map((section, i) => (
-                                    <li><a href={`#${section.slug}`}><small>{chapter}.{i + 1}</small> {section.text}</a></li>
-                                ))}
-                            </ul>
+                        <dl class="docinfo">
+                            {displayDate && <div><dt>{words.published}</dt><dd><time datetime={datePublished}>{displayDate}</time></dd></div>}
+                            {topic && <div><dt>{words.topic}</dt><dd>{topic}</dd></div>}
+                            {minutesRead && <div><dt>{words.reading}</dt><dd>{minutesRead} {words.minutes}</dd></div>}
+                            {showStatus && <div><dt>{words.status}</dt><dd class={statusClass}>{status}</dd></div>}
+                        </dl>
+                        {abstract && (
+                            <section class="abstract" aria-labelledby="abstract-title">
+                                <h2 id="abstract-title">{words.abstract}</h2>
+                                <p>{abstractParts.map((part, i) => (i % 2 ? <code>{part}</code> : part))}</p>
+                                {tags.length > 0 && (
+                                    <p class="keywords"><em>{words.keywords}:</em> {tags.join(', ')}</p>
+                                )}
+                            </section>
                         )}
-                        <div class="prev-next">
-                            {prev && <a href={prev.href} title={prev.title} class="left">&larr;&nbsp;Previous</a>}
-                            <a href="/blog" title="All posts">&uarr;&nbsp;Blog</a>
-                            {next && <a href={next.href} title={next.title} class="right">Next&nbsp;&rarr;</a>}
-                        </div>
+                        {contents && (
+                            <nav class="contents" aria-labelledby="contents-title">
+                                <h2 id="contents-title">{words.contents}</h2>
+                                <ol>
+                                    {contents.map(({ slug, text, depth, number }) => (
+                                        <li class={depth === 3 ? 'sub' : undefined}>
+                                            <a href={`#${slug}`}>{number && <span class="num">{number}</span>}{text}</a>
+                                        </li>
+                                    ))}
+                                </ol>
+                            </nav>
+                        )}
                     </>
+                ) : (displayDate || showStatus) && (
+                    <p class="post-meta">
+                        {displayDate && <time datetime={datePublished}>{displayDate}</time>}
+                        {showStatus && <span class={statusClass}>{status}</span>}
+                    </p>
                 )}
-                <ul class="site">
-                    <li><a href="/" aria-current={isHome ? "page" : undefined}>Home</a></li>
-                    <li><a href="/about" aria-current={isAbout ? "page" : undefined}>About</a></li>
-                    <li><a href="/blog" aria-current={isBlog ? "page" : undefined}>Blog</a></li>
-                    <li><a href="/rss.xml">RSS</a></li>
-                </ul>
-                <div class="prev-next">
-                    <button class="theme-toggle" type="button">Toggle theme</button>
+                <div class="post-body">
+                    <slot />
                 </div>
-            </div>
-        </nav>
-
-        <!-- Narrow screens: a bar with the neighbouring posts on either side. -->
-        <nav class="narrow" aria-label="Main menu">
-            <a class="logotype" href="/">Moamen Hredeen</a>
-            {prev && <a href={prev.href} title={prev.title} class="prev">&larr;</a>}
-            {next && <a href={next.href} title={next.title} class="next">&rarr;</a>}
-            <ul class="site">
-                <li><a href="/" aria-current={isHome ? "page" : undefined}>Home</a></li>
-                <li><a href="/about" aria-current={isAbout ? "page" : undefined}>About</a></li>
-                <li><a href="/blog" aria-current={isBlog ? "page" : undefined}>Blog</a></li>
-                <li><button class="theme-toggle" type="button">Theme</button></li>
-            </ul>
-        </nav>
-
-        <div class="page">
-            <main id="content" aria-label="Content">
-                <article
-                    class:list={[{ chapter }]}
-                    style={chapter ? `--chapter: '${chapter}'` : undefined}
-                >
-                    {chapter && <div class="number" aria-hidden="true">{chapter}</div>}
-                    <h1>{heading}</h1>
-                    {(displayDate || showStatus) && (
-                        <p class="post-meta">
-                            {displayDate && <time datetime={datePublished}>{displayDate}</time>}
-                            {tags.length > 0 && <span class="post-tags">{tags.join(' · ')}</span>}
-                            {showStatus && <span class={statusClass}>{status}</span>}
-                        </p>
+                <footer>
+                    {(prev || next) && (
+                        <nav class="prev-next" aria-label="More posts">
+                            {prev && <a href={prev.href} class="prev"><small>{words.previous}</small>{prev.title}</a>}
+                            {next && <a href={next.href} class="next"><small>{words.next}</small>{next.title}</a>}
+                        </nav>
                     )}
-                    <div class="post-body">
-                        <slot />
-                    </div>
-                    <footer>
-                        {next && (
-                            <a href={next.href} class="next">Next post: &ldquo;{next.title}&rdquo; &rarr;</a>
-                        )}
-                        Written by Moamen Hredeen&ensp;&mdash;&ensp;&copy;&nbsp;{year}
-                    </footer>
-                </article>
-            </main>
-        </div>
+                    <p class="colophon">Moamen Hredeen, &copy;&nbsp;{year}</p>
+                </footer>
+            </article>
+        </main>
     </body>
 </html>
 

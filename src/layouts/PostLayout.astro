@@ -2,24 +2,29 @@
 import type { MarkdownLayoutProps } from "astro";
 import Layout from "./Layout.astro";
 import { getNumberedPosts } from "../lib/posts";
+import { topicFolder, topicName } from "../lib/topics";
 
 type Props = MarkdownLayoutProps<{
     title: string;
     description: string;
+    // Optional longer abstract; the description is used otherwise.
+    abstract?: string;
     tags: string[];
     author?: string;
     date?: string | Date;
     status?: string;
     lang?: string;
+    // Set by src/plugins/remark-reading-time.mjs.
+    minutesRead?: number;
 }>;
 
-const { frontmatter, headings } = Astro.props;
+const { frontmatter, headings = [] } = Astro.props;
 const dateTime = frontmatter.date
     ? new Date(frontmatter.date).toISOString().slice(0, 10)
     : undefined;
 
-// Chapter number and neighbours, matched by URL (with or without the
-// trailing slash).
+// Neighbouring posts, matched by URL (with or without the trailing
+// slash).
 const strip = (path: string) => path.replace(/\/$/, "");
 const posts = await getNumberedPosts();
 const index = posts.findIndex((post) => strip(post.href) === strip(Astro.url.pathname));
@@ -27,11 +32,27 @@ const current = posts[index];
 const link = (post?: (typeof posts)[number]) =>
     post && { href: post.href, title: post.entry.data.title };
 
-// Sidebar contents: the top-level sections, numbered like the headings
-// (the footnote list's "Notes" heading is not a section).
-const toc = headings
-    .filter((heading) => heading.depth === 2 && heading.slug !== "footnote-label")
-    .map(({ slug, text }) => ({ slug, text }));
+const folder = current ? topicFolder(current.entry.id) : Astro.url.pathname.split("/").filter(Boolean)[1];
+const topic = folder && topicName(folder, frontmatter.lang);
+
+// Contents, numbered like the sections (the counters in global.css):
+// "1", "1.1"; a references section is listed without a number, the
+// footnotes' heading not at all.  Every post with sections gets one.
+const unnumbered = new Set(["references", "literatur", "quellen", "referenzen"]);
+let section = 0;
+let subsection = 0;
+const contents = headings
+    .filter((h) => (h.depth === 2 || h.depth === 3) && h.slug !== "footnote-label")
+    .map((h) => {
+        if (h.depth === 2 && unnumbered.has(h.slug)) return { ...h, number: "" };
+        if (h.depth === 2) {
+            section++;
+            subsection = 0;
+            return { ...h, number: `${section}.` };
+        }
+        subsection++;
+        return { ...h, number: `${section}.${subsection}` };
+    });
 ---
 
 <Layout
@@ -42,8 +63,12 @@ const toc = headings
     status={frontmatter.status}
     lang={frontmatter.lang}
     tags={frontmatter.tags}
-    chapter={current?.number}
-    toc={toc}
+    report
+    abstract={frontmatter.abstract}
+    minutesRead={frontmatter.minutesRead}
+    topic={topic}
+    contents={contents.length > 0 ? contents : undefined}
+    image={current && `/og/${current.entry.id}.png`}
     prev={link(posts[index - 1])}
     next={current && link(posts[index + 1])}
 >

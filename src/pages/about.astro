@@ -67,8 +67,8 @@ const education = [
 
 // Experience and education share one layout, numbered like the book's parts.
 const timelines = [
-    { num: "II.", title: "Experience", groups: experience },
-    { num: "III.", title: "Education", groups: education },
+    { num: "2.", title: "Experience", groups: experience },
+    { num: "3.", title: "Education", groups: education },
 ];
 
 const skills = [
@@ -86,17 +86,23 @@ const skills = [
     heading="About me"
     description="About Moamen Hredeen, a software developer focused on maintainable systems and software architecture."
 >
-    <p class="lead">
-        I’m Moamen Hredeen, a software developer based in Germany, interested
-        in solving complex problems through clean code, thoughtful
-        architecture, and systems that remain maintainable over time.
-    </p>
-    <p>
-        My <a href="/cv.pdf">CV is available as a PDF</a>, and you can find
-        me on <a href="https://github.com/moamenhredeen">GitHub</a> and <a href="https://linkedin.com/in/moamen-hraden">LinkedIn</a>.
-    </p>
+    <!-- Set like a post's abstract (global.css): the biography in a
+         tinted box, the links below it in the place of the keywords. -->
+    <section class="abstract" aria-labelledby="biography-title">
+        <h2 id="biography-title">Biography</h2>
+        <p>
+            I’m Moamen Hredeen, a software developer based in Germany,
+            interested in solving complex problems through clean code,
+            thoughtful architecture, and systems that remain maintainable
+            over time.
+        </p>
+        <p class="keywords">
+            My <a href="/cv.pdf">CV is available as a PDF</a>, and you can find
+            me on <a href="https://github.com/moamenhredeen">GitHub</a> and <a href="https://linkedin.com/in/moamen-hraden">LinkedIn</a>.
+        </p>
+    </section>
 
-    <h2><span class="num">I.</span>What I do</h2>
+    <h2><span class="num">1.</span>What I do</h2>
     <p>
         My experience spans backend and full-stack development, embedded
         systems, desktop and mobile applications, and DevOps. I have worked
@@ -133,7 +139,7 @@ const skills = [
         </>
     ))}
 
-    <h2><span class="num">IV.</span>Skills</h2>
+    <h2><span class="num">4.</span>Skills</h2>
     <dl class="skills">
         {skills.map(([area, list]) => (
             <div>
@@ -145,41 +151,29 @@ const skills = [
 </Layout>
 
 <style>
-    /* The opening statement, set like the intro quote on the book's home
-       page (without the quotation marks). */
-    .lead {
-        margin: 24px 0 12px;
-        color: var(--quote);
-        font: italic 24px/36px var(--font-serif);
-    }
-
-    /* Section numbers in their own column, like the parts on the book's
-       table of contents. */
+    /* Section numbers in the accent, as in a post. */
     h2 .num {
         display: inline-block;
-        width: 36px;
-        color: var(--accent-soft);
+        min-width: 1.8em;
+        color: var(--accent);
     }
 
-    /* An employer, then its roles: role in Source Sans with the period on
-       the right, summary in the body face, as in the post list.  Indented
-       to the section numbers' column. */
+    /* An employer, then its roles: role in the sans with the period on
+       the right, summary below.  Indented to the section titles. */
     .cv-group h3 {
-        margin: 24px 0 6px;
-        padding-left: 36px;
-        color: var(--fg-dim);
-        font: 600 13px/24px var(--font-sans);
-        letter-spacing: 1px;
-        text-transform: uppercase;
+        margin: 1.4em 0 0.4em;
+        padding-left: 1.8em;
+        color: var(--fg-muted);
+        font-size: 0.95em;
     }
 
     .cv-roles {
         margin: 0;
-        padding: 0 0 0 36px;
+        padding: 0 0 0 1.8em;
         list-style: none;
     }
     .cv-roles li + li {
-        margin-top: 18px;
+        margin-top: 0.8em;
     }
 
     .cv-head {
@@ -187,15 +181,16 @@ const skills = [
         flex-wrap: wrap;
         justify-content: space-between;
         align-items: baseline;
-        column-gap: 12px;
+        column-gap: 1em;
     }
+
     .cv-head strong {
-        font: 600 17px/24px var(--font-sans);
+        font: 600 1em/1.4 var(--font-sans);
     }
 
     .cv-period {
-        color: var(--accent-soft);
-        font: 400 14px/24px var(--font-sans);
+        color: var(--fg-muted);
+        font: 14px/1.4 var(--font-sans);
         font-variant-numeric: tabular-nums;
     }
 
@@ -204,17 +199,25 @@ const skills = [
         color: var(--fg-dim);
     }
 
-    /* Skills as one of the book's tables: hairline rows, two columns. */
+    /* Skills as a table: a rule above and below, hairlines between. */
     .skills {
-        margin: 12px 0 24px;
-        padding-left: 36px;
+        margin: 0.6em 0 1.5em;
+        padding-left: 1.8em;
     }
     .skills > div {
-        padding: 3px 0 2px;
-        border-bottom: solid 1px var(--rule);
+        padding: 0.45em 0;
+    }
+    .skills > div + div {
+        border-top: solid 1px var(--hairline);
+    }
+    .skills > div:first-child {
+        border-top: solid 1.5px var(--fg);
+    }
+    .skills > div:last-child {
+        border-bottom: solid 1.5px var(--fg);
     }
     .skills dt {
-        font: 600 15px/24px var(--font-sans);
+        font: 600 15px/1.6 var(--font-sans);
     }
     .skills dd {
         margin: 0;
@@ -223,16 +226,12 @@ const skills = [
     @media screen and (min-width: 630px) {
         .skills > div {
             display: grid;
-            grid-template-columns: 132px 1fr;
-            column-gap: 12px;
+            grid-template-columns: 8em 1fr;
+            column-gap: 1em;
         }
     }
 
-    @media screen and (max-width: 580px) {
-        .lead {
-            font-size: 20px;
-            line-height: 33px;
-        }
+    @media screen and (max-width: 600px) {
         .cv-group h3,
         .cv-roles,
         .skills {

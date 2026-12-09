@@ -1,48 +1,26 @@
-/* Modelled on craftinginterpreters.com (style.css): Crimson for reading,
-   Source Sans for navigation and labels, Source Code Pro for code, a dark
-   slate sidebar and a 576px text column on a 24px baseline.  The book's
-   asides are left out, so the column's right margin only hosts wide
-   charts.  The dark theme is our own, derived from the sidebar slate. */
+/* Set like a technical report: IBM Plex Serif for the text, Plex Sans
+   for headings, captions and the page furniture, Plex Mono for code.
+   A heavy rule over the title, document facts between hairlines, a
+   tinted abstract, numbered sections, listings in tinted boxes.  One
+   accent, a dark teal, for links, numbers and marks.  See DESIGN.md. */
 
 /* --font-serif, --font-sans and --font-mono come from the Fonts API
    (astro.config.mjs, <Font> in Layout.astro). */
 :root {
-    --bg:             #ffffff;
-    --fg:             #222222; /* body text */
-    --fg-dim:         #444444; /* boxes, descriptions */
-    --fg-muted:       #717170; /* inline code, captions */
-    --rule:           #dee9ed; /* hairlines, link hover underline */
-    --link:           #1481b8;
-    --link-strong:    #004466; /* footer "next" hover */
-    --accent-soft:    #7aa0b8; /* dates, cites, footer */
-    --quote:          #5985a6;
-    --number:         #dee9ed; /* big chapter number */
-    --code-bg:        #faf8f5;
-    --code-fg:        #595959;
+    --bg:          #ffffff;
+    --fg:          #1d2125; /* text, the title rule */
+    --fg-dim:      #3a4047; /* quotes, descriptions */
+    --fg-muted:    #5f6670; /* captions, dates, labels */
+    --rule:        #d9dde1; /* hairlines, listing borders */
+    --hairline:    #e8ebee; /* rows of tables and lists */
+    --accent:      #0e5e6f; /* links, section numbers, marks */
+    --warn:        #9a4a12; /* warning and caution boxes */
+    --code-bg:     #f6f7f8; /* listings */
+    --inline-bg:   #eef1f3; /* inline code */
+    --tint:        #eef5f6; /* abstract, callouts */
+    --box-bg:      #f6f7f8; /* demos */
 
-    --nav-bg:         #29313d;
-    --nav-fg:         #7aa0b8;
-    --nav-dim:        #4b6781;
-    --nav-rule:       #3b4b5e;
-    --nav-hover:      #dee9ed;
-
-    /* Boxes: challenges (blue), design notes (green), sign-up (yellow). */
-    --note-bg:        #eef4f7;
-    --note-code:      #e4eef1;
-    --note-fg:        #1b6e98;
-    --tip-bg:         #f6f8f2;
-    --tip-code:       #eef1ea;
-    --tip-fg:         #5a7a2e;
-    --warn-bg:        #fcf6e8;
-    --warn-code:      #f7eed8;
-    --warn-fg:        #825e17;
-    --warn-accent:    #bf9540;
-    --caution-bg:     #fbeee8;
-    --caution-code:   #f6e2d9;
-    --caution-fg:     #b8441f;
-    --important-bg:   #f3eef8;
-    --important-code: #ebe3f3;
-    --important-fg:   #6b4596;
+    --measure:     40rem;
 
     /* Chart series (src/components/Chart.astro), validated for
        colour-vision deficiency and contrast against the page. */
@@ -60,39 +38,18 @@
    the same values.  Screen only, so print stays light. */
 @media screen and (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-        --bg:             #1d2128;
-        --fg:             #d9d6d1;
-        --fg-dim:         #b8b5b0;
-        --fg-muted:       #9a9893;
-        --rule:           #313b47;
-        --link:           #5db0e0;
-        --link-strong:    #9fd3f0;
-        --accent-soft:    #7aa0b8;
-        --quote:          #8fb3cc;
-        --number:         #2b333e;
-        --code-bg:        #252a32;
-        --code-fg:        #c9c6c1;
-        --nav-bg:         #14171c;
-        --nav-fg:         #7aa0b8;
-        --nav-dim:        #4b6781;
-        --nav-rule:       #2a3442;
-        --nav-hover:      #dee9ed;
-        --note-bg:        #1e2a33;
-        --note-code:      #24343f;
-        --note-fg:        #7fc0e6;
-        --tip-bg:         #222a20;
-        --tip-code:       #2a3427;
-        --tip-fg:         #9cc46a;
-        --warn-bg:        #2d2717;
-        --warn-code:      #3a321d;
-        --warn-fg:        #e3bd6e;
-        --warn-accent:    #c99a45;
-        --caution-bg:     #331f1b;
-        --caution-code:   #412823;
-        --caution-fg:     #f08a6c;
-        --important-bg:   #2a2233;
-        --important-code: #342a40;
-        --important-fg:   #c4a6ee;
+        --bg:        #181b1e;
+        --fg:        #dde2e6;
+        --fg-dim:    #c3c9cf;
+        --fg-muted:  #959ea8;
+        --rule:      #343a40;
+        --hairline:  #2a2f34;
+        --accent:    #6cc0d0;
+        --warn:      #e39a63;
+        --code-bg:   #1f2428;
+        --inline-bg: #252a2f;
+        --tint:      #1b2a2e;
+        --box-bg:    #1f2428;
         --chart-1: #4f8fe0;
         --chart-2: #e0703a;
         --chart-3: #9a7be8;
@@ -104,39 +61,18 @@
 }
 @media screen {
     :root[data-theme="dark"] {
-        --bg:             #1d2128;
-        --fg:             #d9d6d1;
-        --fg-dim:         #b8b5b0;
-        --fg-muted:       #9a9893;
-        --rule:           #313b47;
-        --link:           #5db0e0;
-        --link-strong:    #9fd3f0;
-        --accent-soft:    #7aa0b8;
-        --quote:          #8fb3cc;
-        --number:         #2b333e;
-        --code-bg:        #252a32;
-        --code-fg:        #c9c6c1;
-        --nav-bg:         #14171c;
-        --nav-fg:         #7aa0b8;
-        --nav-dim:        #4b6781;
-        --nav-rule:       #2a3442;
-        --nav-hover:      #dee9ed;
-        --note-bg:        #1e2a33;
-        --note-code:      #24343f;
-        --note-fg:        #7fc0e6;
-        --tip-bg:         #222a20;
-        --tip-code:       #2a3427;
-        --tip-fg:         #9cc46a;
-        --warn-bg:        #2d2717;
-        --warn-code:      #3a321d;
-        --warn-fg:        #e3bd6e;
-        --warn-accent:    #c99a45;
-        --caution-bg:     #331f1b;
-        --caution-code:   #412823;
-        --caution-fg:     #f08a6c;
-        --important-bg:   #2a2233;
-        --important-code: #342a40;
-        --important-fg:   #c4a6ee;
+        --bg:        #181b1e;
+        --fg:        #dde2e6;
+        --fg-dim:    #c3c9cf;
+        --fg-muted:  #959ea8;
+        --rule:      #343a40;
+        --hairline:  #2a2f34;
+        --accent:    #6cc0d0;
+        --warn:      #e39a63;
+        --code-bg:   #1f2428;
+        --inline-bg: #252a2f;
+        --tint:      #1b2a2e;
+        --box-bg:    #1f2428;
         --chart-1: #4f8fe0;
         --chart-2: #e0703a;
         --chart-3: #9a7be8;
@@ -147,28 +83,23 @@
     }
 }
 
-/* Names the Vue playgrounds and comments are written against. */
+/* Names the Vue playgrounds and the About page are written against. */
 :root {
+    --link:                    var(--accent);
     --prot-color-base-bg:      var(--bg);
     --prot-color-base-fg:      var(--fg);
     --prot-color-base-dim-fg:  var(--fg-muted);
-    --prot-color-base-link-fg: var(--link);
-    --prot-color-green-fg:     var(--tip-fg);
-    --prot-color-yellow-fg:    var(--warn-fg);
-    --prot-color-red-fg:       var(--caution-fg);
-    --prot-color-magenta-fg:   var(--important-fg);
+    --prot-color-base-link-fg: var(--accent);
+    --prot-color-green-fg:     #4d7a2a;
+    --prot-color-yellow-fg:    #8a6414;
+    --prot-color-red-fg:       #a8401d;
+    --prot-color-magenta-fg:   #6b4596;
     --paper:                   var(--bg);
     --paper-raised:            var(--bg);
     --ink:                     var(--fg);
     --muted:                   var(--fg-muted);
-    --rule-dark:               var(--accent-soft);
-    --accent:                  var(--link);
+    --rule-dark:               var(--fg-muted);
     --code-rule:               var(--rule);
-    --color-note:              var(--note-fg);
-    --color-tip:               var(--tip-fg);
-    --color-warning:           var(--warn-fg);
-    --color-caution:           var(--caution-fg);
-    --color-important:         var(--important-fg);
 }
 
 /* ------------------------------------------------------------------
@@ -191,7 +122,8 @@ body {
     margin: 0;
     background: var(--bg);
     color: var(--fg);
-    font: normal 16px/24px var(--font-serif);
+    font: normal 18px/1.62 var(--font-serif);
+    font-kerning: normal;
     overflow-wrap: break-word;
 }
 
@@ -205,28 +137,30 @@ img {
 }
 
 a {
-    color: var(--link);
+    color: var(--accent);
     text-decoration: none;
-    border-bottom: solid 1px transparent;
-    transition: color 0.2s ease, border-color 0.4s ease;
 }
 a:hover {
-    border-bottom-color: var(--rule);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
 }
-a:focus-visible,
-button:focus-visible {
-    outline: 2px solid var(--link);
+:focus-visible {
+    outline: 2px solid var(--accent);
     outline-offset: 2px;
+}
+::selection {
+    background: color-mix(in srgb, var(--accent) 22%, transparent);
 }
 
 hr {
-    margin: 48px 0;
+    margin: 2em 0;
     border: 0;
     border-top: solid 1px var(--rule);
 }
 
 small {
-    font-size: 13px;
+    font-size: 0.8em;
 }
 
 abbr[title] {
@@ -237,13 +171,18 @@ abbr[title] {
 
 sub,
 sup {
-    font-size: 75%;
+    font-size: 70%;
     line-height: 0;
     position: relative;
     vertical-align: baseline;
 }
 sub { bottom: -0.25em; }
 sup { top: -0.5em; }
+
+strong,
+b {
+    font-weight: 600;
+}
 
 time {
     font-variant-numeric: tabular-nums;
@@ -265,26 +204,21 @@ time {
     top: 12px;
     left: 12px;
     z-index: 100;
-    padding: 6px 12px;
+    padding: 4px 12px;
     background: var(--fg);
     color: var(--bg);
-    font: 600 14px/24px var(--font-sans);
 }
 
 /* ------------------------------------------------------------------
    Page transitions (cross-document view transitions; browsers without
-   support just load the page).  The sidebar and top bar are captured on
-   their own, so they stay put; the rest fades out, then the new page
-   fades in, so old and new text never overlap.
+   support just load the page).  The header is captured on its own, so
+   it stays put; the rest fades out, then the new page fades in.
    ------------------------------------------------------------------ */
 
 /* The opt-in (`@view-transition`) is inline in Layout.astro's <head>. */
 
-nav.wide { view-transition-name: sidebar; }
-nav.narrow { view-transition-name: topbar; }
+.site-header { view-transition-name: site-header; }
 
-/* Shown in the moment between the old page fading out and the new one
-   fading in. */
 ::view-transition {
     background: var(--bg);
 }
@@ -298,7 +232,7 @@ nav.narrow { view-transition-name: topbar; }
     to { opacity: 0; }
 }
 @keyframes page-in {
-    from { opacity: 0; transform: translateY(6px); }
+    from { opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -310,281 +244,266 @@ nav.narrow { view-transition-name: topbar; }
 }
 
 /* ------------------------------------------------------------------
-   Navigation: the fixed sidebar (wide) and the top bar (narrow)
+   Header: the site name and a few links, quiet, above the column
    ------------------------------------------------------------------ */
 
-nav.wide,
-nav.narrow {
-    background: var(--nav-bg);
-    color: var(--nav-dim);
-    font: 300 15px/24px var(--font-sans);
+.site-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.25rem 1.5rem;
+    width: calc(100% - 3rem);
+    max-width: var(--measure);
+    margin: 0 auto;
+    padding-top: 1.75rem;
+    font: 15px/1.4 var(--font-sans);
 }
-nav a,
-nav button {
-    color: var(--nav-fg);
-    border-bottom: none;
+.site-header a,
+.site-header button {
+    color: var(--fg-muted);
 }
-nav a:hover,
-nav button:hover,
-nav a[aria-current="page"] {
-    color: var(--nav-hover);
-    border-bottom: none;
+.site-header .site-name {
+    color: var(--fg);
+    font-weight: 600;
 }
-nav button {
+.site-header a:hover,
+.site-header button:hover,
+.site-header a[aria-current="page"] {
+    color: var(--fg);
+    text-decoration: none;
+}
+.site-header nav {
+    display: flex;
+    gap: 1.25rem;
+}
+.site-header button {
     padding: 0;
     border: 0;
     background: none;
     font: inherit;
-    letter-spacing: inherit;
-    text-transform: inherit;
     cursor: pointer;
-    transition: color 0.2s ease;
-}
-
-nav .logotype {
-    display: block;
-    color: var(--nav-hover);
-    font: 600 34px/36px var(--font-serif);
-    text-align: center;
-}
-nav .logotype small {
-    display: block;
-    margin-top: 10px;
-    color: var(--nav-dim);
-    font: 400 12px/18px var(--font-sans);
-    letter-spacing: 1px;
-    text-transform: uppercase;
-}
-
-nav h3 {
-    font: 400 18px/24px var(--font-sans);
-    color: var(--nav-fg);
-}
-nav h3 small,
-nav li small {
-    float: right;
-    margin-left: 12px;
-    color: var(--nav-dim);
-}
-nav h3 small {
-    font-size: 16px;
-}
-nav li small {
-    font-size: 14px;
-}
-
-nav ul {
-    list-style-type: none;
-    margin: 6px 0 3px;
-    padding: 6px 0 4px;
-    border-top: solid 1px var(--nav-rule);
-    border-bottom: solid 1px var(--nav-rule);
-}
-nav ul.site {
-    margin-top: 24px;
-}
-
-nav .prev-next {
-    display: flow-root;
-    padding-top: 7px;
-    font: 400 12px/18px var(--font-sans);
-    text-align: center;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
-nav .prev-next .left { float: left; }
-nav .prev-next .right { float: right; }
-
-nav.wide {
-    display: none;
-}
-nav.wide .logotype {
-    padding: 55px 48px 23px;
-}
-nav.wide .contents {
-    margin: 24px 48px;
-}
-
-nav.narrow {
-    position: relative;
-    padding: 9px 0 6px;
-    text-align: center;
-}
-nav.narrow .logotype {
-    display: inline-block;
-    font-size: 22px;
-    line-height: 30px;
-}
-nav.narrow .prev,
-nav.narrow .next {
-    position: absolute;
-    top: 8px;
-    padding: 0 48px;
-    font-size: 28px;
-    line-height: 30px;
-}
-nav.narrow .prev { left: 0; }
-nav.narrow .next { right: 0; }
-nav.narrow ul.site {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0 24px;
-    margin: 2px 0 0;
-    padding: 0;
-    border: 0;
-    font: 400 12px/24px var(--font-sans);
-    letter-spacing: 1px;
-    text-transform: uppercase;
 }
 
 /* ------------------------------------------------------------------
-   Page and article
+   Page and title block
    ------------------------------------------------------------------ */
 
 .page {
-    max-width: calc(576px + 2 * 48px);
+    width: calc(100% - 3rem);
+    max-width: var(--measure);
     margin: 0 auto;
-    padding: 0 48px;
 }
 
-article {
-    position: relative;
-}
-
+/* The title under a heavy rule, as on a report's cover. */
 article h1 {
-    position: relative;
-    z-index: 2;
-    padding: 110px 0 18px;
-    font: 400 44px/48px var(--font-serif);
+    margin-top: 4rem;
+    padding-top: 1.1rem;
+    border-top: solid 5px var(--fg);
+    font: 600 2.3rem/1.15 var(--font-sans);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
 }
 
-article .number {
-    position: absolute;
-    top: 73px;
-    right: 0;
-    z-index: 1;
-    color: var(--number);
-    font: 300 72px var(--font-sans);
+/* Document facts: date, topic and reading time (and status), spread
+   across the column. */
+.docinfo {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.4rem 2.5rem;
+    margin: 1.6rem 0 2.4rem;
+    padding: 0.8rem 0;
+    border-top: solid 1px var(--rule);
+    border-bottom: solid 1px var(--rule);
+    font: 14px/1.4 var(--font-sans);
+}
+.docinfo dt {
+    color: var(--fg-muted);
 }
 
+/* Pages that are not posts: a quiet date line. */
 .post-meta {
-    margin: 0 0 24px;
-    color: var(--accent-soft);
-    font: 400 15px/24px var(--font-sans);
+    margin: 1.25rem 0 2rem;
+    color: var(--fg-muted);
+    font: 15px/1.4 var(--font-sans);
 }
-.post-meta > * + *::before {
-    content: "·";
-    margin: 0 8px;
+article h1 + .post-body {
+    margin-top: 2rem;
+}
+
+/* The abstract: a tinted box with an accent edge. */
+.abstract {
+    margin-bottom: 2.8rem;
+    padding: 1.1rem 1.4rem;
+    border-left: solid 3px var(--accent);
+    background: var(--tint);
+    font-size: 0.95em;
+}
+article .abstract h2 {
+    margin: 0 0 0.4em;
+    color: var(--accent);
+    font: 600 15px/1.4 var(--font-sans);
+}
+article .abstract p {
+    margin: 0;
+}
+article .abstract p.keywords {
+    margin-top: 0.6em;
+    color: var(--fg-muted);
+    font: 14px/1.5 var(--font-sans);
+}
+article .abstract p.keywords em {
+    font-style: normal;
+}
+
+/* Contents of a post: the numbered sections, in the sans. */
+.contents {
+    margin: -0.8rem 0 2.8rem;
+    font: 15px/1.45 var(--font-sans);
+}
+article .contents h2 {
+    margin: 0 0 0.5em;
+    color: var(--fg-muted);
+    font: 600 15px/1.4 var(--font-sans);
+}
+article .contents ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+article .contents li + li {
+    margin-top: 0.25em;
+}
+.contents li.sub {
+    padding-left: 2.6em;
+}
+.contents a {
+    display: flex;
+}
+.contents .num {
+    flex: none;
+    min-width: 2.6em;
+    color: var(--accent);
+}
+
+.post-status {
+    font-style: italic;
+}
+.post-meta .post-status {
+    color: var(--fg-muted);
 }
 .post-meta .post-status::before {
-    content: none;
+    content: ", ";
 }
 
+/* ------------------------------------------------------------------
+   Text
+   ------------------------------------------------------------------ */
+
 article p,
-article ol,
 article ul,
-article dl {
-    margin: 24px 0;
-}
 article ol,
-article ul {
-    padding: 0 0 0 24px;
+article dl {
+    margin: 0 0 1em;
+}
+article p {
+    hyphens: auto;
+    text-wrap: pretty;
+}
+article ul,
+article ol {
+    padding-left: 1.5em;
+}
+article li + li {
+    margin-top: 0.3em;
 }
 article li > ul,
 article li > ol,
 article li > p {
-    margin: 0;
+    margin: 0.3em 0 0;
+}
+article li::marker {
+    color: var(--fg-muted);
 }
 
-/* Headings.  In posts they follow the book's chapters: a semibold h2 and
-   an italic h3, each numbered "chapter . section" on the right.  Other
-   pages use the contents page's small-caps headings. */
+/* Headings in the sans, numbered in the accent in a post: "1.  Section",
+   "1.1  Subsection".  Smaller levels are unnumbered. */
 article h2 {
-    margin: 48px 0 6px;
-    font: 600 18px/24px var(--font-sans);
-    letter-spacing: 1px;
-    text-transform: uppercase;
-}
-article h2 + p,
-article h2 + ul,
-article h2 + dl {
-    margin-top: 12px;
+    margin: 2em 0 0.6em;
+    font: 600 1.3em/1.3 var(--font-sans);
+    letter-spacing: -0.01em;
+    text-wrap: balance;
 }
 article h3 {
-    margin: 48px 0 0;
-    font: italic 24px/30px var(--font-serif);
+    margin: 1.6em 0 0.5em;
+    font: 600 1.08em/1.4 var(--font-sans);
 }
 article h4,
 article h5,
 article h6 {
-    margin: 36px 0 0;
-    color: var(--fg-dim);
-    font: 600 16px/24px var(--font-sans);
-    letter-spacing: 1px;
-    text-transform: uppercase;
+    margin: 1.3em 0 0.4em;
+    font: 600 1em/1.4 var(--font-sans);
 }
 
-article.chapter .post-body {
+article.report .post-body {
     counter-reset: section subsection figure listing table demo;
 }
-article.chapter .post-body > h2 {
+article.report .post-body > h2 {
     counter-increment: section;
-    counter-reset: subsection;
-    margin: 69px 0 0;
-    padding-bottom: 3px;
-    font: 600 30px/34px var(--font-serif);
-    letter-spacing: normal;
-    text-transform: none;
+    counter-set: subsection 0;
 }
-article.chapter .post-body > h2 + p {
-    margin-top: 24px;
-}
-article.chapter .post-body > h3 {
+article.report .post-body > h3 {
     counter-increment: subsection;
-    margin-top: 71px;
-    padding-bottom: 1px;
 }
-article.chapter .post-body > h2::before,
-article.chapter .post-body > h3::before {
-    float: right;
-    margin-left: 12px;
-    font: 700 22px/34px var(--font-serif);
-    font-style: normal;
+article.report .post-body > h2::before,
+article.report .post-body > h3::before {
+    display: inline-block;
+    color: var(--accent);
 }
-article.chapter .post-body > h2::before {
-    content: var(--chapter) "\200A.\200A" counter(section);
+article.report .post-body > h2::before {
+    content: counter(section) ".";
+    min-width: 1.8em;
 }
-article.chapter .post-body > h3::before {
-    content: var(--chapter) "\200A.\200A" counter(section) "\200A.\200A" counter(subsection);
-    font: 600 16px/30px var(--font-serif);
+article.report .post-body > h3::before {
+    content: counter(section) "." counter(subsection);
+    min-width: 2.6em;
+}
+/* Endings are not numbered. */
+article.report .post-body > h2:is(#references, #literatur, #quellen, #referenzen) {
+    counter-increment: none;
+}
+article.report .post-body > h2:is(#references, #literatur, #quellen, #referenzen)::before {
+    content: none;
 }
 
 /* Headings link to themselves (src/plugins/rehype-heading-links.mjs);
    hovering shows a § in the left margin. */
+article h2,
+article h3,
+article h4 {
+    position: relative;
+}
 .heading-link,
 .heading-link:hover {
     color: inherit;
-    border-bottom: none;
+    text-decoration: none;
 }
-.heading-link::before {
+.heading-link::after {
     content: "\00A7";
     position: absolute;
-    left: -48px;
-    width: 48px;
+    left: -1.5em;
+    top: 0;
+    width: 1.5em;
     color: transparent;
+    font-weight: 400;
     font-style: normal;
     text-align: center;
     transition: color 0.2s ease;
 }
-.heading-link:hover::before,
-.heading-link:focus-visible::before {
-    color: var(--rule);
-}
-
-strong,
-b {
-    font-weight: 700;
+.heading-link:hover::after,
+.heading-link:focus-visible::after {
+    color: var(--fg-muted);
 }
 
 /* ------------------------------------------------------------------
@@ -594,169 +513,153 @@ b {
 code,
 kbd,
 samp {
-    padding: 2px;
-    color: var(--fg-muted);
     font-family: var(--font-mono);
-    font-size: 0.9375em;
+    font-size: 0.84em;
 }
-strong code {
-    color: inherit;
-    font-weight: bold;
-}
-a code {
-    color: var(--link);
+:not(pre) > code {
+    padding: 0.1em 0.3em;
+    border-radius: 3px;
+    background: var(--inline-bg);
 }
 
+/* Listings in a tinted box with a hairline border.  Lines are never
+   wrapped; a long one scrolls sideways instead. */
 pre,
 pre.astro-code {
-    margin: 12px -12px;
-    padding: 12px;
-    border-radius: 3px;
+    margin: 1.2em 0;
+    padding: 0.9rem 1rem;
+    border: solid 1px var(--rule);
     background: var(--code-bg) !important;
-    color: var(--code-fg);
-    font: normal 13px/20px var(--font-mono);
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
+    color: var(--fg);
+    font: normal 14px/1.6 var(--font-mono);
+    white-space: pre;
+    overflow-x: auto;
 }
 pre code {
     padding: 0;
-    color: inherit;
     font: inherit;
+    background: none;
 }
 
 /* Shiki: light token colours inline, the `--shiki-dark` colours in dark
-   mode. */
+   mode.  With two themes Shiki passes bold and italic as variables. */
+.astro-code span[style] {
+    font-weight: var(--shiki-light-font-weight, inherit);
+    font-style: var(--shiki-light-font-style, inherit);
+}
 @media screen and (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) .astro-code,
     :root:not([data-theme="light"]) .astro-code span[style] {
         color: var(--shiki-dark) !important;
+        font-weight: var(--shiki-dark-font-weight, inherit);
+        font-style: var(--shiki-dark-font-style, inherit);
     }
 }
 @media screen {
     :root[data-theme="dark"] .astro-code,
     :root[data-theme="dark"] .astro-code span[style] {
         color: var(--shiki-dark) !important;
+        font-weight: var(--shiki-dark-font-weight, inherit);
+        font-style: var(--shiki-dark-font-style, inherit);
     }
 }
 
 /* ------------------------------------------------------------------
-   Quotes, boxes, tables
+   Quotes, callouts, tables
    ------------------------------------------------------------------ */
 
+/* A quotation: set off by a rule on the left. */
 blockquote {
-    position: relative;
-    margin: 29px 0 31px;
-}
-blockquote::before,
-blockquote::after {
-    position: absolute;
-    top: -20px;
-    color: var(--rule);
-    font: italic 72px var(--font-serif);
-}
-blockquote::before {
-    content: "\201C";
-    left: -7px;
-}
-blockquote::after {
-    content: "\201D";
-    right: 8px;
+    margin: 1.2em 0;
+    padding-left: 1.2em;
+    border-left: solid 3px var(--rule);
+    color: var(--fg-dim);
 }
 article blockquote p {
-    margin: 0 48px;
-    color: var(--quote);
-    font: italic 24px/36px var(--font-serif);
+    margin: 0;
 }
 article blockquote p + p {
-    margin-top: 12px;
-}
-blockquote p em {
-    font-style: normal;
+    margin-top: 0.5em;
 }
 /* A closing "— Author" line. */
 article blockquote p:has(> cite) {
-    color: var(--accent-soft);
-    font-size: 18px;
-    font-style: normal;
-    text-align: right;
+    margin-top: 0.4em;
+    color: var(--fg-muted);
+    font: 15px/1.5 var(--font-sans);
 }
 blockquote cite {
     font-style: normal;
 }
-/* The dash comes with the <cite>, pale like the book's. */
 blockquote cite::before {
     content: "\2014\00A0";
-    color: var(--rule);
 }
 blockquote cite em {
     font-style: italic;
 }
 
-/* GitHub alerts as the book's boxes. */
+/* GitHub alerts: tinted like the abstract, the title in the sans. */
 .markdown-alert {
-    margin: 24px -12px;
-    padding: 12px;
-    border-radius: 3px;
-    background: var(--alert-bg);
-    color: var(--fg-dim);
-    font: normal 16px/24px var(--font-sans);
+    margin: 1.2em 0;
+    padding: 0.8em 1em;
+    border-left: solid 3px var(--accent);
+    background: var(--tint);
+    font-size: 0.95em;
+}
+.markdown-alert-warning,
+.markdown-alert-caution {
+    border-left-color: var(--warn);
 }
 .markdown-alert > * {
     margin: 0;
 }
 .markdown-alert > * + * {
-    margin-top: 12px;
+    margin-top: 0.5em;
 }
 .markdown-alert-title {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    color: var(--alert-fg);
-    font: 600 16px/24px var(--font-sans);
-    letter-spacing: 1px;
-    text-transform: uppercase;
+    color: var(--accent);
+    font: 600 15px/1.4 var(--font-sans);
 }
-.markdown-alert code {
-    border-radius: 2px;
-    background: var(--alert-code);
+.markdown-alert-warning .markdown-alert-title,
+.markdown-alert-caution .markdown-alert-title {
+    color: var(--warn);
+}
+.markdown-alert-title svg {
+    display: none;
 }
 .markdown-alert pre,
 .markdown-alert pre.astro-code {
-    margin: 12px 0 0;
-    background: var(--alert-code) !important;
+    margin: 0.5em 0 0;
 }
-.markdown-alert pre code {
-    background: none;
-}
-.markdown-alert-note      { --alert-bg: var(--note-bg);      --alert-code: var(--note-code);      --alert-fg: var(--note-fg); }
-.markdown-alert-tip       { --alert-bg: var(--tip-bg);       --alert-code: var(--tip-code);       --alert-fg: var(--tip-fg); }
-.markdown-alert-important { --alert-bg: var(--important-bg); --alert-code: var(--important-code); --alert-fg: var(--important-fg); }
-.markdown-alert-warning   { --alert-bg: var(--warn-bg);      --alert-code: var(--warn-code);      --alert-fg: var(--warn-fg); }
-.markdown-alert-caution   { --alert-bg: var(--caution-bg);   --alert-code: var(--caution-code);   --alert-fg: var(--caution-fg); }
 
+/* Tables in the sans: a rule above and below, hairlines between rows,
+   no vertical lines. */
 table {
     width: 100%;
-    margin: 24px 0;
+    margin: 1.2em 0;
     border-collapse: collapse;
+    border-top: solid 1.5px var(--fg);
+    border-bottom: solid 1.5px var(--fg);
+    font: 15px/1.45 var(--font-sans);
     font-variant-numeric: tabular-nums;
 }
 thead {
-    font: 700 15px var(--font-serif);
+    border-bottom: solid 1px var(--fg);
 }
 th {
-    padding: 3px 0 0;
-    border-bottom: solid 1px var(--accent-soft);
+    padding: 0.45em 0;
+    font-weight: 600;
     text-align: left;
 }
 td {
-    padding: 3px 0 0;
-    border-bottom: solid 1px var(--rule);
-    line-height: 22px;
+    padding: 0.4em 0;
     vertical-align: top;
+}
+tbody tr + tr {
+    border-top: solid 1px var(--hairline);
 }
 th + th,
 td + td {
-    padding-left: 12px;
+    padding-left: 1em;
 }
 
 /* ------------------------------------------------------------------
@@ -767,15 +670,13 @@ td + td {
     counter-reset: figure listing table demo;
 }
 article figure {
-    margin: 24px 0;
+    margin: 1.4em 0;
 }
 figure img,
 p > img {
     display: block;
     max-width: 100%;
-}
-figure.figure img {
-    margin: 0 auto 8px;
+    margin: 0 auto;
 }
 figure.figure { counter-increment: figure; }
 figure.listing { counter-increment: listing; }
@@ -784,23 +685,21 @@ figure.demo { counter-increment: demo; }
 
 figure.listing pre,
 figure.listing pre.astro-code {
-    margin: 0 -12px;
+    margin: 0;
 }
 figure.table table {
     margin: 0;
 }
 
+/* Captions in the sans, the label in the text colour. */
 figcaption {
-    margin-top: 8px;
+    margin-top: 0.6em;
     color: var(--fg-muted);
-    font: normal 14px/20px var(--font-serif);
+    font: 14px/1.45 var(--font-sans);
 }
+/* Table captions go above. */
 figure.table figcaption {
-    margin: 0 0 8px;
-}
-figure.listing figcaption,
-figure.demo figcaption {
-    margin-top: 12px;
+    margin: 0 0 0.6em;
 }
 figcaption::before {
     color: var(--fg);
@@ -810,21 +709,21 @@ figure.figure figcaption::before { content: "Figure " counter(figure) ". "; }
 figure.listing figcaption::before { content: "Listing " counter(listing) ". "; }
 figure.table figcaption::before { content: "Table " counter(table) ". "; }
 figure.demo figcaption::before { content: "Demo " counter(demo) ". "; }
+:lang(de) figure.figure figcaption::before { content: "Abbildung " counter(figure) ". "; }
+:lang(de) figure.table figcaption::before { content: "Tabelle " counter(table) ". "; }
 
 /* Line-art figures (dark strokes on transparent) need a light card in
    dark mode. */
 @media screen and (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) figure.figure img {
         padding: 12px;
-        border-radius: 3px;
-        background: #f4f1e9;
+        background: #f4f5f6;
     }
 }
 @media screen {
     :root[data-theme="dark"] figure.figure img {
         padding: 12px;
-        border-radius: 3px;
-        background: #f4f1e9;
+        background: #f4f5f6;
     }
 }
 
@@ -848,35 +747,37 @@ figure.demo figcaption::before { content: "Demo " counter(demo) ". "; }
     object-fit: contain;
 }
 
-/* Interactive demos in MDX posts (src/components/Demo.astro): a tinted
-   band like a code block.  The controls are shared by the Vue
-   components in src/components/vue. */
+/* Interactive demos in MDX posts (src/components/Demo.astro): a framed
+   box.  The controls are shared by the Vue components in
+   src/components/vue. */
 .demo-body {
-    margin: 0 -12px;
-    padding: 12px;
-    border-radius: 3px;
-    background: var(--code-bg);
-    font: normal 15px/22px var(--font-sans);
+    padding: 0.8em 0.9em;
+    border: solid 1px var(--rule);
+    background: var(--box-bg);
+    font: normal 15px/1.45 var(--font-sans);
+}
+.demo-body p {
+    text-indent: 0;
+    text-align: left;
 }
 .demo-body button {
-    padding: 4px 10px;
-    border: 0;
+    padding: 3px 10px;
+    border: solid 1px var(--fg-muted);
     border-radius: 3px;
-    background: var(--note-bg);
-    color: var(--link);
-    font: 600 12px/18px var(--font-sans);
-    letter-spacing: 1px;
-    text-transform: uppercase;
+    background: var(--bg);
+    color: var(--fg);
+    font: 600 13px/18px var(--font-sans);
     cursor: pointer;
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 .demo-body button.primary {
-    background: var(--link);
+    border-color: var(--accent);
+    background: var(--accent);
     color: var(--bg);
 }
 .demo-body button:hover {
-    background: var(--rule);
-    color: var(--link-strong);
+    background: var(--inline-bg);
+    color: var(--fg);
 }
 .demo-body button:disabled {
     cursor: wait;
@@ -884,7 +785,7 @@ figure.demo figcaption::before { content: "Demo " counter(demo) ". "; }
 }
 .demo-body input[type="range"],
 .demo-body input[type="checkbox"] {
-    accent-color: var(--link);
+    accent-color: var(--accent);
 }
 .demo-hint {
     margin: 0;
@@ -893,14 +794,14 @@ figure.demo figcaption::before { content: "Demo " counter(demo) ". "; }
 
 /* D2 diagrams rendered by src/plugins/remark-d2.mjs. */
 .d2-diagram {
-    margin: 24px 0;
+    margin: 1.4em 0;
     overflow-x: auto;
 }
 .d2-diagram > svg {
     display: block;
     max-width: 100%;
     height: auto;
-    margin-bottom: 8px;
+    margin: 0 auto 0.4em;
 }
 
 /* Charts (src/components/Chart.astro).  The 960px drawing scales with
@@ -913,16 +814,17 @@ figure.chart svg {
     overflow: visible;
     color: var(--fg-muted);
     font-family: var(--font-sans);
-    font-size: 12px;
+    font-size: 13px;
 }
 .chart-legend {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 0 20px;
     margin: 0 0 8px;
     padding: 0;
     list-style: none;
-    font: 400 14px/24px var(--font-sans);
+    font: 14px/1.4 var(--font-sans);
 }
 article .chart-legend {
     margin: 0 0 8px;
@@ -933,70 +835,92 @@ article .chart-legend {
     align-items: center;
     gap: 6px;
 }
+article .chart-legend li + li {
+    margin-top: 0;
+}
 .chart-swatch {
     width: 14px;
-    height: 4px;
-    border-radius: 2px;
+    height: 3px;
 }
 .chart-table {
     margin-top: 8px;
-    font: 400 14px/20px var(--font-sans);
+    font: 14px/1.4 var(--font-sans);
 }
 .chart-table summary {
-    color: var(--link);
+    color: var(--accent);
     cursor: pointer;
 }
 .chart-table table {
     margin: 8px 0 0;
 }
 
+/* Wide figures: allowed to grow past the column on wide screens. */
+@media screen and (min-width: 1100px) {
+    article .wide {
+        width: min(54rem, calc(100vw - 4rem));
+        max-width: none;
+        margin-left: 50%;
+        transform: translateX(-50%);
+    }
+    /* The caption stays as wide as the text. */
+    article .wide > figcaption {
+        max-width: var(--measure);
+        margin-inline: auto;
+    }
+}
+
 /* ------------------------------------------------------------------
    Footnotes and bibliography
    ------------------------------------------------------------------ */
 
+/* Notes at the end, under a hairline, without a heading. */
 .footnotes {
-    margin-top: 48px;
-    padding-top: 12px;
+    margin-top: 3em;
+    padding-top: 0.9em;
     border-top: solid 1px var(--rule);
-    font: normal 14px/20px var(--font-serif);
+    font-size: 0.86em;
+    line-height: 1.5;
 }
 article .footnotes h2 {
-    margin: 0 0 6px;
-    color: var(--accent-soft);
-    font-size: 13px;
+    position: absolute;
+    clip: rect(1px, 1px, 1px, 1px);
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
 }
 article .footnotes ol {
     margin: 0;
-    padding-left: 20px;
+    padding-left: 1.4em;
 }
 article .footnotes li + li {
-    margin-top: 8px;
+    margin-top: 0.4em;
 }
 article .footnotes p {
     margin: 0;
 }
 a[data-footnote-ref] {
+    padding: 0 0.1em;
     font-family: var(--font-sans);
-    font-weight: 600;
 }
 .data-footnote-backref {
-    border-bottom: none;
+    text-decoration: none;
 }
 
 /* rehype-citation (Vancouver / numeric CSL), as a hanging-indent list. */
 .csl-bib-body {
-    margin: 24px 0;
-    font: normal 14px/20px var(--font-serif);
+    margin: 1em 0;
+    font-size: 0.88em;
+    line-height: 1.5;
 }
 .csl-entry {
     display: flex;
-    gap: 8px;
-    margin-bottom: 8px;
+    gap: 0.6em;
+    margin-bottom: 0.4em;
 }
 .csl-left-margin {
     flex: 0 0 auto;
-    min-width: 28px;
-    color: var(--accent-soft);
+    min-width: 1.8em;
     text-align: right;
 }
 .csl-right-inline {
@@ -1005,57 +929,39 @@ a[data-footnote-ref] {
 }
 
 /* ------------------------------------------------------------------
-   Post list (home, blog), like the book's table of contents
+   Post list (home, blog): a register, one row per post
    ------------------------------------------------------------------ */
 
 article ul.post-list {
-    margin: 12px 0 24px;
+    margin: 0.6em 0 2rem;
     padding: 0;
     list-style: none;
+    border-bottom: solid 1px var(--rule);
 }
-.post-list li {
-    position: relative;
-    padding-left: 36px;
+article .post-list li {
+    margin: 0;
+    padding: 0.9em 0;
+    border-top: solid 1px var(--rule);
 }
-.post-list li + li {
-    margin-top: 18px;
+.post-list .entry {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1.5em;
+    font-family: var(--font-sans);
 }
-.post-list .num {
-    position: absolute;
-    left: 0;
-    color: var(--accent-soft);
-    font: 400 16px/24px var(--font-sans);
-    letter-spacing: 1px;
-}
-.post-list a {
-    font: 600 17px/24px var(--font-sans);
+.post-list .entry a {
+    font-weight: 600;
 }
 .post-list time {
-    float: right;
-    margin-left: 12px;
-    color: var(--accent-soft);
-    font: 400 14px/24px var(--font-sans);
+    flex: none;
+    color: var(--fg-muted);
+    font-size: 14px;
 }
 article .post-list p {
-    margin: 0;
+    margin: 0.2em 0 0;
     color: var(--fg-dim);
-}
-
-.post-status {
-    display: inline-block;
-    margin-left: 8px;
-    padding: 0 6px;
-    border-radius: 3px;
-    background: var(--warn-bg);
-    color: var(--warn-accent);
-    font: 600 11px/18px var(--font-sans);
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    vertical-align: 2px;
-}
-.post-status-draft {
-    background: var(--caution-bg);
-    color: var(--caution-fg);
+    font-size: 0.92em;
 }
 
 /* ------------------------------------------------------------------
@@ -1063,181 +969,88 @@ article .post-list p {
    ------------------------------------------------------------------ */
 
 article footer {
-    position: relative;
-    margin: 48px 0;
-    padding-top: 48px;
+    margin: 4rem 0 3rem;
+    padding-top: 1.2rem;
     border-top: solid 1px var(--rule);
-    color: var(--accent-soft);
-    font: 400 15px/24px var(--font-sans);
-    text-align: center;
+    font: 15px/1.45 var(--font-sans);
 }
-article footer a,
-article footer a:hover {
-    border: none;
+.prev-next {
+    display: flex;
+    justify-content: space-between;
+    gap: 2em;
+    margin-bottom: 2.5rem;
 }
-article footer .next {
-    position: absolute;
-    top: -13px;
-    right: 0;
-    max-width: 100%;
-    padding-left: 4px;
-    background: var(--bg);
-    font: 400 17px/24px var(--font-sans);
-    letter-spacing: 1px;
+.prev-next a {
+    max-width: 48%;
+}
+.prev-next .next {
+    margin-left: auto;
     text-align: right;
-    text-transform: uppercase;
 }
-article footer .next:hover {
-    color: var(--link-strong);
+.prev-next small {
+    display: block;
+    color: var(--fg-muted);
+    font-size: 13px;
+}
+.colophon {
+    color: var(--fg-muted);
+    font-size: 14px;
 }
 
 /* ------------------------------------------------------------------
-   Breakpoints (the book's: 1344, 630 and 580px)
+   Small screens
    ------------------------------------------------------------------ */
 
-@media screen and (min-width: 1344px) {
-    nav.wide {
-        display: block;
-        position: fixed;
-        top: 0;
-        bottom: 0;
-        left: 0;
-        width: 336px;
-        overflow-y: auto;
+@media screen and (max-width: 600px) {
+    body {
+        font-size: 16.5px;
     }
-    nav.narrow {
+    .site-header,
+    .page {
+        width: calc(100% - 2.5rem);
+    }
+    article h1 {
+        margin-top: 2.5rem;
+        font-size: 1.75rem;
+    }
+    .docinfo {
+        gap: 0.4rem 1.75rem;
+    }
+    .abstract {
+        padding: 0.9rem 1rem;
+    }
+    pre,
+    pre.astro-code {
+        margin-inline: -0.5rem;
+        padding: 0.8rem;
+        font-size: 13px;
+    }
+    .heading-link::after {
         display: none;
     }
-    .page {
-        width: 912px;
-        max-width: none;
-        margin: 0 auto 0 384px;
-        padding: 0;
-    }
-    article {
-        width: 576px;
-    }
-    article h1 {
-        padding: 109px 0 19px;
-        font-size: 48px;
-    }
-    article .number {
-        top: 50px;
-        right: auto;
-        left: 624px;
-        font-size: 96px;
-    }
-    /* Opt-in wide figures (images, D2 diagrams, charts) take the empty
-       right margin too, like the book's `img.wide`. */
-    article .wide {
-        width: 912px;
-        max-width: none;
-    }
-}
-
-@media screen and (max-width: 630px) {
-    .page {
-        padding: 0 24px;
-    }
-    nav.narrow .prev,
-    nav.narrow .next {
-        padding: 0 24px;
-    }
-    .heading-link::before {
-        left: -24px;
-        width: 24px;
-    }
-    article footer {
-        padding-top: 24px;
-    }
-    article footer .next {
-        position: static;
-        display: block;
-        margin: 0 0 24px;
-        padding: 0;
-        font-size: 15px;
-    }
-}
-
-@media screen and (max-width: 580px) {
-    body {
-        font-size: 15px;
-        line-height: 22px;
-    }
-    article h1 {
-        padding: 100px 0 14px;
-        font-size: 36px;
-        line-height: 40px;
-    }
-    article .number {
-        top: 61px;
-    }
-    article p,
-    article ol,
-    article ul,
-    article dl {
-        margin: 22px 0;
-    }
-    article ol,
-    article ul {
-        padding-left: 22px;
-    }
-    article.chapter .post-body > h2 {
-        margin-top: 64px;
-        padding-bottom: 2px;
-        font-size: 22px;
-        line-height: 26px;
-    }
-    article.chapter .post-body > h3 {
-        margin-top: 64px;
-        font-size: 20px;
-        line-height: 26px;
-    }
-    article.chapter .post-body > h2::before {
-        font-size: 18px;
-        line-height: 26px;
-    }
-    article.chapter .post-body > h3::before {
-        line-height: 26px;
-    }
-    blockquote {
-        margin: 27px 0 28px;
-    }
-    blockquote::before,
-    blockquote::after {
-        top: -17px;
-        font-size: 52px;
-    }
-    article blockquote p {
-        margin: 0 22px;
-        font-size: 20px;
-        line-height: 33px;
-    }
-    .post-list time {
-        float: none;
-        display: block;
-        margin: 0;
+    .post-list .entry {
+        flex-wrap: wrap;
+        gap: 0 1em;
     }
 }
 
 @media print {
-    nav,
+    .site-header,
     .skip-link,
-    .correspondence,
-    article .number {
+    .prev-next,
+    .theme-toggle {
         display: none;
+    }
+    body {
+        font-size: 10.5pt;
     }
     .page {
         width: auto;
         max-width: none;
         margin: 0;
-        padding: 0;
-    }
-    article {
-        width: auto;
     }
     article h1 {
-        padding-top: 0;
+        margin-top: 0;
     }
     pre,
     table,

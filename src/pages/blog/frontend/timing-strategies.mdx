@@ -4,10 +4,18 @@ title: Timing Strategies
 description: Debouncing, throttling, and the other ways we decide when expensive work is allowed to run.
 date: "2025-06-23"
 author: Moamen Hredeen
+abstract: >-
+  Browsers fire events far more often than an application needs to react.
+  This post compares the strategies that decide which calls run and when:
+  debounce waits for silence, throttle keeps a steady pace,
+  requestAnimationFrame follows the paint cycle, batching groups work,
+  requestIdleCallback defers it, and AbortController cancels work that is
+  no longer needed. Interactive demos run each one on the same burst of
+  events.
 tags:
-  - Frontend
-  - Patterns
-  - Performance
+  - frontend
+  - performance
+  - design patterns
   - Vue
 ---
 

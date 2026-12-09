@@ -1,0 +1,62 @@
+---
+import Layout from "@layouts/Layout.astro";
+import { projects, statuses, type Status } from "../data/projects";
+
+// One register in the post list's style, ordered by status: what is
+// being worked on first, archived projects last.
+const order = Object.keys(statuses) as Status[];
+const sorted = projects
+    .map((project, i) => ({ project, i }))
+    .sort((a, b) => order.indexOf(a.project.status) - order.indexOf(b.project.status) || a.i - b.i)
+    .map(({ project }) => project);
+---
+
+<Layout
+    title="Work"
+    description="Open-source work by Moamen Hredeen: tools built to use, and exercises built to learn."
+>
+    <p>
+        My projects on GitHub: tools and applications built to be used,
+        and learning projects, where I work through a book, a puzzle series
+        or a technique.
+    </p>
+    <ul class="post-list project-list">
+        {sorted.map(({ name, url, language, kind, status, description }) => (
+            <li>
+                <div class="entry">
+                    <a href={url}>{name}</a>
+                    <span class={`status status-${status}`}>{statuses[status]}</span>
+                </div>
+                <p>{description}</p>
+                <p class="project-meta">
+                    {language}{kind === "learn" && ", learning project"}
+                </p>
+            </li>
+        ))}
+    </ul>
+</Layout>
+
+<style>
+    /* The status where the post list has its date: work in progress in
+       the accent, finished work in the text colour, the rest muted. */
+    .status {
+        flex: none;
+        color: var(--fg-muted);
+        font-size: 14px;
+    }
+    .status-active,
+    .status-early {
+        color: var(--accent);
+    }
+    .status-done {
+        color: var(--fg);
+    }
+    .status-archived {
+        font-style: italic;
+    }
+    .post-list p.project-meta {
+        margin-top: 0.3em;
+        color: var(--fg-muted);
+        font: 14px/1.4 var(--font-sans);
+    }
+</style>
