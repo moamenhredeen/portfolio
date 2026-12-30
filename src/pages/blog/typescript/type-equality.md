@@ -1,8 +1,9 @@
 ---
-layout: '@layouts/PostLayout.astro'
+layout: "@layouts/PostLayout.astro"
 title: Type Equality in TypeScript
-description: TypeScript's simple mutual assignability approach to type equality fails in several edge cases 
-  including union distribution and special types. The robust solution uses a function signature comparison trick 
+description:
+  TypeScript's simple mutual assignability approach to type equality fails in several edge cases
+  including union distribution and special types. The robust solution uses a function signature comparison trick
   that leverages structural type checking for precise type identity comparison.
 date: "2025-06-01"
 author: Moamen Hredeen
@@ -25,7 +26,7 @@ Comparing types in TypeScript isn't as straightforward as it might seem. While t
 The most obvious way to check type equality is using mutual assignability:
 
 ```typescript caption="The naive mutual-assignability check"
-type IsEqual<T, U> = T extends U ? U extends T ? true : false : false
+type IsEqual<T, U> = T extends U ? (U extends T ? true : false) : false;
 ```
 
 This works by checking if `T` can be assigned to `U` and vice versa. Writing $A <: B$ for "$A$ is assignable to $B$", the check is really asking:
@@ -43,18 +44,18 @@ Unfortunately, this approach has several critical flaws.
 Conditional types distribute over union types when the type parameter appears "naked" in the extends clause:
 
 ```typescript caption="Union distribution collapses the answer to boolean"
-type IsEqual<T, U> = T extends U ? U extends T ? true : false : false
+type IsEqual<T, U> = T extends U ? (U extends T ? true : false) : false;
 
-type Test1 = IsEqual<'a' | 'b', 'a' | 'b'>  // Expected: true, Got: boolean
-type Test2 = IsEqual<'a' | 'b', 'a'>        // Expected: false, Got: boolean  
-type Test3 = IsEqual<'a', 'a' | 'b'>        // Expected: false, Got: boolean
+type Test1 = IsEqual<"a" | "b", "a" | "b">; // Expected: true, Got: boolean
+type Test2 = IsEqual<"a" | "b", "a">; // Expected: false, Got: boolean
+type Test3 = IsEqual<"a", "a" | "b">; // Expected: false, Got: boolean
 ```
 
 When `T = 'a' | 'b'`, TypeScript distributes the conditional type:
 
 ```typescript caption="How the conditional distributes over the union"
 // This becomes:
-('a' extends U ? U extends 'a' ? true : false : false) | 
+('a' extends U ? U extends 'a' ? true : false : false) |
 ('b' extends U ? U extends 'b' ? true : false : false)
 ```
 
@@ -65,11 +66,11 @@ The result is a union of `true` and `false`, which simplifies to `boolean` inste
 Wrap type parameters in tuples to prevent distribution:
 
 ```typescript caption="Wrapping in tuples prevents distribution"
-type IsEqual<T, U> = [T] extends [U] ? [U] extends [T] ? true : false : false
+type IsEqual<T, U> = [T] extends [U] ? ([U] extends [T] ? true : false) : false;
 
-type Test1 = IsEqual<'a' | 'b', 'a' | 'b'>  // true
-type Test2 = IsEqual<'a' | 'b', 'a'>        // false
-type Test3 = IsEqual<'a', 'a' | 'b'>        // false
+type Test1 = IsEqual<"a" | "b", "a" | "b">; // true
+type Test2 = IsEqual<"a" | "b", "a">; // false
+type Test3 = IsEqual<"a", "a" | "b">; // false
 ```
 
 This fixes the distribution problem, but there are still many other edge cases that make the simple approach unreliable.
@@ -79,15 +80,15 @@ This fixes the distribution problem, but there are still many other edge cases t
 The simple extends-based approach fails with TypeScript's special types:
 
 ```typescript caption="any and never still slip past the check"
-type IsEqual<T, U> = [T] extends [U] ? [U] extends [T] ? true : false : false
+type IsEqual<T, U> = [T] extends [U] ? ([U] extends [T] ? true : false) : false;
 
 // 'any' is both assignable to everything AND everything is assignable to it
-type Test1 = IsEqual<any, string>     // true, should be false
-type Test2 = IsEqual<string, any>     // true, should be false
+type Test1 = IsEqual<any, string>; // true, should be false
+type Test2 = IsEqual<string, any>; // true, should be false
 
-// 'never' extends all types  
-type Test3 = IsEqual<never, string>   // true, should be false
-type Test4 = IsEqual<string, never>   // false
+// 'never' extends all types
+type Test3 = IsEqual<never, string>; // true, should be false
+type Test4 = IsEqual<string, never>; // false
 ```
 
 # Object type normalization
@@ -95,24 +96,27 @@ type Test4 = IsEqual<string, never>   // false
 TypeScript internally normalizes intersection types, leading to inconsistent results:
 
 ```typescript caption="Intersections compare inconsistently with object literals"
-type IsEqual<T, U> = [T] extends [U] ? [U] extends [T] ? true : false : false
+type IsEqual<T, U> = [T] extends [U] ? ([U] extends [T] ? true : false) : false;
 
-type A = { a: 1 } & { b: 2 }  // Intersection
-type B = { a: 1; b: 2 }       // Object literal
+// Intersection
+type A = { a: 1 } & { b: 2 };
+// Object literal
+type B = { a: 1; b: 2 };
 
-type Test = IsEqual<A, B>  // Inconsistent - depends on internal normalization timing
+// Inconsistent - depends on internal normalization timing
+type Test = IsEqual<A, B>;
 ```
 
 # Readonly and optional property differences
 
 ```typescript caption="Readonly and optional property differences"
-type IsEqual<T, U> = [T] extends [U] ? [U] extends [T] ? true : false : false
+type IsEqual<T, U> = [T] extends [U] ? ([U] extends [T] ? true : false) : false;
 
 // Readonly differences
-type Test1 = IsEqual<{ readonly a: string }, { a: string }>  // false
+type Test1 = IsEqual<{ readonly a: string }, { a: string }>; // false
 
-// Optional vs undefined union  
-type Test2 = IsEqual<{ a?: number }, { a: number | undefined }>  // false
+// Optional vs undefined union
+type Test2 = IsEqual<{ a?: number }, { a: number | undefined }>; // false
 
 // But assignability works in one direction:
 // { readonly a: string } extends { a: string } = true
@@ -122,19 +126,19 @@ type Test2 = IsEqual<{ a?: number }, { a: number | undefined }>  // false
 # Function overload order
 
 ```typescript caption="Overload order changes the result"
-type IsEqual<T, U> = [T] extends [U] ? [U] extends [T] ? true : false : false
+type IsEqual<T, U> = [T] extends [U] ? ([U] extends [T] ? true : false) : false;
 
 type A = {
   (x: string): number;
   (x: number): string;
-}
+};
 
 type B = {
-  (x: number): string;  // Different order!
+  (x: number): string; // Different order!
   (x: string): number;
-}
+};
 
-type Test = IsEqual<A, B>  // false - overload order matters
+type Test = IsEqual<A, B>; // false - overload order matters
 ```
 
 # The robust solution: the function signature trick
@@ -142,10 +146,10 @@ type Test = IsEqual<A, B>  // false - overload order matters
 The most reliable approach uses a clever function signature comparison:[^signature-trick]
 
 ```typescript caption="The function-signature equality check"
-type IsEqual<T, U> = 
-  (<G>() => G extends T ? 1 : 2) extends (<G>() => G extends U ? 1 : 2) 
-    ? true 
-    : false
+type IsEqual<T, U> =
+  (<G>() => G extends T ? 1 : 2) extends <G>() => G extends U ? 1 : 2
+    ? true
+    : false;
 ```
 
 ## How it works
@@ -170,28 +174,28 @@ The function signature approach handles all the edge cases more reliably because
 ## Testing the solution
 
 ```typescript caption="The signature check across every earlier case"
-type IsEqual<T, U> = 
-  (<G>() => G extends T ? 1 : 2) extends (<G>() => G extends U ? 1 : 2) 
-    ? true 
-    : false
+type IsEqual<T, U> =
+  (<G>() => G extends T ? 1 : 2) extends <G>() => G extends U ? 1 : 2
+    ? true
+    : false;
 
 // Union types
-type Test1 = IsEqual<'a' | 'b', 'a' | 'b'>     // true
-type Test2 = IsEqual<'a' | 'b', 'a'>           // false
+type Test1 = IsEqual<"a" | "b", "a" | "b">; // true
+type Test2 = IsEqual<"a" | "b", "a">; // false
 
 // Special types
-type Test3 = IsEqual<any, string>              // false
-type Test4 = IsEqual<never, string>            // false
+type Test3 = IsEqual<any, string>; // false
+type Test4 = IsEqual<never, string>; // false
 
-// Object types  
-type Test5 = IsEqual<{a: 1}, {a: 1}>           // true
-type Test6 = IsEqual<{a: 1}, {a: 1, b?: never}> // false
+// Object types
+type Test5 = IsEqual<{ a: 1 }, { a: 1 }>; // true
+type Test6 = IsEqual<{ a: 1 }, { a: 1; b?: never }>; // false
 
 // Intersection vs object (after normalization)
-type Test7 = IsEqual<{a: 1} & {b: 2}, {a: 1, b: 2}> // true
+type Test7 = IsEqual<{ a: 1 } & { b: 2 }, { a: 1; b: 2 }>; // true
 
 // Readonly differences
-type Test8 = IsEqual<{readonly a: string}, {a: string}> // false
+type Test8 = IsEqual<{ readonly a: string }, { a: string }>; // false
 ```
 
 # Conclusion

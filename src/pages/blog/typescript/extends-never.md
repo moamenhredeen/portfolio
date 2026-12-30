@@ -1,7 +1,8 @@
 ---
-layout: '@layouts/PostLayout.astro'
+layout: "@layouts/PostLayout.astro"
 title: Extends never
-description: Examines why keyof T extends never in TypeScript's DeepReadonly is problematic—it fails on union types. 
+description:
+  Examines why keyof T extends never in TypeScript's DeepReadonly is problematic—it fails on union types.
   Shows that mapped types handle primitives automatically, making the conditional check unnecessary and error-prone.
 date: "2025-06-23"
 author: Moamen Hredeen
@@ -21,7 +22,9 @@ tags:
 When examining TypeScript utility types, you might encounter this implementation of `DeepReadonly`:
 
 ```ts caption="The DeepReadonly with the questionable keyof check"
-type DeepReadonly<T> = keyof T extends never ? T : { readonly [k in keyof T]: DeepReadonly<T[k]> };
+type DeepReadonly<T> = keyof T extends never
+  ? T
+  : { readonly [k in keyof T]: DeepReadonly<T[k]> };
 ```
 
 The `keyof T extends never` check might seem puzzling at first [@so-extends-never]. Let's break down what it does and why it's problematic.
@@ -35,14 +38,14 @@ Here's how it behaves with different types:
 ```ts caption="How keyof T extends never behaves across types"
 type HasNoKeys<T> = keyof T extends never ? true : false;
 
-type Test1 = HasNoKeys<{ a: string }>           // false - has key "a"
-type Test2 = HasNoKeys<{}>                      // true - empty object
-type Test3 = HasNoKeys<object>                  // true - no specific keys
-type Test4 = HasNoKeys<string>                  // false - has methods like "charAt"
-type Test5 = HasNoKeys<{ a: string } | { b: string }> // true - no common keys!
+type Test1 = HasNoKeys<{ a: string }>; // false - has key "a"
+type Test2 = HasNoKeys<{}>; // true - empty object
+type Test3 = HasNoKeys<object>; // true - no specific keys
+type Test4 = HasNoKeys<string>; // false - has methods like "charAt"
+type Test5 = HasNoKeys<{ a: string } | { b: string }>; // true - no common keys!
 ```
 
-The last example reveals the problem: union types with no common keys return `true` because `keyof` only returns keys that exist on *all* members of the union.
+The last example reveals the problem: union types with no common keys return `true` because `keyof` only returns keys that exist on _all_ members of the union.
 
 > [!note]
 > `keyof` returns only the keys that exist on **all** members of an union
@@ -52,14 +55,16 @@ Why This Breaks DeepReadonly ?
 This behavior causes `DeepReadonly` to fail on union types:
 
 ```ts caption="The check silently drops readonly on a union"
-type DeepReadonly<T> = keyof T extends never ? T : { readonly [k in keyof T]: DeepReadonly<T[k]> };
+type DeepReadonly<T> = keyof T extends never
+  ? T
+  : { readonly [k in keyof T]: DeepReadonly<T[k]> };
 
 type BrokenResult = DeepReadonly<{ a: string } | { b: string }>;
 // Result: { a: string } | { b: string } - NOT readonly!
 
 declare const obj: BrokenResult;
 if ("a" in obj) {
-    obj.a = ""; // No error! Should be readonly but isn't
+  obj.a = ""; // No error! Should be readonly but isn't
 }
 ```
 
@@ -82,9 +87,9 @@ Here's why this works:
 ```ts caption="Mapped types preserve primitives and distribute over unions on their own"
 type TestMapped<T> = { [K in keyof T]: "transformed" };
 
-type Result1 = TestMapped<{ a: string }>;        // { a: "transformed" }
-type Result2 = TestMapped<string>;               // string (unchanged)
-type Result3 = TestMapped<{ a: string } | { b: string }>; 
+type Result1 = TestMapped<{ a: string }>; // { a: "transformed" }
+type Result2 = TestMapped<string>; // string (unchanged)
+type Result3 = TestMapped<{ a: string } | { b: string }>;
 // { a: "transformed" } | { b: "transformed" }
 ```
 
@@ -93,12 +98,13 @@ type Result3 = TestMapped<{ a: string } | { b: string }>;
 If you want to explicitly distinguish between objects and primitives, use `extends object`:
 
 ```ts caption="Distinguishing objects from primitives with extends object"
-type DeepReadonly<T> = T extends object 
-    ? { readonly [K in keyof T]: DeepReadonly<T[K]> } 
-    : T;
+type DeepReadonly<T> = T extends object
+  ? { readonly [K in keyof T]: DeepReadonly<T[K]> }
+  : T;
 ```
 
 This works because:
+
 - `extends object` creates a **distributive conditional type**
 - Union types are automatically split, processed individually, then recombined
 - More explicit about the object vs. primitive distinction
