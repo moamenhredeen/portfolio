@@ -14,10 +14,12 @@
  * fence meta (```d2 wide caption="…") adds the `wide` class, which lets
  * the figure grow past the text column on wide screens.
  *
- * Diagrams are drawn like figures in a report: thin lines in the accent
- * teal, shapes lightly tinted, containers open, labels in the sans
- * (IBM Plex Sans) at a regular weight, crossing lines drawn through. Prefer leaving colours to the theme; a
- * hard-coded `style.fill` will not follow the dark mode switch.
+ * Diagrams look like a terminal program: square boxes in the grey of the
+ * tables, containers as dashed panels with their title on the border,
+ * blue connections with square corners, labels in JetBrains Mono. Three
+ * classes add meaning: `class: good` (green), `class: bad` (red, dashed)
+ * and `class: key` (double border). Use rectangles, and leave colours to
+ * the classes; a hard-coded colour does not follow the theme switch.
  */
 import { readFileSync } from "node:fs";
 import { inflateSync } from "node:zlib";
@@ -26,25 +28,24 @@ import { D2 } from "@d2lang/d2";
 // D2 theme colour slots: N* neutrals (N1 text, N7 background), B* the
 // base hue (B1 strokes, B4-B6 fills), AA*/AB* accents.
 // The page's colours (src/styles/global.css): text in the text colour,
-// lines in the accent, shapes (B6, person icons B3) filled with the
-// tint of the abstract box; containers and every other fill slot are
-// the page colour, so containers are open outlines.
-const fills = (page, tint) => ({
+// lines in the muted grey, every fill the page colour, so all boxes are
+// open outlines.
+const fills = (page) => ({
     N4: page, N5: page, N6: page, N7: page,
-    B3: tint, B4: page, B5: page, B6: tint,
+    B3: page, B4: page, B5: page, B6: page,
     AA4: page, AA5: page, AB4: page, AB5: page,
 });
 
 const lightPalette = {
-    N1: "#1d2125", N2: "#5f6670", N3: "#5f6670",
-    B1: "#0e5e6f", B2: "#0e5e6f", AA2: "#3a4047",
-    ...fills("#ffffff", "#eef5f6"),
+    N1: "#3c3836", N2: "#665c54", N3: "#665c54",
+    B1: "#665c54", B2: "#665c54", AA2: "#504945",
+    ...fills("#fbf1c7"),
 };
 
 const darkPalette = {
-    N1: "#dde2e6", N2: "#959ea8", N3: "#959ea8",
-    B1: "#6cc0d0", B2: "#6cc0d0", AA2: "#c3c9cf",
-    ...fills("#181b1e", "#1b2a2e"),
+    N1: "#ebdbb2", N2: "#a89984", N3: "#a89984",
+    B1: "#a89984", B2: "#a89984", AA2: "#d5c4a1",
+    ...fills("#282828"),
 };
 
 const toD2Map = (palette) =>
@@ -54,11 +55,27 @@ const themeVars =
     `vars: { d2-config: { theme-overrides: { ${toD2Map(lightPalette)} }; ` +
     `dark-theme-overrides: { ${toD2Map(darkPalette)} } } }\n`;
 
+// D2 only takes fixed colours in a diagram. These stand for the page's
+// colours; global.css (.d2-diagram) replaces them with the variables.
+const colour = { accent: "#0000a1", title: "#0000a2", good: "#0000a3", bad: "#0000a4" };
+
 // House style for every diagram, before the diagram's own source so a
 // diagram can still override it: regular-weight labels of one size
-// (D2 sets container titles larger and shape labels in bold), and thin
-// lines.
+// (D2 sets container titles larger and shape labels in bold), thin
+// lines, and containers as dashed panels.
 const houseStyle = [
+    `classes: {
+        good: {style: {stroke: "${colour.good}"; font-color: "${colour.good}"}}
+        bad: {style: {stroke: "${colour.bad}"; font-color: "${colour.bad}"; stroke-dash: 3}}
+        key: {style.double-border: true}
+    }`,
+    `**: {
+        &leaf: false
+        label.near: border-top-left
+        style.stroke-dash: 3
+        style.font-color: "${colour.title}"
+    }`,
+    `(** -> **)[*].style.stroke: "${colour.accent}"`,
     "**.style.bold: false",
     "**.style.font-size: 16",
     "**.style.stroke-width: 1",
@@ -67,7 +84,7 @@ const houseStyle = [
 ].join("\n");
 
 // D2 needs sfnt fonts (TTF/OTF) as plain number arrays; Fontsource ships
-// IBM Plex Sans as WOFF, which is the same tables, each zlib-compressed.
+// JetBrains Mono as WOFF, which is the same tables, each zlib-compressed.
 function woffToSfnt(woff) {
     const count = woff.readUInt16BE(12);
     const tables = [];
@@ -110,11 +127,11 @@ function woffToSfnt(woff) {
     return Buffer.concat(parts);
 }
 
-// The same IBM Plex Sans files the page uses (astro.config.mjs), so the
+// The same JetBrains Mono files the page uses (astro.config.mjs), so the
 // labels D2 measures are exactly the labels the browser draws.
 const font = (file) =>
     Array.from(woffToSfnt(readFileSync(new URL(
-        `../../node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-${file}.woff`,
+        `../../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-${file}.woff`,
         import.meta.url,
     ))));
 
@@ -135,8 +152,8 @@ async function renderNow(source) {
     fonts ??= {
         fontRegular: font("400-normal"),
         fontItalic: font("400-italic"),
-        fontBold: font("600-normal"),
-        fontSemibold: font("600-normal"),
+        fontBold: font("700-normal"),
+        fontSemibold: font("700-normal"),
     };
     const result = await d2.compile(themeVars + houseStyle + source, {
         layout: "elk",
@@ -146,18 +163,53 @@ async function renderNow(source) {
         noXMLTag: true,
         ...fonts,
     });
+    branchGridConnections(result.diagram);
     return d2.render(result.diagram, result.renderOptions);
 }
 
-// D2 embeds the fonts it was given. The page already loads IBM Plex
-// Sans, so drop the copies and point the labels at the page's face.
+// In a grid D2 draws connections as straight lines at any angle. Draw
+// left-to-right ones as `tree` would: one line out of each box, a trunk
+// down the gap, a branch to every target. Each source has its own trunk
+// and its own place on the target's side, so lines never overlap.
+function branchGridConnections({ shapes, connections }) {
+    const byId = new Map(shapes.map((shape) => [shape.id, shape]));
+    const sloped = connections.filter(({ src, dst, route }) => {
+        const [from, to] = [byId.get(src), byId.get(dst)];
+        return route.length === 2 && route[0].y !== route[1].y
+            && from.pos.x + from.width < to.pos.x;
+    });
+    // All connections between the columns of a sloped one, so that the
+    // level ones among them join the same trunk.
+    const sources = new Set(sloped.map(({ src }) => src));
+    const drawn = connections.filter(({ src, route }) => sources.has(src) && route.length === 2);
+    const top = (id) => byId.get(id).pos.y;
+    const trunks = [...sources].sort((a, b) => top(a) - top(b));
+
+    for (const connection of drawn) {
+        const [from, to] = [byId.get(connection.src), byId.get(connection.dst)];
+        const incoming = drawn.filter(({ dst }) => dst === connection.dst)
+            .map(({ src }) => src).sort((a, b) => top(a) - top(b));
+        const x1 = from.pos.x + from.width;
+        const x2 = to.pos.x;
+        const y1 = from.pos.y + from.height / 2;
+        const y2 = to.pos.y + to.height * (incoming.indexOf(connection.src) + 1) / (incoming.length + 1);
+        const trunk = x1 + (x2 - x1) * (trunks.indexOf(connection.src) + 1) / (trunks.length + 1);
+        connection.route = y1 === y2
+            ? [{ x: x1, y: y1 }, { x: x2, y: y2 }]
+            : [{ x: x1, y: y1 }, { x: trunk, y: y1 }, { x: trunk, y: y2 }, { x: x2, y: y2 }];
+        connection.isCurve = false;
+    }
+}
+
+// D2 embeds the fonts it was given. The page already loads
+// JetBrains Mono, so drop the copies and point the labels at the page's face.
 // Monospace faces stay.
 function usePageFont(svg) {
-    const faces = { regular: "", semibold: ";font-weight:600", bold: ";font-weight:600", italic: ";font-style:italic" };
+    const faces = { regular: "", semibold: ";font-weight:700", bold: ";font-weight:700", italic: ";font-style:italic" };
     return svg
         .replace(/@font-face\{font-family:d2-\d+-font-(?:regular|bold|semibold|italic);src:url\([^)]*\)\}/g, "")
         .replace(/font-family:d2-\d+-font-(regular|bold|semibold|italic)/g,
-            (_, face) => `font-family:var(--font-sans)${faces[face]}`);
+            (_, face) => `font-family:var(--font-mono)${faces[face]}`);
 }
 
 // Where two connections cross, D2 cuts a small gap into one of them (a
@@ -167,6 +219,25 @@ function drawCrossings(svg) {
     return svg
         .replace(/ mask="url\(#(d2-\d+)-cg\d+\)"/g, ' mask="url(#$1)"')
         .replace(/<mask id="d2-\d+-cg\d+"[\s\S]*?<\/mask>/g, "");
+}
+
+// D2 rounds the corners of connections (S around a corner, C where a line
+// steps aside); lines in a terminal turn at a right angle.
+function squareCorners(svg) {
+    const square = (d) => d
+        .replace(/S (\S+) (\S+) /g, "L $1 $2 L ")
+        .replace(/C (\S+) (\S+) (\S+) (\S+) (\S+) (\S+)/g, (_, ...points) => {
+            const [x1, y1, x2, y2, x, y] = points.map(Number);
+            const [midX, midY] = [(x1 + x2) / 2, (y1 + y2) / 2];
+            return y2 === y
+                ? `L ${midX} ${y1} L ${midX} ${y} L ${x} ${y}`
+                : `L ${x1} ${midY} L ${x} ${midY} L ${x} ${y}`;
+        });
+    return svg.replace(/<path d="([^"]*)"([^>]*class="connection)/g,
+        (_, d, rest) => `<path d="${square(d)}"${rest}`)
+        // The common part of connections that leave from one point.
+        .replace(/<g [^>]*class="shared-shaft[\s\S]*?<\/g>/g,
+            (group) => group.replace(/ d="([^"]*)"/g, (_, d) => ` d="${square(d)}"`));
 }
 
 // D2 scopes its dark palette to `prefers-color-scheme`. Repeat those
@@ -215,7 +286,7 @@ export default function remarkD2() {
             let svg;
             try {
                 svg = await renderDiagram(node.value);
-                svg = setNaturalSize(followThemeToggle(drawCrossings(usePageFont(svg))));
+                svg = setNaturalSize(followThemeToggle(squareCorners(drawCrossings(usePageFont(svg)))));
             } catch (error) {
                 const line = node.position?.start.line;
                 throw new Error(`D2 diagram in ${file.path}:${line} failed: ${error.message ?? error}`);

@@ -1,7 +1,7 @@
 /**
- * Shiki themes for the report layout.  Few colours, each with one job:
- * keywords in the accent teal, strings in olive, numbers and literals
- * in rust, comments in grey italics; everything else is the text colour.
+ * Shiki themes from the terminal palette of global.css.  Few colours,
+ * each with one job, as in Gruvbox: keywords red, strings green, numbers
+ * and literals purple, comments in grey italics; everything else is the text colour.
  * The listing's tinted background comes from global.css (--code-bg).
  */
 const theme = (name, type, { fg, bg, keyword, string, literal, comment }) => ({
@@ -45,25 +45,25 @@ const theme = (name, type, { fg, bg, keyword, string, literal, comment }) => ({
         },
         {
             scope: ["markup.deleted"],
-            settings: { foreground: literal },
+            settings: { foreground: keyword },
         },
     ],
 });
 
 export const reportLight = theme("report-light", "light", {
-    fg: "#1d2125",
-    bg: "#f6f7f8",
-    keyword: "#0e5e6f",
-    string: "#5a6b1f",
-    literal: "#9a4a12",
-    comment: "#6b737c",
+    fg: "#3c3836",
+    bg: "#f2e5bc",
+    keyword: "#9d0006",
+    string: "#6c670c",
+    literal: "#8f3f71",
+    comment: "#665c54",
 });
 
 export const reportDark = theme("report-dark", "dark", {
-    fg: "#dde2e6",
-    bg: "#1f2428",
-    keyword: "#6cc0d0",
-    string: "#a9bc6e",
-    literal: "#e39a63",
-    comment: "#8e98a2",
+    fg: "#ebdbb2",
+    bg: "#1d2021",
+    keyword: "#fb4934",
+    string: "#b8bb26",
+    literal: "#d3869b",
+    comment: "#a89984",
 });

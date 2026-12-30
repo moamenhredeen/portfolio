@@ -1,0 +1,21 @@
+---
+// Work and study as the output of `tree`: an organization, its roles as
+// branches.  The lines are drawn in CSS, so they follow wrapped text.
+import { experience } from "../data/experience";
+---
+
+<ul class="tree">
+    {experience.map(({ name, roles }) => (
+        <li>
+            <h3>{name}</h3>
+            <ul>
+                {roles.map(({ title, period, summary }) => (
+                    <li>
+                        <h4><span>{title}</span> <span class="period">{period}</span></h4>
+                        <p>{summary}</p>
+                    </li>
+                ))}
+            </ul>
+        </li>
+    ))}
+</ul>

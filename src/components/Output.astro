@@ -1,0 +1,16 @@
+---
+// One command and what it prints: "~ $ posts", then the slot.  The
+// command line is the section's heading.
+interface Props {
+    cmd: string;
+    // The page's main command is its h1.
+    as?: "h1" | "h2";
+}
+
+const { cmd, as: Heading = "h2" } = Astro.props;
+---
+
+<section class="output">
+    <Heading class="cmd"><span class="ps" aria-hidden="true">~ $ </span>{cmd}</Heading>
+    <slot />
+</section>

@@ -18,7 +18,7 @@ type Props = MarkdownLayoutProps<{
     minutesRead?: number;
 }>;
 
-const { frontmatter, headings = [] } = Astro.props;
+const { frontmatter } = Astro.props;
 const dateTime = frontmatter.date
     ? new Date(frontmatter.date).toISOString().slice(0, 10)
     : undefined;
@@ -35,24 +35,7 @@ const link = (post?: (typeof posts)[number]) =>
 const folder = current ? topicFolder(current.entry.id) : Astro.url.pathname.split("/").filter(Boolean)[1];
 const topic = folder && topicName(folder, frontmatter.lang);
 
-// Contents, numbered like the sections (the counters in global.css):
-// "1", "1.1"; a references section is listed without a number, the
-// footnotes' heading not at all.  Every post with sections gets one.
-const unnumbered = new Set(["references", "literatur", "quellen", "referenzen"]);
-let section = 0;
-let subsection = 0;
-const contents = headings
-    .filter((h) => (h.depth === 2 || h.depth === 3) && h.slug !== "footnote-label")
-    .map((h) => {
-        if (h.depth === 2 && unnumbered.has(h.slug)) return { ...h, number: "" };
-        if (h.depth === 2) {
-            section++;
-            subsection = 0;
-            return { ...h, number: `${section}.` };
-        }
-        subsection++;
-        return { ...h, number: `${section}.${subsection}` };
-    });
+const file = `${Astro.url.pathname.split("/").filter(Boolean).at(-1)}.md`;
 ---
 
 <Layout
@@ -67,7 +50,7 @@ const contents = headings
     abstract={frontmatter.abstract}
     minutesRead={frontmatter.minutesRead}
     topic={topic}
-    contents={contents.length > 0 ? contents : undefined}
+    file={file}
     image={current && `/og/${current.entry.id}.png`}
     prev={link(posts[index - 1])}
     next={current && link(posts[index + 1])}

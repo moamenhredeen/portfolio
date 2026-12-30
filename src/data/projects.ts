@@ -1,9 +1,9 @@
-// Projects on the Work page (/work, src/pages/work.astro), one list ordered
-// by status (in the order of `statuses`), then in the order below.
+// Projects on the Projects page (/work, src/pages/work.astro), one list per
+// kind, ordered by status (in the order of `statuses`), then as below.
 //
 // kind: "use" for software built to be used, "learn" for exercises and
-// sandboxes built to learn a language, a book or a technique (marked
-// "learning project" on the page).
+// sandboxes built to learn a language, a book or a technique (listed
+// separately, below the others).
 
 export const statuses = {
     active: "Active",     // working on it now

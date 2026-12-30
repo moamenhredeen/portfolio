@@ -1,277 +1,90 @@
 ---
 import Layout from "@layouts/Layout.astro";
+import Output from "@components/Output.astro";
+import Experience from "@components/Experience.astro";
 
-// Grouped by organization, newest first, so an employer appears once with
-// its roles listed below it.
-const experience = [
-    {
-        organization: "Primion Technology GmbH",
-        roles: [
-            {
-                period: "2023–2025",
-                role: "Java Developer",
-                summary:
-                    "Designed modular access-control architectures and developed workflow-management and configuration systems with Java, REST services, and Angular.",
-            },
-            {
-                period: "2022–2023",
-                role: "Software Engineer",
-                summary:
-                    "Worked on physical-security management software, mobile and desktop applications, an OPC UA integration, and DevOps processes for Java and .NET projects.",
-            },
-            {
-                period: "2020–2021",
-                role: "Thesis & Internship",
-                summary:
-                    "Researched embedded software architectures, built a Jira Cloud migration tool, containerized test environments, and designed a Git workflow around the team’s release process.",
-            },
-        ],
-    },
-    {
-        organization: "Vinnova",
-        roles: [
-            {
-                period: "2024",
-                role: "Full-stack Web Developer",
-                summary:
-                    "Helped build a Node.js and React platform for detecting, mapping, and documenting damage to transport infrastructure.",
-            },
-        ],
-    },
-    {
-        organization: "Albstadt-Sigmaringen University",
-        roles: [
-            {
-                period: "2020–2021",
-                role: "University Tutor",
-                summary:
-                    "Supported and assessed students in a practical course on discrete-event systems.",
-            },
-        ],
-    },
-];
-
-const education = [
-    {
-        organization: "Albstadt-Sigmaringen University",
-        roles: [
-            {
-                period: "2018–2021",
-                role: "B.Eng. Technical Computer Science",
-                summary:
-                    "Studied software engineering, operating and distributed systems, databases, cloud and mobile systems, web development, applied mathematics, and artificial intelligence. My thesis compared communication and deployment architectures for an embedded access-controller platform, including multithreading, RPC, IPC, MQTT, and the performance and resource costs of using containers.",
-            },
-        ],
-    },
-];
-
-// The whole time at an organization, from its roles' periods ("2020–2025").
-const span = (roles: { period: string }[]) => {
-    const years = roles.flatMap(({ period }) => period.match(/\d{4}/g)?.map(Number) ?? []);
-    const first = Math.min(...years);
-    const last = Math.max(...years);
-    return first === last ? String(first) : `${first}–${last}`;
-};
-
-// Experience and education share one layout, numbered like the book's parts.
-const timelines = [
-    { num: "2.", title: "Experience", groups: experience },
-    { num: "3.", title: "Education", groups: education },
-];
-
+// Skills by area.  `main` marks what I work with most (the third
+// paragraph below); those are set brighter.
+const main: readonly string[] = ["Java", "Spring", "TypeScript", "Angular", "React", "Node.js"];
 const skills = [
-    ["Architecture", "Software architecture, system design, distributed systems"],
-    ["Backend", "Java, Spring, ASP.NET Core, Node.js, REST APIs"],
-    ["Frontend", "TypeScript, React, Angular, Svelte, HTMX"],
-    ["Systems", "Rust, embedded systems, OPC UA, Docker"],
-    ["Applications", "JavaFX, Ionic, Flutter, Avalonia UI"],
-    ["Languages", "Arabic (native), German (fluent), English (fluent)"],
-];
+    ["Backend", ["Java", "Spring", "Node.js", "ASP.NET Core", "REST APIs"]],
+    ["Frontend", ["TypeScript", "Angular", "React", "Svelte", "HTMX"]],
+    ["Systems", ["Rust", "Embedded systems", "OPC UA", "Docker"]],
+    ["Desktop and mobile", ["JavaFX", "Avalonia UI", "Flutter", "Ionic"]],
+    ["Architecture", ["Software architecture", "System design", "Distributed systems"]],
+    ["Spoken", ["Arabic, native", "German, fluent", "English, fluent"]],
+] as const;
+const email = "moamen@hredeen.com";
 ---
 
 <Layout
     title="About"
-    heading="About me"
     description="About Moamen Hredeen, a software developer focused on maintainable systems and software architecture."
 >
-    <!-- Set like a post's abstract (global.css): the biography in a
-         tinted box, the links below it in the place of the keywords. -->
-    <section class="abstract" aria-labelledby="biography-title">
-        <h2 id="biography-title">Biography</h2>
+    <Output cmd="about" as="h1">
         <p>
-            I’m Moamen Hredeen, a software developer based in Germany,
-            interested in solving complex problems through clean code,
-            thoughtful architecture, and systems that remain maintainable
-            over time.
+            I’m <strong>Moamen Hredeen</strong>, a software developer based
+            in Germany, interested in solving complex problems through clean
+            code, thoughtful architecture, and systems that remain
+            maintainable over time.
         </p>
-        <p class="keywords">
-            My <a href="/cv.pdf">CV is available as a PDF</a>, and you can find
-            me on <a href="https://github.com/moamenhredeen">GitHub</a> and <a href="https://linkedin.com/in/moamen-hraden">LinkedIn</a>.
+        <p>
+            My experience spans backend and full-stack development, embedded
+            systems, desktop and mobile applications, and DevOps. I have
+            worked on access-control and physical security systems, including
+            modular architectures, workflow management, configuration
+            services, system integrations, and build and release processes.
         </p>
-    </section>
-
-    <h2><span class="num">1.</span>What I do</h2>
-    <p>
-        My experience spans backend and full-stack development, embedded
-        systems, desktop and mobile applications, and DevOps. I have worked
-        on access-control and physical security systems, including modular
-        architectures, workflow management, configuration services, system
-        integrations, and build and release processes.
-    </p>
-    <p>
-        I primarily work with Java and the Spring ecosystem, alongside
-        TypeScript and JavaScript frameworks such as Angular, React, and
-        Node.js. My broader experience includes .NET, JavaFX, containerized
-        environments, REST APIs, OPC UA, and systems programming with Rust.
-    </p>
-
-    {timelines.map(({ num, title, groups }) => (
-        <>
-            <h2><span class="num">{num}</span>{title}</h2>
-            {groups.map(({ organization, roles }) => (
-                <section class:list={["cv-group", { "cv-multi": roles.length > 1 }]}>
-                    <h3>
-                        {organization}
-                        {roles.length > 1 && <span class="cv-period">{span(roles)}</span>}
-                    </h3>
-                    <ul class="cv-roles">
-                        {roles.map(({ period, role, summary }) => (
-                            <li>
-                                <div class="cv-head">
-                                    <strong>{role}</strong>
-                                    <span class="cv-period">{period}</span>
-                                </div>
-                                <p>{summary}</p>
-                            </li>
-                        ))}
+        <p>
+            I primarily work with Java and the Spring ecosystem, alongside
+            TypeScript and JavaScript frameworks such as Angular, React, and
+            Node.js. My broader experience includes .NET, JavaFX,
+            containerized environments, REST APIs, OPC UA, and systems
+            programming with Rust.
+        </p>
+    </Output>
+    <Output cmd="experience">
+        <Experience />
+    </Output>
+    <Output cmd="skills">
+        <p class="skills-key"><strong>Bold</strong> is what I work with most.</p>
+        <div class="skills">
+            {skills.map(([area, items]) => (
+                <section>
+                    <h3>{area}</h3>
+                    <ul>
+                        {items.map((item) => <li>{main.includes(item) ? <strong>{item}</strong> : item}</li>)}
                     </ul>
                 </section>
             ))}
-        </>
-    ))}
-
-    <h2><span class="num">4.</span>Skills</h2>
-    <dl class="skills">
-        {skills.map(([area, list]) => (
-            <div>
-                <dt>{area}</dt>
-                <dd>{list}</dd>
-            </div>
-        ))}
-    </dl>
+        </div>
+    </Output>
+    <Output cmd="contact">
+        <p class="contact-email">
+            <a href={`mailto:${email}`}>{email}</a>
+            <button type="button" class="link needs-js" data-copy={email} aria-live="polite">Copy</button>
+        </p>
+        <ul class="contact-links">
+            <li><a href="https://github.com/moamenhredeen">GitHub</a></li>
+            <li><a href="https://linkedin.com/in/moamen-hraden">LinkedIn</a></li>
+            <li><a href="/cv.pdf">CV (PDF)</a></li>
+        </ul>
+    </Output>
 </Layout>
 
-<style>
-    /* Section numbers in the accent, as in a post. */
-    h2 .num {
-        display: inline-block;
-        min-width: 1.8em;
-        color: var(--accent);
-    }
-
-    /* An employer, then its roles: role in the sans with the period on
-       the right, summary below. */
-    .cv-group h3 {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        column-gap: 1em;
-        margin: 1.4em 0 0.4em;
-        color: var(--fg-muted);
-        font-size: 0.95em;
-    }
-
-    /* Several roles at one organization: a dot per role on a thin line
-       that joins them, newest first. */
-    .cv-multi .cv-roles {
-        padding-left: 22px;
-    }
-    .cv-multi .cv-roles li {
-        position: relative;
-    }
-    .cv-multi .cv-roles li::before {
-        content: "";
-        position: absolute;
-        left: -22px;
-        top: 9px;
-        box-sizing: border-box;
-        width: 8px;
-        height: 8px;
-        border: 1.5px solid var(--accent);
-        border-radius: 50%;
-        background: var(--bg);
-    }
-    .cv-multi .cv-roles li:not(:last-child)::after {
-        content: "";
-        position: absolute;
-        left: -18.5px;
-        top: 17px;
-        bottom: calc(-0.8em - 9px);
-        width: 1px;
-        background: var(--rule);
-    }
-
-    .cv-roles {
-        margin: 0;
-        padding: 0;
-        list-style: none;
-    }
-    .cv-roles li + li {
-        margin-top: 0.8em;
-    }
-
-    .cv-head {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        align-items: baseline;
-        column-gap: 1em;
-    }
-
-    .cv-head strong {
-        font: 600 1em/1.4 var(--font-sans);
-    }
-
-    .cv-period {
-        color: var(--fg-muted);
-        font: 14px/1.4 var(--font-sans);
-        font-variant-numeric: tabular-nums;
-    }
-
-    .cv-roles p {
-        margin: 0;
-        color: var(--fg-dim);
-    }
-
-    /* Skills as a table: a rule above and below, hairlines between. */
-    .skills {
-        margin: 0.6em 0 1.5em;
-        padding: 0;
-    }
-    .skills > div {
-        padding: 0.45em 0;
-    }
-    .skills > div + div {
-        border-top: solid 1px var(--hairline);
-    }
-    .skills > div:first-child {
-        border-top: solid 1.5px var(--fg);
-    }
-    .skills > div:last-child {
-        border-bottom: solid 1.5px var(--fg);
-    }
-    .skills dt {
-        font: 600 15px/1.6 var(--font-sans);
-    }
-    .skills dd {
-        margin: 0;
-    }
-
-    @media screen and (min-width: 630px) {
-        .skills > div {
-            display: grid;
-            grid-template-columns: 8em 1fr;
-            column-gap: 1em;
+<script>
+    // Copy the address; the button says so for two seconds.  Where the
+    // clipboard is blocked, select the address instead.
+    const button = document.querySelector<HTMLButtonElement>("[data-copy]");
+    let timer: ReturnType<typeof setTimeout>;
+    button?.addEventListener("click", async () => {
+        try {
+            await navigator.clipboard.writeText(button.dataset.copy!);
+            button.textContent = "Copied";
+            clearTimeout(timer);
+            timer = setTimeout(() => (button.textContent = "Copy"), 2000);
+        } catch {
+            getSelection()?.selectAllChildren(button.previousElementSibling!);
         }
-    }
-</style>
+    });
+</script>

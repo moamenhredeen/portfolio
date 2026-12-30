@@ -1,17 +1,27 @@
 ---
 import Layout from "@layouts/Layout.astro";
+import Output from "@components/Output.astro";
 import PostList from "@components/PostList.astro";
+import Experience from "@components/Experience.astro";
 ---
 
-<Layout
-    heading="Notes on building software"
-    description="The personal portfolio and technical blog of software developer Moamen Hredeen."
->
-    <p>
-        I’m Moamen Hredeen, a software developer in Germany. This is my
-        collection of technical essays, experiments, and working notes on
-        software architecture, type systems, and the web.
-    </p>
-    <h2>Latest posts</h2>
-    <PostList limit={5} />
+<Layout description="The personal portfolio and technical blog of software developer Moamen Hredeen.">
+    <Output cmd="about" as="h1">
+        <p>
+            I’m <strong>Moamen Hredeen</strong>, a software developer in
+            Germany. I work with Java and Spring, TypeScript, Angular and
+            React, and I write my own <a href="/work">tools in Rust</a>.
+        </p>
+        <p>
+            <a href="mailto:moamen@hredeen.com">Email me</a>, or read more{" "}
+            <a href="/about">about me</a>.
+        </p>
+    </Output>
+    <Output cmd="experience">
+        <Experience />
+    </Output>
+    <Output cmd="posts">
+        <PostList limit={5} />
+        <p><a href="/blog">All posts</a></p>
+    </Output>
 </Layout>

@@ -1,12 +1,12 @@
 ---
 import Layout from "@layouts/Layout.astro";
+import Output from "@components/Output.astro";
 import PostList from "@components/PostList.astro";
 ---
 
-<Layout title="Blog" heading="Writing" description="Technical blog posts and notes by Moamen Hredeen.">
-    <p>
-        Technical essays, experiments, and working notes on software
-        architecture, type systems, and the web.
-    </p>
-    <PostList />
+<Layout title="Posts" description="Technical blog posts and notes by Moamen Hredeen.">
+    <Output cmd="posts" as="h1">
+        <p>Essays, experiments, and working notes on software architecture, type systems, and the web.</p>
+        <PostList />
+    </Output>
 </Layout>

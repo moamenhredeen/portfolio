@@ -22,7 +22,9 @@ import { reportLight, reportDark } from './src/plugins/shiki-report.mjs';
 import remarkReadingTime from './src/plugins/remark-reading-time.mjs';
 
 /**
- * Latin font files from the installed Fontsource packages.
+ * Latin font files from the installed Fontsource packages. Stay on version
+ * 5: version 6 dropped the WOFF files that the diagrams (remark-d2.mjs) and
+ * the social images (src/pages/og) are built from.
  * @param {string} pkg
  * @param {string} file
  */
@@ -35,21 +37,19 @@ export default defineConfig({
   // instead of painting a fallback first and swapping. The generated
   // fallbacks are metric-adjusted, so a late font does not shift the text.
   fonts: [
-      // IBM Plex: Serif for the text, Sans for headings, captions and the
-      // page furniture, Mono for code.  One family, three voices, as in a
-      // technical report.
+      // JetBrains Mono for everything; IBM Plex Sans only for readers who
+      // switch posts to a sans (the button in the footer).
       {
           provider: fontProviders.local(),
-          name: 'IBM Plex Serif',
-          cssVariable: '--font-serif',
-          fallbacks: ['Georgia', 'serif'],
+          name: 'JetBrains Mono',
+          cssVariable: '--font-mono',
+          fallbacks: ['Consolas', 'Menlo', 'monospace'],
           display: 'fallback',
           options: {
               variants: [
-                  { weight: 400, style: 'normal', src: [fontsource('@fontsource/ibm-plex-serif', 'ibm-plex-serif-latin-400-normal')] },
-                  { weight: 400, style: 'italic', src: [fontsource('@fontsource/ibm-plex-serif', 'ibm-plex-serif-latin-400-italic')] },
-                  { weight: 600, style: 'normal', src: [fontsource('@fontsource/ibm-plex-serif', 'ibm-plex-serif-latin-600-normal')] },
-                  { weight: 600, style: 'italic', src: [fontsource('@fontsource/ibm-plex-serif', 'ibm-plex-serif-latin-600-italic')] },
+                  { weight: 400, style: 'normal', src: [fontsource('@fontsource/jetbrains-mono', 'jetbrains-mono-latin-400-normal')] },
+                  { weight: 400, style: 'italic', src: [fontsource('@fontsource/jetbrains-mono', 'jetbrains-mono-latin-400-italic')] },
+                  { weight: 700, style: 'normal', src: [fontsource('@fontsource/jetbrains-mono', 'jetbrains-mono-latin-700-normal')] },
               ],
           },
       },
@@ -64,20 +64,6 @@ export default defineConfig({
                   { weight: 400, style: 'normal', src: [fontsource('@fontsource/ibm-plex-sans', 'ibm-plex-sans-latin-400-normal')] },
                   { weight: 400, style: 'italic', src: [fontsource('@fontsource/ibm-plex-sans', 'ibm-plex-sans-latin-400-italic')] },
                   { weight: 600, style: 'normal', src: [fontsource('@fontsource/ibm-plex-sans', 'ibm-plex-sans-latin-600-normal')] },
-              ],
-          },
-      },
-      {
-          provider: fontProviders.local(),
-          name: 'IBM Plex Mono',
-          cssVariable: '--font-mono',
-          fallbacks: ['Consolas', 'Menlo', 'monospace'],
-          display: 'fallback',
-          options: {
-              variants: [
-                  { weight: 400, style: 'normal', src: [fontsource('@fontsource/ibm-plex-mono', 'ibm-plex-mono-latin-400-normal')] },
-                  { weight: 400, style: 'italic', src: [fontsource('@fontsource/ibm-plex-mono', 'ibm-plex-mono-latin-400-italic')] },
-                  { weight: 600, style: 'normal', src: [fontsource('@fontsource/ibm-plex-mono', 'ibm-plex-mono-latin-600-normal')] },
               ],
           },
       },

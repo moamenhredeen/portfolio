@@ -9,19 +9,9 @@ interface NavLink {
     title: string;
 }
 
-interface ContentsEntry {
-    slug: string;
-    text: string;
-    depth: number;
-    // "1.", "1.1", or empty for an unnumbered section.
-    number: string;
-}
-
 interface Props {
     title?: string;
     description?: string;
-    // Page heading; defaults to the title.
-    heading?: string;
     // Article metadata, passed by PostLayout for structured data.
     datePublished?: string;
     author?: string;
@@ -29,18 +19,18 @@ interface Props {
     tags?: string[];
     // Page language, e.g. "de" for a German post.
     lang?: string;
-    // Post pages only: set like a report, with document facts, an
-    // abstract (the post's description), numbered sections and the
-    // neighbouring posts.
+    // Post pages only: title, the facts with the summary, the
+    // neighbouring posts.  Other pages are made of
+    // <Output> sections, which bring their own headings.
     report?: boolean;
-    // The abstract; defaults to the description.  `code` in backticks
+    // The summary among the facts; defaults to the description.  `code` in backticks
     // is set as code.
     abstract?: string;
     minutesRead?: number;
     // The post's topic (its folder), shown between date and reading time.
     topic?: string;
-    // Posts: the sections, listed after the abstract.
-    contents?: ContentsEntry[];
+    // The post's file name, shown in the command line.
+    file?: string;
     // Social preview image (src/pages/og), a path on this site.
     image?: string;
     prev?: NavLink;
@@ -50,7 +40,6 @@ interface Props {
 const {
     title,
     description = 'Technical blog posts and notes by Moamen Hredeen.',
-    heading = title ?? 'Moamen Hredeen',
     datePublished,
     author = 'Moamen Hredeen',
     status,
@@ -60,7 +49,7 @@ const {
     abstract = description,
     minutesRead,
     topic,
-    contents,
+    file,
     image,
     prev,
     next,
@@ -81,11 +70,11 @@ const year = new Date().getFullYear();
 const words = {
     en: {
         published: 'Published', topic: 'Topic', reading: 'Reading time', minutes: 'min', status: 'Status',
-        abstract: 'Abstract', keywords: 'Keywords', contents: 'Contents', previous: 'Previous', next: 'Next',
+        summary: 'Summary', keywords: 'Keywords', previous: 'Previous', next: 'Next',
     },
     de: {
         published: 'Veröffentlicht', topic: 'Thema', reading: 'Lesezeit', minutes: 'Min.', status: 'Status',
-        abstract: 'Zusammenfassung', keywords: 'Schlagwörter', contents: 'Inhalt', previous: 'Zurück', next: 'Weiter',
+        summary: 'Kurzfassung', keywords: 'Schlagwörter', previous: 'Zurück', next: 'Weiter',
     },
 }[lang === 'de' ? 'de' : 'en'];
 
@@ -130,7 +119,8 @@ const jsonLd = isArticle
 ---
 
 <!doctype html>
-<html lang={lang}>
+<!-- Dark unless the reader chose light (the button in the footer). -->
+<html lang={lang} data-theme="dark" data-font="mono">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -139,20 +129,20 @@ const jsonLd = isArticle
              applied (otherwise Chrome sometimes skips the transition). -->
         <style is:inline>@view-transition { navigation: auto; }</style>
         <script is:inline>
-            // Apply a saved theme choice before first paint to avoid a flash.
-            // With no saved choice the page follows prefers-color-scheme.
-            try {
-                var t = localStorage.getItem("theme");
-                if (t === "dark" || t === "light") {
-                    document.documentElement.setAttribute("data-theme", t);
-                }
-            } catch (e) {}
+            // Apply saved choices before first paint to avoid a flash, and
+            // show what needs JavaScript (.needs-js in global.css).
+            (function (root) {
+                root.classList.add("js");
+                try {
+                    if (localStorage.getItem("theme") === "light") root.setAttribute("data-theme", "light");
+                    if (localStorage.getItem("font") === "sans") root.setAttribute("data-font", "sans");
+                } catch (e) {}
+            })(document.documentElement);
         </script>
         <!-- Fonts (configured in astro.config.mjs). The faces most pages
              show above the fold are preloaded. -->
-        <Font cssVariable="--font-serif" preload={[{ weight: 400, style: 'normal' }]} />
-        <Font cssVariable="--font-sans" preload={[{ weight: 600, style: 'normal' }]} />
-        <Font cssVariable="--font-mono" />
+        <Font cssVariable="--font-mono" preload={[{ weight: 400, style: 'normal' }, { weight: 700, style: 'normal' }]} />
+        <Font cssVariable="--font-sans" />
         <meta name="description" content={description} />
         <link rel="canonical" href={canonicalURL} />
         <link rel="icon" href="/favicon.ico" sizes="32x32" />
@@ -208,82 +198,70 @@ const jsonLd = isArticle
         <header class="site-header">
             <a class="site-name" href="/">Moamen Hredeen</a>
             <nav aria-label="Main menu">
-                <a href="/blog" aria-current={isBlog ? "page" : undefined}>Writing</a>
-                <a href="/work" aria-current={isWork ? "page" : undefined}>Work</a>
+                <a href="/blog" aria-current={isBlog ? "page" : undefined}>Posts</a>
+                <a href="/work" aria-current={isWork ? "page" : undefined}>Projects</a>
                 <a href="/about" aria-current={isAbout ? "page" : undefined}>About</a>
-                <a href="/rss.xml">RSS</a>
-                <button class="theme-toggle" type="button">Theme</button>
             </nav>
         </header>
 
-        <main id="content" class="page" aria-label="Content">
+        <main id="content" class="page">
             <article class:list={[{ report }]}>
-                <h1>{heading}</h1>
                 {report ? (
                     <>
+                        <p class="cmd" aria-hidden="true"><span class="ps">~ $ </span>read {file}</p>
+                        <h1>{title}</h1>
                         <dl class="docinfo">
                             {displayDate && <div><dt>{words.published}</dt><dd><time datetime={datePublished}>{displayDate}</time></dd></div>}
                             {topic && <div><dt>{words.topic}</dt><dd>{topic}</dd></div>}
                             {minutesRead && <div><dt>{words.reading}</dt><dd>{minutesRead} {words.minutes}</dd></div>}
                             {showStatus && <div><dt>{words.status}</dt><dd class={statusClass}>{status}</dd></div>}
+                            {tags.length > 0 && <div><dt>{words.keywords}</dt><dd>{tags.join(', ')}</dd></div>}
+                            {abstract && (
+                                <div class="long">
+                                    <dt>{words.summary}</dt>
+                                    <dd>{abstractParts.map((part, i) => (i % 2 ? <code>{part}</code> : part))}</dd>
+                                </div>
+                            )}
                         </dl>
-                        {abstract && (
-                            <section class="abstract" aria-labelledby="abstract-title">
-                                <h2 id="abstract-title">{words.abstract}</h2>
-                                <p>{abstractParts.map((part, i) => (i % 2 ? <code>{part}</code> : part))}</p>
-                                {tags.length > 0 && (
-                                    <p class="keywords"><em>{words.keywords}:</em> {tags.join(', ')}</p>
-                                )}
-                            </section>
-                        )}
-                        {contents && (
-                            <nav class="contents" aria-labelledby="contents-title">
-                                <h2 id="contents-title">{words.contents}</h2>
-                                <ol>
-                                    {contents.map(({ slug, text, depth, number }) => (
-                                        <li class={depth === 3 ? 'sub' : undefined}>
-                                            <a href={`#${slug}`}>{number && <span class="num">{number}</span>}{text}</a>
-                                        </li>
-                                    ))}
-                                </ol>
+                        <div class="post-body">
+                            <slot />
+                        </div>
+                        {(prev || next) && (
+                            <nav class="prev-next" aria-label="More posts">
+                                {prev && <a href={prev.href} class="prev"><small>{words.previous}</small>{prev.title}</a>}
+                                {next && <a href={next.href} class="next"><small>{words.next}</small>{next.title}</a>}
                             </nav>
                         )}
                     </>
-                ) : (displayDate || showStatus) && (
-                    <p class="post-meta">
-                        {displayDate && <time datetime={datePublished}>{displayDate}</time>}
-                        {showStatus && <span class={statusClass}>{status}</span>}
-                    </p>
-                )}
-                <div class="post-body">
+                ) : (
                     <slot />
-                </div>
-                <footer>
-                    {(prev || next) && (
-                        <nav class="prev-next" aria-label="More posts">
-                            {prev && <a href={prev.href} class="prev"><small>{words.previous}</small>{prev.title}</a>}
-                            {next && <a href={next.href} class="next"><small>{words.next}</small>{next.title}</a>}
-                        </nav>
-                    )}
-                    <p class="colophon">Moamen Hredeen, &copy;&nbsp;{year}</p>
-                </footer>
+                )}
             </article>
         </main>
+
+        <footer class="site-footer">
+            <span>Moamen Hredeen, &copy;&nbsp;{year}</span>
+            <a href="/rss.xml">RSS</a>
+            {report && <button type="button" class="link needs-js" data-toggle="font">Mono or sans</button>}
+            <button type="button" class="link needs-js" data-toggle="theme">Dark or light</button>
+        </footer>
+
     </body>
 </html>
 
 <script>
-    document.querySelectorAll<HTMLButtonElement>(".theme-toggle").forEach((button) =>
-        button.addEventListener("click", () => {
-            const root = document.documentElement;
-            const current = root.getAttribute("data-theme")
-                ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-            const next = current === "dark" ? "light" : "dark";
-            root.setAttribute("data-theme", next);
-            try {
-                localStorage.setItem("theme", next);
-            } catch (e) {}
-        }));
+    const root = document.documentElement;
+
+    // Reader settings: saved here, applied before first paint in <head>.
+    function toggle(name: "theme" | "font", options: [string, string]) {
+        const value = root.getAttribute(`data-${name}`) === options[0] ? options[1] : options[0];
+        root.setAttribute(`data-${name}`, value);
+        try {
+            localStorage.setItem(name, value);
+        } catch (e) {}
+    }
+    document.querySelector('[data-toggle="theme"]')?.addEventListener("click", () => toggle("theme", ["dark", "light"]));
+    document.querySelector('[data-toggle="font"]')?.addEventListener("click", () => toggle("font", ["mono", "sans"]));
 
     // Click an image in the post body to view it full-size.
     const overlay = document.createElement("div");

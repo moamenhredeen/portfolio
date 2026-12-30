@@ -40,9 +40,9 @@ action: "Action\nedit"
 resource: "Resource\nDocument 42"
 context: "Context\ntime, location,\norganization"
 
-decision: "Access\nDecision" {shape: hexagon}
-allow: Allow {shape: oval}
-deny: Deny {shape: oval; style.stroke-dash: 3}
+decision: "Access\nDecision" {class: key}
+allow: Allow {class: good}
+deny: Deny {class: bad}
 
 subject -> action -> resource
 resource -> decision
@@ -99,13 +99,13 @@ become harder to manage when permissions need to follow organizational rules.
 
 ```d2 caption="Roles connected to their assigned permissions in an RBAC model"
 grid-columns: 3
-horizontal-gap: 120
+horizontal-gap: 110
 
 users: Users {
   grid-columns: 1
   vertical-gap: 40
-  alice: Alice {shape: person}
-  bob: Bob {shape: person}
+  alice: Alice
+  bob: Bob
 }
 
 roles: Roles {

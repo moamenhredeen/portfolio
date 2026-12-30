@@ -10,25 +10,19 @@ const { limit } = Astro.props;
 const posts = (await getNumberedPosts()).reverse().slice(0, limit);
 ---
 
-<ul class="post-list">
+<ul class="entries">
     {posts.map(({ entry, href }) => {
         const { title, description, date, status, lang } = entry.data;
         return (
             <li>
-                <div class="entry">
-                    <a href={href}>{title}</a>
-                    {date && (
-                        <time datetime={date.toISOString().slice(0, 10)}>
-                            {formatDate(date, lang)}
-                        </time>
-                    )}
+                {date
+                    ? <time class="meta" datetime={date.toISOString().slice(0, 10)}>{formatDate(date, lang)}</time>
+                    : <span class="meta" />}
+                <div>
+                    <a href={href} hreflang={lang}>{title}</a>
+                    {status && status !== "Done" && <span class="dim">({status.toLowerCase()})</span>}
+                    <p lang={lang}>{description}</p>
                 </div>
-                <p>
-                    {description}
-                    {status && status !== "Done" && (
-                        <> <span class={`post-status post-status-${status.toLowerCase().replace(/ /g, "-")}`}>({status})</span></>
-                    )}
-                </p>
             </li>
         );
     })}

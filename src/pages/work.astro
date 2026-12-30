@@ -1,62 +1,48 @@
 ---
 import Layout from "@layouts/Layout.astro";
-import { projects, statuses, type Status } from "../data/projects";
+import Output from "@components/Output.astro";
+import { projects, statuses, type Project, type Status } from "../data/projects";
 
-// One register in the post list's style, ordered by status: what is
-// being worked on first, archived projects last.
+// Ordered by status: what is being worked on first, archived projects
+// last.
 const order = Object.keys(statuses) as Status[];
-const sorted = projects
-    .map((project, i) => ({ project, i }))
-    .sort((a, b) => order.indexOf(a.project.status) - order.indexOf(b.project.status) || a.i - b.i)
-    .map(({ project }) => project);
+const byStatus = (kind: Project["kind"]) => projects
+    .filter((project) => project.kind === kind)
+    .sort((a, b) => order.indexOf(a.status) - order.indexOf(b.status));
+const tools = byStatus("use");
+const exercises = byStatus("learn");
 ---
 
 <Layout
-    title="Work"
+    title="Projects"
     description="Open-source work by Moamen Hredeen: tools built to use, and exercises built to learn."
 >
-    <p>
-        My projects on GitHub: tools and applications built to be used,
-        and learning projects, where I work through a book, a puzzle series
-        or a technique.
-    </p>
-    <ul class="post-list project-list">
-        {sorted.map(({ name, url, language, kind, status, description }) => (
-            <li>
-                <div class="entry">
-                    <a href={url}>{name}</a>
+    <Output cmd="projects" as="h1">
+        <p>Tools and applications I build to be used. All of them are on GitHub.</p>
+        <ul class="panels">
+            {tools.map(({ name, url, language, status, description }) => (
+                <li>
+                    <h2><a href={url}>{name}</a></h2>
+                    <span class="language">{language}</span>
+                    <p>{description}</p>
                     <span class={`status status-${status}`}>{statuses[status]}</span>
-                </div>
-                <p>{description}</p>
-                <p class="project-meta">
-                    {language}{kind === "learn" && ", learning project"}
-                </p>
-            </li>
-        ))}
-    </ul>
+                </li>
+            ))}
+        </ul>
+    </Output>
+    <Output cmd="projects --learning">
+        <p>Where I work through a book, a puzzle series or a technique.</p>
+        <ul class="entries">
+            {exercises.map(({ name, url, language, status, description }) => (
+                <li>
+                    <span class={`meta status-${status}`}>{statuses[status]}</span>
+                    <div>
+                        <a href={url}>{name}</a>
+                        <span class="dim">{language}</span>
+                        <p>{description}</p>
+                    </div>
+                </li>
+            ))}
+        </ul>
+    </Output>
 </Layout>
-
-<style>
-    /* The status where the post list has its date: work in progress in
-       the accent, finished work in the text colour, the rest muted. */
-    .status {
-        flex: none;
-        color: var(--fg-muted);
-        font-size: 14px;
-    }
-    .status-active,
-    .status-early {
-        color: var(--accent);
-    }
-    .status-done {
-        color: var(--fg);
-    }
-    .status-archived {
-        font-style: italic;
-    }
-    .post-list p.project-meta {
-        margin-top: 0.3em;
-        color: var(--fg-muted);
-        font: 14px/1.4 var(--font-sans);
-    }
-</style>

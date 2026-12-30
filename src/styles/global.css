@@ -1,105 +1,81 @@
-/* Set like a technical report: IBM Plex Serif for the text, Plex Sans
-   for headings, captions and the page furniture, Plex Mono for code.
-   A heavy rule over the title, document facts between hairlines, a
-   tinted abstract, numbered sections, listings in tinted boxes.  One
-   accent, a dark teal, for links, numbers and marks.  See DESIGN.md. */
+/* The site as a terminal: JetBrains Mono at one size, a command line over
+   what it prints.  Hierarchy comes from colour, weight and markers
+   ("## "), not from type size.  Colours are Gruvbox (medium contrast),
+   one job each: green prompts, yellow headings (orange in light), blue
+   links. */
 
-/* --font-serif, --font-sans and --font-mono come from the Fonts API
-   (astro.config.mjs, <Font> in Layout.astro). */
+/* --font-mono and --font-sans come from the Fonts API (astro.config.mjs,
+   <Font> in Layout.astro). */
 :root {
-    --bg:          #ffffff;
-    --fg:          #1d2125; /* text, the title rule */
-    --fg-dim:      #3a4047; /* quotes, descriptions */
-    --fg-muted:    #5f6670; /* captions, dates, labels */
-    --rule:        #d9dde1; /* hairlines, listing borders */
-    --hairline:    #e8ebee; /* rows of tables and lists */
-    --accent:      #0e5e6f; /* links, section numbers, marks */
-    --warn:        #9a4a12; /* warning and caution boxes */
-    --code-bg:     #f6f7f8; /* listings */
-    --inline-bg:   #eef1f3; /* inline code */
-    --tint:        #eef5f6; /* abstract, callouts */
-    --box-bg:      #f6f7f8; /* demos */
+    --bg:          #fbf1c7;
+    --fg:          #3c3836;
+    --fg-dim:      #504945; /* quotes */
+    --fg-muted:    #665c54; /* descriptions, dates, captions, labels */
+    --rule:        #bdae93; /* lines and borders */
+    --accent:      #076678; /* links */
+    --title:       #af3a03; /* headings */
+    --prompt:      #6c670c; /* prompts, inline code */
+    --error:       #9d0006; /* errors, warnings */
+    --code-bg:     #f2e5bc; /* listings */
 
-    --measure:     40rem;
+    --measure:     46rem;
 
-    /* Chart series (src/components/Chart.astro), validated for
-       colour-vision deficiency and contrast against the page. */
-    --chart-1: #1481b8;
-    --chart-2: #dd713c;
-    --chart-3: #9966cc;
-    --chart-4: #c38e22;
-    --chart-5: #00a4b3;
-    --chart-6: #5a7a2e;
+    /* Chart series (src/components/Chart.astro).  Gruvbox hues, some
+       more saturated so that neighbouring series stay apart, also for
+       colour-blind readers. */
+    --chart-1: #007a99;
+    --chart-2: #d65d0e;
+    --chart-3: #8f3f71;
+    --chart-4: #b57614;
+    --chart-5: #9d0006;
+    --chart-6: #2f8055;
+
+    --prot-color-green-fg:     #6c670c;
+    --prot-color-yellow-fg:    #af3a03;
+    --prot-color-red-fg:       #9d0006;
+    --prot-color-magenta-fg:   #8f3f71;
 }
 
-/* Dark palette.  It applies on the OS `prefers-color-scheme` unless the
-   reader forced light; the theme toggle sets `data-theme` on <html> to
-   override the OS preference in either direction.  The two blocks carry
-   the same values.  Screen only, so print stays light. */
-@media screen and (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-        --bg:        #181b1e;
-        --fg:        #dde2e6;
-        --fg-dim:    #c3c9cf;
-        --fg-muted:  #959ea8;
-        --rule:      #343a40;
-        --hairline:  #2a2f34;
-        --accent:    #6cc0d0;
-        --warn:      #e39a63;
-        --code-bg:   #1f2428;
-        --inline-bg: #252a2f;
-        --tint:      #1b2a2e;
-        --box-bg:    #1f2428;
-        --chart-1: #4f8fe0;
-        --chart-2: #e0703a;
-        --chart-3: #9a7be8;
-        --chart-4: #c08a1e;
-        --chart-5: #1ea3b0;
-        --chart-6: #7a9e2a;
-        color-scheme: dark;
-    }
-}
+/* The dark palette is the default: Layout.astro sets `data-theme` on
+   <html>.  Screen only, so print is light. */
 @media screen {
     :root[data-theme="dark"] {
-        --bg:        #181b1e;
-        --fg:        #dde2e6;
-        --fg-dim:    #c3c9cf;
-        --fg-muted:  #959ea8;
-        --rule:      #343a40;
-        --hairline:  #2a2f34;
-        --accent:    #6cc0d0;
-        --warn:      #e39a63;
-        --code-bg:   #1f2428;
-        --inline-bg: #252a2f;
-        --tint:      #1b2a2e;
-        --box-bg:    #1f2428;
-        --chart-1: #4f8fe0;
-        --chart-2: #e0703a;
-        --chart-3: #9a7be8;
-        --chart-4: #c08a1e;
-        --chart-5: #1ea3b0;
-        --chart-6: #7a9e2a;
+        --bg:        #282828;
+        --fg:        #ebdbb2;
+        --fg-dim:    #d5c4a1;
+        --fg-muted:  #a89984;
+        --rule:      #504945;
+        --accent:    #83a598;
+        --title:     #fabd2f;
+        --prompt:    #b8bb26;
+        --error:     #fe8019;
+        --code-bg:   #1d2021;
+        --chart-1: #1f93b0;
+        --chart-2: #e0670f;
+        --chart-3: #4ba36a;
+        --chart-4: #fb4934;
+        --chart-5: #b9618c;
+        --chart-6: #c78a14;
+        --prot-color-green-fg:   #b8bb26;
+        --prot-color-yellow-fg:  #fabd2f;
+        --prot-color-red-fg:     #fe8019;
+        --prot-color-magenta-fg: #d3869b;
         color-scheme: dark;
     }
 }
 
-/* Names the Vue playgrounds and the About page are written against. */
+/* Names the Vue components are written against. */
 :root {
+    --hairline:                var(--rule);
+    --box-bg:                  var(--code-bg);
     --link:                    var(--accent);
     --prot-color-base-bg:      var(--bg);
     --prot-color-base-fg:      var(--fg);
     --prot-color-base-dim-fg:  var(--fg-muted);
     --prot-color-base-link-fg: var(--accent);
-    --prot-color-green-fg:     #4d7a2a;
-    --prot-color-yellow-fg:    #8a6414;
-    --prot-color-red-fg:       #a8401d;
-    --prot-color-magenta-fg:   #6b4596;
-    --paper:                   var(--bg);
-    --paper-raised:            var(--bg);
     --ink:                     var(--fg);
     --muted:                   var(--fg-muted);
     --rule-dark:               var(--fg-muted);
-    --code-rule:               var(--rule);
 }
 
 /* ------------------------------------------------------------------
@@ -110,6 +86,8 @@
 *::before,
 *::after {
     box-sizing: border-box;
+    /* Code is shown as typed: no => or !== ligatures. */
+    font-variant-ligatures: none !important;
 }
 
 html {
@@ -122,8 +100,7 @@ body {
     margin: 0;
     background: var(--bg);
     color: var(--fg);
-    font: normal 18px/1.62 var(--font-serif);
-    font-kerning: normal;
+    font: normal 16px/1.65 var(--font-mono);
     overflow-wrap: break-word;
 }
 
@@ -136,31 +113,38 @@ img {
     max-width: 100%;
 }
 
-a {
+a,
+.link {
     color: var(--accent);
-    text-decoration: none;
-}
-a:hover {
     text-decoration: underline;
     text-decoration-thickness: 1px;
-    text-underline-offset: 0.18em;
+    text-underline-offset: 0.2em;
+}
+a:hover,
+.link:hover {
+    background: var(--accent);
+    color: var(--bg);
+    text-decoration: none;
+}
+.link {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    cursor: pointer;
 }
 :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--title);
     outline-offset: 2px;
 }
 ::selection {
-    background: color-mix(in srgb, var(--accent) 22%, transparent);
+    background: color-mix(in srgb, var(--accent) 35%, transparent);
 }
 
 hr {
     margin: 2em 0;
     border: 0;
-    border-top: solid 1px var(--rule);
-}
-
-small {
-    font-size: 0.8em;
+    border-top: dashed 1px var(--fg-muted);
 }
 
 abbr[title] {
@@ -181,11 +165,22 @@ sup { top: -0.5em; }
 
 strong,
 b {
-    font-weight: 600;
+    font-weight: 700;
 }
 
-time {
-    font-variant-numeric: tabular-nums;
+.dim {
+    color: var(--fg-muted);
+}
+.error {
+    color: var(--error);
+}
+
+/* `js` is set on <html> before first paint (Layout.astro). */
+html:not(.js) .needs-js {
+    display: none;
+}
+[hidden] {
+    display: none !important;
 }
 
 .screen-reader-text {
@@ -244,266 +239,368 @@ time {
 }
 
 /* ------------------------------------------------------------------
-   Header: the site name and a few links, quiet, above the column
+   Header and footer
    ------------------------------------------------------------------ */
 
-.site-header {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 0.25rem 1.5rem;
-    width: calc(100% - 3rem);
-    max-width: var(--measure);
-    margin: 0 auto;
-    padding-top: 1.75rem;
-    font: 15px/1.4 var(--font-sans);
-}
-.site-header a,
-.site-header button {
-    color: var(--fg-muted);
-}
-.site-header .site-name {
-    color: var(--fg);
-    font-weight: 600;
-}
-.site-header a:hover,
-.site-header button:hover,
-.site-header a[aria-current="page"] {
-    color: var(--fg);
-    text-decoration: none;
-}
-.site-header nav {
-    display: flex;
-    gap: 1.25rem;
-}
-.site-header button {
-    padding: 0;
-    border: 0;
-    background: none;
-    font: inherit;
-    cursor: pointer;
-}
-
-/* ------------------------------------------------------------------
-   Page and title block
-   ------------------------------------------------------------------ */
-
+.site-header,
+.site-footer,
 .page {
     width: calc(100% - 3rem);
     max-width: var(--measure);
     margin: 0 auto;
 }
-
-/* The title under a heavy rule, as on a report's cover. */
-article h1 {
-    margin-top: 4rem;
-    padding-top: 1.1rem;
-    border-top: solid 5px var(--fg);
-    font: 600 2.3rem/1.15 var(--font-sans);
-    letter-spacing: -0.02em;
-    text-wrap: balance;
+.site-header,
+.site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 2ch;
+}
+.site-header {
+    padding-top: 1.75rem;
+}
+.site-header nav {
+    display: flex;
+    gap: 2ch;
+}
+.site-header a {
+    color: var(--fg-muted);
+    text-decoration: none;
+}
+.site-header .site-name {
+    margin-right: auto;
+    color: var(--fg);
+    font-weight: 700;
+}
+.site-header a[aria-current="page"] {
+    color: var(--fg);
+    text-decoration: underline;
+}
+.site-header a:hover {
+    color: var(--bg);
+}
+.site-footer {
+    margin-top: 3rem;
+    padding: 1rem 0 2.5rem;
+    border-top: dashed 1px var(--fg-muted);
+    color: var(--fg-muted);
+    font-size: 14px;
+}
+.site-footer span {
+    margin-right: auto;
 }
 
-/* Document facts: date, topic and reading time (and status), spread
-   across the column. */
-.docinfo {
+/* ------------------------------------------------------------------
+   Commands and their output (src/components/Output.astro)
+   ------------------------------------------------------------------ */
+
+.page {
+    padding-top: 2.5rem;
+}
+.cmd {
+    margin: 0 0 0.6rem;
+    font: inherit;
+}
+.ps {
+    color: var(--prompt);
+}
+.output + .output {
+    margin-top: 3rem;
+}
+.output p + p {
+    margin-top: 1em;
+}
+.output p {
+    text-wrap: pretty;
+}
+
+/* Posts and projects: a date or status, then the entry. */
+.entries {
+    padding: 0;
+    list-style: none;
+}
+.output * + .entries,
+.entries + p {
+    margin-top: 1.4em;
+}
+.entries li {
+    display: grid;
+    grid-template-columns: 11ch minmax(0, 1fr);
+    column-gap: 2ch;
+}
+.entries li + li {
+    margin-top: 0.9em;
+}
+.entries .meta {
+    color: var(--fg-muted);
+}
+.entries time {
+    text-align: right;
+}
+.entries .dim {
+    margin-left: 1ch;
+}
+.entries p {
+    color: var(--fg-muted);
+}
+:is(.entries, .panels) .status-active {
+    color: var(--prompt);
+}
+:is(.entries, .panels) .status-early {
+    color: var(--title);
+}
+:is(.entries, .panels) .status-done {
+    color: var(--fg);
+}
+
+/* Projects as the panels of a terminal program: name and language sit on
+   the top border, the status on the bottom one.  The whole panel is the
+   link. */
+.panels {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.2em 2ch;
+    margin-top: 2em;
+    padding: 0;
+    list-style: none;
+}
+.panels li {
+    position: relative;
+    padding: 0 2ch 1.4em;
+    border: solid 1px var(--fg-muted);
+}
+.panels h2,
+.panels .language,
+.panels .status {
+    padding: 0 1ch;
+    background: var(--bg);
+    font: 400 1em/1.6 var(--font-mono);
+}
+/* In the flow, pulled up onto the border: were it positioned, the
+   link's overlay would cover the name only. */
+.panels h2 {
+    width: fit-content;
+    margin: -0.8em 0 0.5em -1ch;
+    font-weight: 700;
+}
+.panels h2 a::after {
+    content: "";
+    position: absolute;
+    z-index: 1; /* over the language and the status, */
+    inset: -0.8em 0; /* and the halves that stick out */
+}
+.panels .language,
+.panels .status {
+    position: absolute;
+}
+.panels .language {
+    top: -0.8em;
+    right: 1ch;
+}
+.panels .status {
+    right: 1ch;
+    bottom: -0.8em;
+}
+.panels .language,
+.panels .status-paused,
+.panels .status-archived {
+    color: var(--fg-muted);
+}
+.panels li:hover,
+.panels li:focus-within {
+    border-color: var(--accent);
+}
+/* Skills (About): areas side by side, one skill per line. */
+.skills {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.6em 2ch;
+    margin-top: 1em;
+}
+.skills-key,
+.skills ul {
+    color: var(--fg-muted);
+}
+.skills h3 {
+    color: var(--title);
+    font: 700 1em/1.65 var(--font-mono);
+}
+.skills ul {
+    padding: 0;
+    list-style: none;
+}
+/* A skill that wraps continues indented. */
+.skills li {
+    padding-left: 2ch;
+    text-indent: -2ch;
+}
+.skills strong,
+.skills-key strong {
+    color: var(--fg);
+}
+
+/* Contact (About): the address, then the other places. */
+.contact-email .link {
+    margin-left: 2ch;
+}
+.contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 3ch;
+    margin-top: 0.6em;
+    padding: 0;
+    list-style: none;
+}
+
+/* Work and study (src/components/Experience.astro) as `tree` prints
+   it: a line down the left, a branch to each role. */
+.tree,
+.tree ul {
+    padding: 0;
+    list-style: none;
+}
+.tree > li + li {
+    margin-top: 1.6em;
+}
+.tree :is(h3, h4) {
+    font: 700 1em/1.65 var(--font-mono);
+}
+.tree h3 {
+    color: var(--title);
+}
+.tree h4 {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 0.4rem 2.5rem;
-    margin: 1.6rem 0 2.4rem;
-    padding: 0.8rem 0;
-    border-top: solid 1px var(--rule);
-    border-bottom: solid 1px var(--rule);
-    font: 14px/1.4 var(--font-sans);
+    column-gap: 2ch;
+}
+.tree .period {
+    color: var(--fg-muted);
+    font-weight: 400;
+}
+.tree p {
+    color: var(--fg-muted);
+}
+.tree ul > li {
+    position: relative;
+    padding: 0.5em 0 0 4ch;
+}
+.tree ul > li::before,
+.tree ul > li::after {
+    content: "";
+    position: absolute;
+    left: 0.5ch;
+    border: 0 solid var(--fg-muted);
+}
+/* The line, down to the last branch only. */
+.tree ul > li::before {
+    top: 0;
+    bottom: 0;
+    border-left-width: 1px;
+}
+.tree ul > li:last-child::before {
+    bottom: auto;
+    height: 1.325em;
+}
+/* The branch, at the middle of the role's first line. */
+.tree ul > li::after {
+    top: 1.325em;
+    width: 2.5ch;
+    border-top-width: 1px;
+}
+
+/* ------------------------------------------------------------------
+   A post: title and facts
+   ------------------------------------------------------------------ */
+
+article h1:not(.cmd) {
+    margin-top: 1.5rem;
+    color: var(--title);
+    font: 700 1.6rem/1.3 var(--font-mono);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+/* The post's properties, the summary among them, closed by a
+   dashed line. */
+.docinfo {
+    margin: 1rem 0 2rem;
+    padding-bottom: 1.6rem;
+    border-bottom: dashed 1px var(--fg-muted);
+}
+.docinfo > div {
+    display: grid;
+    grid-template-columns: 14ch minmax(0, 1fr);
+    column-gap: 2ch;
+}
+.docinfo > .long {
+    margin-top: 0.8em;
 }
 .docinfo dt {
     color: var(--fg-muted);
 }
-
-/* Pages that are not posts: a quiet date line. */
-.post-meta {
-    margin: 1.25rem 0 2rem;
-    color: var(--fg-muted);
-    font: 15px/1.4 var(--font-sans);
-}
-article h1 + .post-body {
-    margin-top: 2rem;
-}
-
-/* The abstract: a tinted box with an accent edge. */
-.abstract {
-    margin-bottom: 2.8rem;
-    padding: 1.1rem 1.4rem;
-    border-left: solid 3px var(--accent);
-    background: var(--tint);
-    font-size: 0.95em;
-}
-article .abstract h2 {
-    margin: 0 0 0.4em;
-    color: var(--accent);
-    font: 600 15px/1.4 var(--font-sans);
-}
-article .abstract p {
-    margin: 0;
-}
-article .abstract p.keywords {
-    margin-top: 0.6em;
-    color: var(--fg-muted);
-    font: 14px/1.5 var(--font-sans);
-}
-article .abstract p.keywords em {
-    font-style: normal;
-}
-
-/* Contents of a post: the numbered sections, in the sans. */
-.contents {
-    margin: -0.8rem 0 2.8rem;
-    font: 15px/1.45 var(--font-sans);
-}
-article .contents h2 {
-    margin: 0 0 0.5em;
-    color: var(--fg-muted);
-    font: 600 15px/1.4 var(--font-sans);
-}
-article .contents ol {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-article .contents li + li {
-    margin-top: 0.25em;
-}
-.contents li.sub {
-    padding-left: 2.6em;
-}
-.contents a {
-    display: flex;
-}
-.contents .num {
-    flex: none;
-    min-width: 2.6em;
-    color: var(--accent);
-}
-
 .post-status {
-    font-style: italic;
+    color: var(--title);
 }
-.post-meta .post-status {
-    color: var(--fg-muted);
-}
-.post-meta .post-status::before {
-    content: ", ";
-}
-
 /* ------------------------------------------------------------------
-   Text
+   Text of a post
    ------------------------------------------------------------------ */
 
-article p,
-article ul,
-article ol,
-article dl {
-    margin: 0 0 1em;
+.post-body {
+    margin-top: 2.5rem;
 }
-article p {
-    hyphens: auto;
+/* The font switch: prose in Plex Sans; code, headings and tables stay. */
+:root[data-font="sans"] .post-body {
+    font: normal 18px/1.65 var(--font-sans);
+}
+:root[data-font="sans"] .post-body :is(strong, b) {
+    font-weight: 600;
+}
+
+.post-body p,
+.post-body ul,
+.post-body ol,
+.post-body dl {
+    margin: 0 0 1.1em;
+}
+.post-body p {
     text-wrap: pretty;
 }
-article ul,
-article ol {
-    padding-left: 1.5em;
+.post-body ul,
+.post-body ol {
+    padding-left: 3ch;
 }
-article li + li {
+.post-body ul {
+    list-style: "- ";
+}
+.post-body li + li {
     margin-top: 0.3em;
 }
-article li > ul,
-article li > ol,
-article li > p {
+.post-body li > ul,
+.post-body li > ol,
+.post-body li > p {
     margin: 0.3em 0 0;
 }
-article li::marker {
+.post-body li::marker {
     color: var(--fg-muted);
 }
 
-/* Headings in the sans, numbered in the accent in a post: "1.  Section",
-   "1.1  Subsection".  Smaller levels are unnumbered. */
-article h2 {
-    margin: 2em 0 0.6em;
-    font: 600 1.3em/1.3 var(--font-sans);
-    letter-spacing: -0.01em;
+/* Headings are marked as in Markdown. */
+.post-body :is(h2, h3, h4, h5, h6) {
+    margin: 2.4em 0 0.7em;
+    color: var(--title);
+    font: 700 16px/1.5 var(--font-mono);
+    scroll-margin-top: 1.5rem;
     text-wrap: balance;
 }
-article h3 {
-    margin: 1.6em 0 0.5em;
-    font: 600 1.08em/1.4 var(--font-sans);
-}
-article h4,
-article h5,
-article h6 {
-    margin: 1.3em 0 0.4em;
-    font: 600 1em/1.4 var(--font-sans);
-}
+.post-body h2 { font-size: 18px; }
+.post-body h2::before { content: "## " / ""; }
+.post-body h3::before { content: "### " / ""; }
+.post-body :is(h4, h5, h6)::before { content: "#### " / ""; }
 
-article.report .post-body {
-    counter-reset: section subsection figure listing table demo;
-}
-article.report .post-body > h2 {
-    counter-increment: section;
-    counter-set: subsection 0;
-}
-article.report .post-body > h3 {
-    counter-increment: subsection;
-}
-article.report .post-body > h2::before,
-article.report .post-body > h3::before {
-    display: inline-block;
-    color: var(--accent);
-}
-article.report .post-body > h2::before {
-    content: counter(section) ".";
-    min-width: 1.8em;
-}
-article.report .post-body > h3::before {
-    content: counter(section) "." counter(subsection);
-    min-width: 2.6em;
-}
-/* Endings are not numbered. */
-article.report .post-body > h2:is(#references, #literatur, #quellen, #referenzen) {
-    counter-increment: none;
-}
-article.report .post-body > h2:is(#references, #literatur, #quellen, #referenzen)::before {
-    content: none;
-}
-
-/* Headings link to themselves (src/plugins/rehype-heading-links.mjs);
-   hovering shows a § in the left margin. */
-article h2,
-article h3,
-article h4 {
-    position: relative;
-}
-.heading-link,
-.heading-link:hover {
+/* Headings link to themselves (src/plugins/rehype-heading-links.mjs). */
+.heading-link {
     color: inherit;
     text-decoration: none;
-}
-.heading-link::after {
-    content: "\00A7";
-    position: absolute;
-    left: -1.5em;
-    top: 0;
-    width: 1.5em;
-    color: transparent;
-    font-weight: 400;
-    font-style: normal;
-    text-align: center;
-    transition: color 0.2s ease;
-}
-.heading-link:hover::after,
-.heading-link:focus-visible::after {
-    color: var(--fg-muted);
 }
 
 /* ------------------------------------------------------------------
@@ -514,31 +611,31 @@ code,
 kbd,
 samp {
     font-family: var(--font-mono);
-    font-size: 0.84em;
+    font-size: 1em;
+}
+:root[data-font="sans"] .post-body :not(pre) > code {
+    font-size: 0.88em;
 }
 :not(pre) > code {
-    padding: 0.1em 0.3em;
-    border-radius: 3px;
-    background: var(--inline-bg);
+    color: var(--prompt);
+}
+:is(a, h2, h3, h4) code {
+    color: inherit;
 }
 
-/* Listings in a tinted box with a hairline border.  Lines are never
-   wrapped; a long one scrolls sideways instead. */
+/* Lines are never wrapped; a long one scrolls sideways instead. */
 pre,
 pre.astro-code {
-    margin: 1.2em 0;
-    padding: 0.9rem 1rem;
-    border: solid 1px var(--rule);
+    margin: 1.4em 0;
+    padding: 0.9rem 2ch;
     background: var(--code-bg) !important;
     color: var(--fg);
-    font: normal 14px/1.6 var(--font-mono);
+    font: normal 14.5px/1.6 var(--font-mono);
     white-space: pre;
     overflow-x: auto;
 }
 pre code {
-    padding: 0;
     font: inherit;
-    background: none;
 }
 
 /* Shiki: light token colours inline, the `--shiki-dark` colours in dark
@@ -546,14 +643,6 @@ pre code {
 .astro-code span[style] {
     font-weight: var(--shiki-light-font-weight, inherit);
     font-style: var(--shiki-light-font-style, inherit);
-}
-@media screen and (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .astro-code,
-    :root:not([data-theme="light"]) .astro-code span[style] {
-        color: var(--shiki-dark) !important;
-        font-weight: var(--shiki-dark-font-weight, inherit);
-        font-style: var(--shiki-dark-font-style, inherit);
-    }
 }
 @media screen {
     :root[data-theme="dark"] .astro-code,
@@ -568,24 +657,39 @@ pre code {
    Quotes, callouts, tables
    ------------------------------------------------------------------ */
 
-/* A quotation: set off by a rule on the left. */
+/* A quote as in mail and Markdown source: "> " before every line.  The
+   markers are one tall column, cut off where the quote ends. */
 blockquote {
-    margin: 1.2em 0;
-    padding-left: 1.2em;
-    border-left: solid 3px var(--rule);
+    position: relative;
+    margin: 1.4em 0;
+    padding-left: 2ch;
+    overflow: hidden;
     color: var(--fg-dim);
 }
-article blockquote p {
+blockquote::before {
+    content: ">\A>\A>\A>\A>\A>\A>\A>\A>\A>\A>\A>\A>\A>\A>\A>\A>\A>\A>\A>\A>\A>\A>\A>\A>\A>\A>\A>\A>\A>\A>\A>\A>\A>\A>\A>\A>\A>\A>\A>" / "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: var(--prompt);
+    font-family: var(--font-mono);
+    white-space: pre;
+}
+.post-body blockquote p,
+.markdown-alert > * {
     margin: 0;
 }
-article blockquote p + p {
+/* A whole empty line, so that text and markers stay on the same lines. */
+.post-body blockquote p + p {
+    margin-top: 1lh;
+}
+.markdown-alert > * + * {
     margin-top: 0.5em;
 }
 /* A closing "— Author" line. */
-article blockquote p:has(> cite) {
-    margin-top: 0.4em;
+.post-body blockquote p:has(> cite) {
+    margin-top: 0;
     color: var(--fg-muted);
-    font: 15px/1.5 var(--font-sans);
 }
 blockquote cite {
     font-style: normal;
@@ -597,31 +701,26 @@ blockquote cite em {
     font-style: italic;
 }
 
-/* GitHub alerts: tinted like the abstract, the title in the sans. */
+/* Callouts are panels, like the projects: the title on the border. */
 .markdown-alert {
-    margin: 1.2em 0;
-    padding: 0.8em 1em;
-    border-left: solid 3px var(--accent);
-    background: var(--tint);
-    font-size: 0.95em;
+    margin: 2em 0 1.6em;
+    padding: 0 2ch 0.8em;
+    border: solid 1px var(--accent);
 }
 .markdown-alert-warning,
 .markdown-alert-caution {
-    border-left-color: var(--warn);
+    border-color: var(--error);
 }
-.markdown-alert > * {
-    margin: 0;
-}
-.markdown-alert > * + * {
-    margin-top: 0.5em;
-}
-.markdown-alert-title {
+.post-body .markdown-alert-title {
+    width: fit-content;
+    margin: -0.8em 0 0 -1ch;
+    padding: 0 1ch;
+    background: var(--bg);
     color: var(--accent);
-    font: 600 15px/1.4 var(--font-sans);
+    font: 700 1em/1.6 var(--font-mono);
 }
-.markdown-alert-warning .markdown-alert-title,
-.markdown-alert-caution .markdown-alert-title {
-    color: var(--warn);
+.post-body :is(.markdown-alert-warning, .markdown-alert-caution) .markdown-alert-title {
+    color: var(--error);
 }
 .markdown-alert-title svg {
     display: none;
@@ -631,35 +730,58 @@ blockquote cite em {
     margin: 0.5em 0 0;
 }
 
-/* Tables in the sans: a rule above and below, hairlines between rows,
-   no vertical lines. */
+/* Tables as plain text draws them:
+
+       +-------+-------+
+       | user  | role  |
+       +=======+=======+
+       | Alice | admin |
+       +-------+-------+
+
+   The lines are backgrounds of the cells: one dash per character,
+   `round` fits a whole number of them to the cell, and half a dash at
+   each end makes the `+` where lines cross.  A cell draws its top and
+   left; the last column and row close the grid. */
 table {
+    --dash: linear-gradient(90deg, var(--fg-muted) 32%, transparent 0 68%, var(--fg-muted) 0);
+    --bar: linear-gradient(var(--fg-muted) 16%, transparent 0 26%, var(--fg-muted) 0 74%, transparent 0 84%, var(--fg-muted) 0);
+    --none: linear-gradient(transparent, transparent);
     width: 100%;
-    margin: 1.2em 0;
-    border-collapse: collapse;
-    border-top: solid 1.5px var(--fg);
-    border-bottom: solid 1.5px var(--fg);
-    font: 15px/1.45 var(--font-sans);
-    font-variant-numeric: tabular-nums;
+    margin: 1.4em 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    font: 15px/1.5 var(--font-mono);
 }
-thead {
-    border-bottom: solid 1px var(--fg);
+th,
+td {
+    --right: var(--none);
+    --bottom: var(--none);
+    --double: var(--none);
+    padding: 0.55em 1.2ch;
+    background:
+        var(--dash) 0 0 / 1ch 1px round no-repeat,
+        var(--bar) 0 0 / 1px 1.5em no-repeat round,
+        var(--right) 100% 0 / 1px 1.5em no-repeat round,
+        var(--bottom) 0 100% / 1ch 1px round no-repeat,
+        var(--double) 0 4px / 1ch 1px round no-repeat;
+    text-align: left;
+    vertical-align: top;
+    print-color-adjust: exact;
 }
 th {
-    padding: 0.45em 0;
-    font-weight: 600;
-    text-align: left;
+    font-weight: 700;
+    vertical-align: bottom;
 }
-td {
-    padding: 0.4em 0;
-    vertical-align: top;
+:is(th, td):last-child {
+    --right: var(--bar);
 }
-tbody tr + tr {
-    border-top: solid 1px var(--hairline);
+tbody tr:last-child > * {
+    --bottom: var(--dash);
 }
-th + th,
-td + td {
-    padding-left: 1em;
+/* The `=` under the header. */
+thead + tbody tr:first-child > * {
+    --double: var(--dash);
+    padding-top: calc(0.55em + 4px);
 }
 
 /* ------------------------------------------------------------------
@@ -669,7 +791,7 @@ td + td {
 .post-body {
     counter-reset: figure listing table demo;
 }
-article figure {
+.post-body figure {
     margin: 1.4em 0;
 }
 figure img,
@@ -691,11 +813,11 @@ figure.table table {
     margin: 0;
 }
 
-/* Captions in the sans, the label in the text colour. */
+/* Captions: the label in the text colour. */
 figcaption {
-    margin-top: 0.6em;
+    margin-top: 0.7em;
     color: var(--fg-muted);
-    font: 14px/1.45 var(--font-sans);
+    font: 14px/1.5 var(--font-mono);
 }
 /* Table captions go above. */
 figure.table figcaption {
@@ -703,7 +825,6 @@ figure.table figcaption {
 }
 figcaption::before {
     color: var(--fg);
-    font-weight: 600;
 }
 figure.figure figcaption::before { content: "Figure " counter(figure) ". "; }
 figure.listing figcaption::before { content: "Listing " counter(listing) ". "; }
@@ -714,16 +835,10 @@ figure.demo figcaption::before { content: "Demo " counter(demo) ". "; }
 
 /* Line-art figures (dark strokes on transparent) need a light card in
    dark mode. */
-@media screen and (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) figure.figure img {
-        padding: 12px;
-        background: #f4f5f6;
-    }
-}
 @media screen {
     :root[data-theme="dark"] figure.figure img {
         padding: 12px;
-        background: #f4f5f6;
+        background: #fbf1c7;
     }
 }
 
@@ -754,7 +869,7 @@ figure.demo figcaption::before { content: "Demo " counter(demo) ". "; }
     padding: 0.8em 0.9em;
     border: solid 1px var(--rule);
     background: var(--box-bg);
-    font: normal 15px/1.45 var(--font-sans);
+    font: normal 14px/1.45 var(--font-mono);
 }
 .demo-body p {
     text-indent: 0;
@@ -763,10 +878,10 @@ figure.demo figcaption::before { content: "Demo " counter(demo) ". "; }
 .demo-body button {
     padding: 3px 10px;
     border: solid 1px var(--fg-muted);
-    border-radius: 3px;
+    border-radius: 0;
     background: var(--bg);
     color: var(--fg);
-    font: 600 13px/18px var(--font-sans);
+    font: 400 13px/18px var(--font-mono);
     cursor: pointer;
     transition: background-color 0.2s ease, color 0.2s ease;
 }
@@ -776,8 +891,8 @@ figure.demo figcaption::before { content: "Demo " counter(demo) ". "; }
     color: var(--bg);
 }
 .demo-body button:hover {
-    background: var(--inline-bg);
-    color: var(--fg);
+    background: var(--fg);
+    color: var(--bg);
 }
 .demo-body button:disabled {
     cursor: wait;
@@ -803,6 +918,19 @@ figure.demo figcaption::before { content: "Demo " counter(demo) ". "; }
     height: auto;
     margin: 0 auto 0.4em;
 }
+/* Lines drawn on top of each other look like one. */
+.d2-diagram path.connection,
+.d2-diagram .shared-shaft {
+    shape-rendering: crispEdges;
+}
+/* The stand-in colours of the plugin's house style. */
+.d2-diagram [stroke="#0000a1"] { stroke: var(--accent); }
+.d2-diagram [fill="#0000a1"] { fill: var(--accent); }
+.d2-diagram [fill="#0000a2"] { fill: var(--title); }
+.d2-diagram [stroke="#0000a3"] { stroke: var(--prompt); }
+.d2-diagram [fill="#0000a3"] { fill: var(--prompt); }
+.d2-diagram [stroke="#0000a4"] { stroke: var(--error); }
+.d2-diagram [fill="#0000a4"] { fill: var(--error); }
 
 /* Charts (src/components/Chart.astro).  The 960px drawing scales with
    the column, so text and lines keep their proportions. */
@@ -813,7 +941,7 @@ figure.chart svg {
     height: auto;
     overflow: visible;
     color: var(--fg-muted);
-    font-family: var(--font-sans);
+    font-family: var(--font-mono);
     font-size: 13px;
 }
 .chart-legend {
@@ -824,9 +952,9 @@ figure.chart svg {
     margin: 0 0 8px;
     padding: 0;
     list-style: none;
-    font: 14px/1.4 var(--font-sans);
+    font: 14px/1.4 var(--font-mono);
 }
-article .chart-legend {
+.post-body .chart-legend {
     margin: 0 0 8px;
     padding: 0;
 }
@@ -835,7 +963,7 @@ article .chart-legend {
     align-items: center;
     gap: 6px;
 }
-article .chart-legend li + li {
+.post-body .chart-legend li + li {
     margin-top: 0;
 }
 .chart-swatch {
@@ -844,7 +972,7 @@ article .chart-legend li + li {
 }
 .chart-table {
     margin-top: 8px;
-    font: 14px/1.4 var(--font-sans);
+    font: 14px/1.4 var(--font-mono);
 }
 .chart-table summary {
     color: var(--accent);
@@ -877,11 +1005,14 @@ article .chart-legend li + li {
 .footnotes {
     margin-top: 3em;
     padding-top: 0.9em;
-    border-top: solid 1px var(--rule);
+    border-top: dashed 1px var(--fg-muted);
     font-size: 0.86em;
     line-height: 1.5;
 }
-article .footnotes h2 {
+.post-body .footnotes h2::before {
+    content: none;
+}
+.post-body .footnotes h2 {
     position: absolute;
     clip: rect(1px, 1px, 1px, 1px);
     width: 1px;
@@ -889,19 +1020,18 @@ article .footnotes h2 {
     margin: 0;
     overflow: hidden;
 }
-article .footnotes ol {
+.post-body .footnotes ol {
     margin: 0;
     padding-left: 1.4em;
 }
-article .footnotes li + li {
+.post-body .footnotes li + li {
     margin-top: 0.4em;
 }
-article .footnotes p {
+.post-body .footnotes p {
     margin: 0;
 }
 a[data-footnote-ref] {
     padding: 0 0.1em;
-    font-family: var(--font-sans);
 }
 .data-footnote-backref {
     text-decoration: none;
@@ -929,56 +1059,16 @@ a[data-footnote-ref] {
 }
 
 /* ------------------------------------------------------------------
-   Post list (home, blog): a register, one row per post
+   After a post: its neighbours
    ------------------------------------------------------------------ */
 
-article ul.post-list {
-    margin: 0.6em 0 2rem;
-    padding: 0;
-    list-style: none;
-    border-bottom: solid 1px var(--rule);
-}
-article .post-list li {
-    margin: 0;
-    padding: 0.9em 0;
-    border-top: solid 1px var(--rule);
-}
-.post-list .entry {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 1.5em;
-    font-family: var(--font-sans);
-}
-.post-list .entry a {
-    font-weight: 600;
-}
-.post-list time {
-    flex: none;
-    color: var(--fg-muted);
-    font-size: 14px;
-}
-article .post-list p {
-    margin: 0.2em 0 0;
-    color: var(--fg-dim);
-    font-size: 0.92em;
-}
-
-/* ------------------------------------------------------------------
-   Footer
-   ------------------------------------------------------------------ */
-
-article footer {
-    margin: 4rem 0 3rem;
-    padding-top: 1.2rem;
-    border-top: solid 1px var(--rule);
-    font: 15px/1.45 var(--font-sans);
-}
 .prev-next {
     display: flex;
     justify-content: space-between;
-    gap: 2em;
-    margin-bottom: 2.5rem;
+    gap: 3ch;
+    margin-top: 3.5rem;
+    padding-top: 1.2rem;
+    border-top: dashed 1px var(--fg-muted);
 }
 .prev-next a {
     max-width: 48%;
@@ -990,67 +1080,71 @@ article footer {
 .prev-next small {
     display: block;
     color: var(--fg-muted);
-    font-size: 13px;
-}
-.colophon {
-    color: var(--fg-muted);
     font-size: 14px;
+}
+.prev-next a:hover small {
+    color: inherit;
 }
 
 /* ------------------------------------------------------------------
    Small screens
    ------------------------------------------------------------------ */
 
-@media screen and (max-width: 600px) {
+@media screen and (max-width: 640px) {
+    /* The label above a long property. */
+    .docinfo > .long {
+        display: block;
+    }
+    .panels {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .skills {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
     body {
-        font-size: 16.5px;
+        font-size: 15px;
     }
     .site-header,
+    .site-footer,
     .page {
-        width: calc(100% - 2.5rem);
+        width: calc(100% - 2.25rem);
     }
-    article h1 {
-        margin-top: 2.5rem;
-        font-size: 1.75rem;
+    .entries li {
+        display: block;
     }
-    .docinfo {
-        gap: 0.4rem 1.75rem;
+    .entries .meta {
+        display: block;
+        text-align: left;
     }
-    .abstract {
-        padding: 0.9rem 1rem;
+    article h1:not(.cmd) {
+        font-size: 1.35rem;
     }
     pre,
-    pre.astro-code {
-        margin-inline: -0.5rem;
-        padding: 0.8rem;
+    pre.astro-code,
+    table {
         font-size: 13px;
     }
-    .heading-link::after {
-        display: none;
-    }
-    .post-list .entry {
-        flex-wrap: wrap;
-        gap: 0 1em;
+    /* A table without a caption has no figure to scroll in. */
+    .post-body > table {
+        display: block;
+        overflow-x: auto;
     }
 }
 
 @media print {
     .site-header,
+    .site-footer,
     .skip-link,
-    .prev-next,
-    .theme-toggle {
-        display: none;
+    .prev-next {
+        display: none !important;
     }
     body {
-        font-size: 10.5pt;
+        font-size: 9.5pt;
     }
     .page {
         width: auto;
         max-width: none;
-        margin: 0;
-    }
-    article h1 {
-        margin-top: 0;
+        padding: 0;
     }
     pre,
     table,
